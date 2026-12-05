@@ -16,8 +16,8 @@ The showcase starts with the playable table example, then explains the element r
 | --- | --- |
 | [Elements](assets/elements/) | 12 original Quadra SVG illustrations, including the Treasury Basket allocation graphic, Markets, Wallet Signature, and Fee Flow. |
 | [Desktop icons](assets/desktop/) | 6 redrawn guidebook glyphs on a 24-unit grid with consistent 1.75-unit strokes. |
-| [Q-001](assets/q001/) | 6 views of the Quadra machine, with adjusted casing seams and vents on the front-left, high-angle, and rear illustrations. |
-| [Brand](assets/brand/) | Wordmark, mark, cobalt lockup, and computer-sky image. |
+| [Q-001](assets/q001/) | 6 views of the Quadra machine, projected from a shared chassis, with the front bezel and rear ports placed on their respective faces. |
+| [Brand](assets/brand/) | Custom Quadra logotype in cobalt and warm paper, desktop mark, and computer-sky image. |
 
 ## Visual system
 
@@ -43,6 +43,10 @@ Read [Quadra’s visual system](https://github.com/madebyshun/quadra/blob/main/d
 | Price history | Tie each response to its ticker and range, label cached data, and distinguish an empty series from an upstream failure. | Change tickers during a slow request. Check that a late response cannot replace the current ticker. |
 | Treasury Basket | Edit allocation in place, preserve the total when redistributing, and make quote loading and failure visible. | Change a weight by keyboard and confirm the sum. |
 | Media Player | Keep the screen, transport and status in consistent positions. Enable controls only when the source supports them. | Open two files in two windows. Pause one and check the other keeps its position. |
+
+## Regenerate the Q-001 views and logotype
+
+From this folder, run `node render-identity.mjs`. The script writes six orthographic views and two SVG color variants of the custom lettering.
 
 ## Regenerate the GIF
 

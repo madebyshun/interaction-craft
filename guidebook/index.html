@@ -52,14 +52,40 @@ a{color:var(--blue)}
 footer{padding-bottom:30px}
 @media(max-width:670px){header{padding-top:30px}.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.card img{transition:none}.card:hover img,.card:focus-visible img{transform:none}}
+body > header{padding:44px 0 28px;border-bottom:1px solid var(--ink)}
+.masthead-logo{display:block;width:145px;margin-bottom:20px}
+.guide-layout{width:min(1120px,calc(100% - 40px));margin:24px auto 0;display:grid;grid-template-columns:175px minmax(0,1fr);gap:28px}
+.guide-layout main{width:100%;margin:0}
+.guide-layout nav{display:grid;gap:2px;align-self:start;position:sticky;top:20px;margin:0;border:1px solid var(--ink);background:var(--paper);box-shadow:3px 3px var(--ink);padding-bottom:6px}
+.guide-layout nav h2{font:500 12px var(--mono);background:#d6d6d6;border-bottom:1px solid var(--ink);padding:8px 10px;margin:0 0 4px}
+.guide-layout nav a{padding:4px 10px}
+main section{border-bottom:1px solid var(--rule);padding-bottom:24px}
+main h2{scroll-margin-top:20px}
+.brand-board a{display:block}
+.brand-board a img{background:var(--paper)}
+.brand-board a:last-child img{background:#0a3dff}
+.gallery--machine,.gallery--desktop{grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--rule)}
+.gallery--machine .card img{height:auto;aspect-ratio:5/4;max-width:285px;padding:0}
+@media(max-width:760px){.guide-layout{grid-template-columns:minmax(0,1fr);gap:20px}.guide-layout nav{position:static;display:flex}.guide-layout nav h2{width:100%}}
+@media(max-width:420px){.gallery--machine,.gallery--desktop{grid-template-columns:repeat(2,minmax(0,1fr))}.brand-board img{height:88px;padding:12px}}
 </style>
 </head>
 <body>
 <header>
-  <h1>Quadra interface guidebook</h1>
-  <nav aria-label="Guidebook sections"><a href="#selection">Try a pattern</a><a href="#rules">Element rules</a><a href="#brand">Quadra case study</a><a href="#desktop-icons">Desktop icons</a><a href="#machine">Q-001</a></nav>
-  <p>Reusable interaction patterns, demonstrated with Quadra. The catalog below is a case study with downloadable samples.</p>
+  <img class="masthead-logo" src="assets/brand/wordmark.svg" alt="Quadra">
+  <h1>Interface guidebook</h1>
+  <p>Try a desktop interaction, see the rules behind it, and download the artwork from the Quadra case study.</p>
 </header>
+<div class="guide-layout">
+<nav aria-label="Guidebook sections">
+  <h2>Contents</h2>
+  <a href="#selection">Table interaction</a>
+  <a href="#rules">Element rules</a>
+  <a href="#brand">Brand and type</a>
+  <a href="#elements">Illustrations</a>
+  <a href="#desktop-icons">Desktop icons</a>
+  <a href="#machine">Q-001 views</a>
+</nav>
 <main>
   <section aria-labelledby="selection">
     <h2 id="selection">Table interaction</h2>
@@ -90,8 +116,8 @@ footer{padding-bottom:30px}
   <section aria-labelledby="brand">
     <h2 id="brand">Quadra case study · brand and palette</h2>
     <div class="brand-board">
-      <img src="assets/brand/wordmark.svg" alt="Quadra wordmark on paper">
-      <img src="assets/brand/logo-on-blue.svg" alt="Quadra logo on cobalt">
+      <a href="assets/brand/wordmark.svg" download><img src="assets/brand/wordmark.svg" alt="Download cobalt Quadra logotype"></a>
+      <a href="assets/brand/logo-on-blue.svg" download><img src="assets/brand/logo-on-blue.svg" alt="Download paper Quadra logotype"></a>
     </div>
     <div class="swatches" aria-label="Color tokens">
       <span style="--sample:#0a3dff;--sample-ink:white">Cobalt #0a3dff</span>
@@ -139,6 +165,7 @@ footer{padding-bottom:30px}
   </section>
   <section aria-labelledby="machine">
     <h2 id="machine">Q-001 views</h2>
+    <p>Six views of the same chassis. Select a view to download its SVG.</p>
     <div class="gallery gallery--machine">
       <a class="card" style="--card:#fffdf6" href="assets/q001/q001-front.svg" download><img src="assets/q001/q001-front.svg" alt="">Front</a>
       <a class="card" style="--card:#fffdf6" href="assets/q001/q001-front-left.svg" download><img src="assets/q001/q001-front-left.svg" alt="">Front left</a>
@@ -149,6 +176,7 @@ footer{padding-bottom:30px}
     </div>
   </section>
 </main>
+</div>
 <footer><a href="https://quadracomputer.xyz/">Open Quadra</a> · <a href="https://github.com/madebyshun/interaction-craft">View source</a></footer>
 <script>
 const body = document.querySelector(".window tbody");
