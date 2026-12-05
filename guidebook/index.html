@@ -12,6 +12,16 @@ header,main,footer{width:min(1120px,calc(100% - 40px));margin-inline:auto}
 header{padding:56px 0 34px}
 header p{max-width:580px;color:#565049}
 h1{font-size:clamp(34px,7vw,72px);letter-spacing:-.065em;line-height:1;margin:0}
+nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:20px}
+.brand-board{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ink);box-shadow:4px 4px var(--ink)}
+.brand-board img{display:block;width:100%;height:145px;object-fit:contain;padding:24px;background:var(--paper)}
+.brand-board img:last-child{background:#0a3dff}
+.swatches{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.swatches span{padding:7px 10px;border:1px solid var(--rule);background:var(--sample);color:var(--sample-ink,#24221e);font:12px var(--mono)}
+.gallery--desktop .card img{width:52px;margin:14px 0}
+.gallery--machine .card img{height:140px;object-fit:contain;padding:6px}
+.gallery--elements .card img{aspect-ratio:4/3;object-fit:contain;padding:4px}
+.card img{object-fit:contain}
 h2{font-size:22px;letter-spacing:-.02em;margin:0 0 12px}
 section{margin-bottom:38px}
 a{color:var(--blue)}
@@ -40,19 +50,65 @@ footer{padding-bottom:30px}
 <body>
 <header>
   <h1>Quadra interface guidebook</h1>
-  <p>Halftone icons, warm-paper windows, and desktop interactions you can try and rebuild.</p>
+  <nav aria-label="Guidebook sections"><a href="#brand">Brand</a><a href="#elements">Elements</a><a href="#desktop-icons">Desktop icons</a><a href="#machine">Q-001</a><a href="#selection">Interactions</a></nav>
+  <p>The visual assets and interface patterns used by Quadra. Download the originals or try the controls below.</p>
 </header>
 <main>
-  <section aria-labelledby="icons">
-    <h2 id="icons">Halftone icons</h2>
-    <div class="gallery">
-      <a class="card" style="--card:#f1e8f6" href="assets/watchlist.svg" download><img src="assets/watchlist.svg" alt="">Watchlist</a>
-      <a class="card" style="--card:#d8f3e8" href="assets/stock-tokens.svg" download><img src="assets/stock-tokens.svg" alt="">Stock Tokens</a>
-      <a class="card" style="--card:#fbe4ec" href="assets/basket.svg" download><img src="assets/basket.svg" alt="">Treasury Basket</a>
-      <a class="card" style="--card:#fdf0d8" href="assets/markets.svg" download><img src="assets/markets.svg" alt="">Markets</a>
-      <a class="card" style="--card:#e8e7ef" href="assets/verdict.svg" download><img src="assets/verdict.svg" alt="">Token Verdict</a>
+  <section aria-labelledby="brand">
+    <h2 id="brand">Brand and palette</h2>
+    <div class="brand-board">
+      <img src="assets/brand/wordmark.svg" alt="Quadra wordmark on paper">
+      <img src="assets/brand/logo-on-blue.svg" alt="Quadra logo on cobalt">
+    </div>
+    <div class="swatches" aria-label="Color tokens">
+      <span style="--sample:#0a3dff;--sample-ink:white">Cobalt #0a3dff</span>
+      <span style="--sample:#2422cf;--sample-ink:white">Indigo #2422cf</span>
+      <span style="--sample:#fffdf6">Paper #fffdf6</span>
+      <span style="--sample:#ddd4c3">Hover #ddd4c3</span>
+      <span style="--sample:#e9e6ff">Selected #e9e6ff</span>
+      <span style="--sample:#24221e;--sample-ink:white">Ink #24221e</span>
+    </div>
+    <div class="tools"><a href="assets/brand/icon.svg" download>Download brand icon</a><a href="assets/brand/computer-sky-480.webp">View desktop wallpaper</a></div>
+  </section>
+  <section aria-labelledby="elements">
+    <h2 id="elements">Original Quadra elements</h2>
+    <div class="gallery gallery--elements">
+      <a class="card" style="--card:#f1e8f6" href="assets/elements/quadra-stock-watchlist.svg" download><img src="assets/elements/quadra-stock-watchlist.svg" alt="">Watchlist</a>
+      <a class="card" style="--card:#d8f3e8" href="assets/elements/quadra-stock-tokens.svg" download><img src="assets/elements/quadra-stock-tokens.svg" alt="">Stock Tokens</a>
+      <a class="card" style="--card:#fbe4ec" href="assets/elements/quadra-treasury-basket.svg" download><img src="assets/elements/quadra-treasury-basket.svg" alt="">Treasury Basket</a>
+      <a class="card" style="--card:#fdf0d8" href="assets/elements/quadra-markets.svg" download><img src="assets/elements/quadra-markets.svg" alt="">Markets</a>
+      <a class="card" style="--card:#e8e7ef" href="assets/elements/quadra-token-verdict.svg" download><img src="assets/elements/quadra-token-verdict.svg" alt="">Token Verdict</a>
+      <a class="card" style="--card:#f1e8f6" href="assets/elements/quadra-fee-flow.svg" download><img src="assets/elements/quadra-fee-flow.svg" alt="">Fee Flow</a>
+      <a class="card" style="--card:#d8f3e8" href="assets/elements/quadra-furnace.svg" download><img src="assets/elements/quadra-furnace.svg" alt="">Furnace</a>
+      <a class="card" style="--card:#fbe4ec" href="assets/elements/quadra-launchpad.svg" download><img src="assets/elements/quadra-launchpad.svg" alt="">Launchpad</a>
+      <a class="card" style="--card:#fdf0d8" href="assets/elements/quadra-stock-pair.svg" download><img src="assets/elements/quadra-stock-pair.svg" alt="">Stock Pair</a>
+      <a class="card" style="--card:#e8e7ef" href="assets/elements/quadra-swap.svg" download><img src="assets/elements/quadra-swap.svg" alt="">Swap</a>
+      <a class="card" style="--card:#f1e8f6" href="assets/elements/quadra-trade-depth.svg" download><img src="assets/elements/quadra-trade-depth.svg" alt="">Trade Depth</a>
+      <a class="card" style="--card:#d8f3e8" href="assets/elements/quadra-wallet-signature.svg" download><img src="assets/elements/quadra-wallet-signature.svg" alt="">Wallet Signature</a>
     </div>
     <div class="tools"><a href="assets/quadra-icons.gif" download>Download GIF</a><a href="README.md">Read the build guide</a></div>
+  </section>
+  <section aria-labelledby="desktop-icons">
+    <h2 id="desktop-icons">Desktop tool icons</h2>
+    <div class="gallery gallery--desktop">
+      <a class="card" style="--card:#fffdf6" href="assets/desktop/computer.svg" download><img src="assets/desktop/computer.svg" alt="">My Computer</a>
+      <a class="card" style="--card:#fffdf6" href="assets/desktop/coins.svg" download><img src="assets/desktop/coins.svg" alt="">Coins</a>
+      <a class="card" style="--card:#fffdf6" href="assets/desktop/launch.svg" download><img src="assets/desktop/launch.svg" alt="">Launch</a>
+      <a class="card" style="--card:#fffdf6" href="assets/desktop/safety.svg" download><img src="assets/desktop/safety.svg" alt="">Check</a>
+      <a class="card" style="--card:#fffdf6" href="assets/desktop/wallet.svg" download><img src="assets/desktop/wallet.svg" alt="">Wallet</a>
+      <a class="card" style="--card:#fffdf6" href="assets/desktop/folder-agents.svg" download><img src="assets/desktop/folder-agents.svg" alt="">Agents</a>
+    </div>
+  </section>
+  <section aria-labelledby="machine">
+    <h2 id="machine">Q-001 views</h2>
+    <div class="gallery gallery--machine">
+      <a class="card" style="--card:#fffdf6" href="assets/q001/q001-front.svg" download><img src="assets/q001/q001-front.svg" alt="">Front</a>
+      <a class="card" style="--card:#fffdf6" href="assets/q001/q001-front-left.svg" download><img src="assets/q001/q001-front-left.svg" alt="">Front left</a>
+      <a class="card" style="--card:#fffdf6" href="assets/q001/q001-front-right.svg" download><img src="assets/q001/q001-front-right.svg" alt="">Front right</a>
+      <a class="card" style="--card:#fffdf6" href="assets/q001/q001-right-profile.svg" download><img src="assets/q001/q001-right-profile.svg" alt="">Right profile</a>
+      <a class="card" style="--card:#fffdf6" href="assets/q001/q001-high-angle.svg" download><img src="assets/q001/q001-high-angle.svg" alt="">High angle</a>
+      <a class="card" style="--card:#fffdf6" href="assets/q001/q001-rear.svg" download><img src="assets/q001/q001-rear.svg" alt="">Rear</a>
+    </div>
   </section>
   <section aria-labelledby="selection">
     <h2 id="selection">Table interaction</h2>

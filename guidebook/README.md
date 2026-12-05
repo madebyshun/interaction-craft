@@ -1,8 +1,17 @@
 # Quadra Interface Guidebook
 
-![Five Quadra halftone icons lifting in sequence](assets/quadra-icons.gif)
+![Five original Quadra illustrations lifting in sequence](assets/quadra-icons.gif)
 
-Open [index.html](index.html) locally in a browser for the interactive gallery and table example. It runs without a build step. The five SVG files in [assets](assets/) are editable, and the GIF is ready to share.
+Open [index.html](index.html) locally in a browser for the interactive gallery and table example. It runs without a build step. The [asset library](assets/) uses Quadra’s original source files. The GIF renders five of the original element illustrations.
+
+## Visual library
+
+| Set | Contents |
+| --- | --- |
+| [Elements](assets/elements/) | 12 original Quadra SVG illustrations, including the Treasury Basket allocation graphic, Markets, Wallet Signature, and Fee Flow. |
+| [Desktop icons](assets/desktop/) | 6 original tool glyphs, sized for the desktop rather than editorial cards. |
+| [Q-001](assets/q001/) | 6 views of the Quadra machine. |
+| [Brand](assets/brand/) | Wordmark, mark, cobalt lockup, and computer-sky image. |
 
 ## Visual system
 
@@ -37,4 +46,4 @@ ffmpeg -framerate 16 -i /tmp/quadra-guidebook-frames/frame-%02d.png \
   -loop 0 assets/quadra-icons.gif
 ```
 
-The renderer uses the same shapes for both the SVG downloads and the 3-second looping GIF.
+The renderer reads the original element SVGs and adds motion in the frame composition. The SVG downloads remain unchanged.

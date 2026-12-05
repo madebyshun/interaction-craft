@@ -9,7 +9,7 @@ Reusable agent skills for making interactions feel responsive, clear, and reliab
 
 ## Quadra Interface Guidebook
 
-The [guidebook](guidebook/README.md) documents the desktop visual system and interaction patterns. It includes an interactive gallery, five downloadable SVGs, and a [looping GIF](guidebook/assets/quadra-icons.gif).
+The [guidebook](guidebook/README.md) documents the desktop visual system and interaction patterns. It includes an interactive gallery, downloadable original Quadra assets, and a [looping GIF](guidebook/assets/quadra-icons.gif).
 
 ## Install
 
