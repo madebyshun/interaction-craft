@@ -13,4 +13,4 @@
 <path d="M115 205h70v5h-70z" fill="#24221e"/>
 <rect x="17" y="189" width="14" height="13" rx="1" fill="#2422cf" stroke="none"/>
 <path d="M26 192v8m0-5c0-4-6-4-6 0 0 4 6 4 6 0" stroke="#fffdf6" fill="none" stroke-width="1"/>
-</g></defs><path d="M47 302l114 27 221-8-16 16-211 10-111-32z" fill="url(#dots)"/><g stroke="#24221e" stroke-width="2" stroke-linejoin="round"><path d="M165 54 77 82 50 125v174l110 33 43-18z" fill="#e4ddcd"/><path d="M165 54 77 82 50 125v174l110 33 43-18z" fill="url(#dots)" stroke="none"/><path d="M65 281l73 21 M65 289l73 21 M65 297l73 21" fill="none" stroke-width="2.6" stroke-linecap="round"/><use href="#face" transform="matrix(1 .06 .065 .94 156 51)"/></g></svg>
+</g></defs><path d="M48 301l125 20 216-4-17 13-196 12-129-29z" fill="url(#dots)"/><g stroke="#24221e" stroke-width="2" stroke-linejoin="round"><path d="M156 51 77 82 50 125v174l123 26-1-30z" fill="#e4ddcd"/><path d="M156 51 77 82 50 125v174l123 26-1-30z" fill="url(#dots)" stroke="none"/><path d="M65 273l73 16 M65 281l73 16 M65 289l73 16" fill="none" stroke-width="2.6" stroke-linecap="round"/><use href="#face" transform="matrix(1 .06 .065 .94 156 51)"/></g></svg>

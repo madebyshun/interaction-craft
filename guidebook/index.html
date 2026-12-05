@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Quadra Interface Guidebook</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=JetBrains+Mono:wght@400;500&display=swap" />
 <style>
-:root{color-scheme:light;--ink:#24221e;--paper:#fffdf6;--face:#f4f0e6;--rule:#d4cfc3;--blue:#2422cf;--selected:#e9e6ff;--hover:#ddd4c3;--mono:ui-monospace,Menlo,monospace}
+:root{color-scheme:light;--ink:#24221e;--paper:#fffdf6;--face:#f4f0e6;--rule:#d4cfc3;--blue:#2422cf;--selected:#e9e6ff;--hover:#ddd4c3;--mono:"JetBrains Mono",ui-monospace,monospace;--ui:"Inter",system-ui,sans-serif}
 *{box-sizing:border-box}
-body{margin:0;color:var(--ink);background:var(--face);font:15px/1.5 system-ui,sans-serif}
+body{margin:0;color:var(--ink);background:var(--face);font:15px/1.5 var(--ui)}
 header,main,footer{width:min(1120px,calc(100% - 40px));margin-inline:auto}
 header{padding:56px 0 34px}
 header p{max-width:580px;color:#565049}
@@ -16,6 +17,12 @@ nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:20px}
 .brand-board{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ink);box-shadow:4px 4px var(--ink)}
 .brand-board img{display:block;width:100%;height:145px;object-fit:contain;padding:24px;background:var(--paper)}
 .brand-board img:last-child{background:#0a3dff}
+.type-samples{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:18px}
+.type-samples div{padding:10px 12px;border:1px solid var(--rule);background:var(--paper)}
+.type-samples small{display:block;color:#565049}
+.type-samples strong{font:600 20px var(--ui)}
+.type-samples .type-mono{font:400 16px var(--mono)}
+.type-samples .type-serif{font:italic 23px "Newsreader",Georgia,serif}
 .swatches{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
 .swatches span{padding:7px 10px;border:1px solid var(--rule);background:var(--sample);color:var(--sample-ink,#24221e);font:12px var(--mono)}
 .gallery--desktop .card img{width:52px;margin:14px 0}
@@ -26,13 +33,13 @@ h2{font-size:22px;letter-spacing:-.02em;margin:0 0 12px}
 section{margin-bottom:38px}
 a{color:var(--blue)}
 .gallery{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid var(--ink);box-shadow:4px 4px var(--ink)}
-.card{display:grid;place-items:center;gap:6px;padding:10px 8px 18px;color:var(--ink);font:12px var(--mono);text-decoration:none;background:var(--card)}
+.card{display:grid;place-items:center;gap:6px;padding:10px 8px 18px;color:var(--ink);font:500 13px var(--ui);text-align:center;text-decoration:none;background:var(--card)}
 .card img{width:100%;height:auto;transition:transform 160ms ease}
 .card:hover img,.card:focus-visible img{transform:translateY(-6px)}
 .card:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:-3px}
 .tools{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:18px}
 .window{max-width:680px;border:1px solid var(--ink);background:var(--paper);box-shadow:4px 4px var(--ink)}
-.window header{width:auto;margin:0;padding:7px 12px;border-bottom:1px solid var(--ink);background:#d6d6d6;font:600 13px system-ui,sans-serif}
+.window header{width:auto;margin:0;padding:7px 12px;border-bottom:1px solid var(--ink);background:#d6d6d6;font:600 13px var(--ui)}
 .window table{border-collapse:collapse;width:100%;text-align:left}
 .window th,.window td{border-bottom:1px solid var(--rule);padding:8px 12px}
 .window th{font:12px var(--mono);background:var(--face)}
@@ -50,12 +57,38 @@ footer{padding-bottom:30px}
 <body>
 <header>
   <h1>Quadra interface guidebook</h1>
-  <nav aria-label="Guidebook sections"><a href="#brand">Brand</a><a href="#elements">Elements</a><a href="#desktop-icons">Desktop icons</a><a href="#machine">Q-001</a><a href="#selection">Interactions</a></nav>
-  <p>The visual assets and interface patterns used by Quadra. Download the originals or try the controls below.</p>
+  <nav aria-label="Guidebook sections"><a href="#selection">Try a pattern</a><a href="#rules">Element rules</a><a href="#brand">Quadra case study</a><a href="#desktop-icons">Desktop icons</a><a href="#machine">Q-001</a></nav>
+  <p>Reusable interaction patterns, demonstrated with Quadra. The catalog below is a case study with downloadable samples.</p>
 </header>
 <main>
+  <section aria-labelledby="selection">
+    <h2 id="selection">Table interaction</h2>
+    <div class="window">
+      <header>Stocks</header>
+      <table>
+        <thead><tr><th scope="col">Company</th><th scope="col">Ticker</th></tr></thead>
+        <tbody>
+          <tr data-selected><td><button aria-pressed="true">NVIDIA</button></td><td>NVDAc</td></tr>
+          <tr><td><button aria-pressed="false">Alphabet</button></td><td>GOOGLc</td></tr>
+          <tr><td><button aria-pressed="false">Meta</button></td><td>METAc</td></tr>
+        </tbody>
+      </table>
+      <p role="status">NVDAc selected</p>
+    </div>
+  </section>
+  <section aria-labelledby="rules">
+    <h2 id="rules">Element rules</h2>
+    <ul>
+      <li>Start with a readable silhouette. Use cobalt or indigo on warm paper and reserve warning colors for actual warnings.</li>
+      <li>Use one texture per illustration: aligned halftone dots, ordered dither, or a blueprint grid.</li>
+      <li>Use a 24-unit grid and 1.75-unit rounded strokes for the standalone desktop icon kit. Check each icon at 24 px and 48 px.</li>
+      <li>Use Inter for UI and labels, JetBrains Mono for tickers and figures, and Newsreader for editorial surfaces.</li>
+    </ul>
+    <a href="https://github.com/madebyshun/quadra/blob/main/docs/VISUAL_SYSTEM.md">Quadra visual system source</a>
+  </section>
+
   <section aria-labelledby="brand">
-    <h2 id="brand">Brand and palette</h2>
+    <h2 id="brand">Quadra case study · brand and palette</h2>
     <div class="brand-board">
       <img src="assets/brand/wordmark.svg" alt="Quadra wordmark on paper">
       <img src="assets/brand/logo-on-blue.svg" alt="Quadra logo on cobalt">
@@ -67,6 +100,11 @@ footer{padding-bottom:30px}
       <span style="--sample:#ddd4c3">Hover #ddd4c3</span>
       <span style="--sample:#e9e6ff">Selected #e9e6ff</span>
       <span style="--sample:#24221e;--sample-ink:white">Ink #24221e</span>
+    </div>
+    <div class="type-samples" aria-label="Typography">
+      <div><small>Inter · interface</small><strong>Open a window</strong></div>
+      <div><small>JetBrains Mono · data</small><strong class="type-mono">NVDAc · 7D</strong></div>
+      <div><small>Newsreader · editorial</small><strong class="type-serif">A personal computer</strong></div>
     </div>
     <div class="tools"><a href="assets/brand/icon.svg" download>Download brand icon</a><a href="assets/brand/computer-sky-480.webp">View desktop wallpaper</a></div>
   </section>
@@ -108,21 +146,6 @@ footer{padding-bottom:30px}
       <a class="card" style="--card:#fffdf6" href="assets/q001/q001-right-profile.svg" download><img src="assets/q001/q001-right-profile.svg" alt="">Right profile</a>
       <a class="card" style="--card:#fffdf6" href="assets/q001/q001-high-angle.svg" download><img src="assets/q001/q001-high-angle.svg" alt="">High angle</a>
       <a class="card" style="--card:#fffdf6" href="assets/q001/q001-rear.svg" download><img src="assets/q001/q001-rear.svg" alt="">Rear</a>
-    </div>
-  </section>
-  <section aria-labelledby="selection">
-    <h2 id="selection">Table interaction</h2>
-    <div class="window">
-      <header>Stocks</header>
-      <table>
-        <thead><tr><th scope="col">Company</th><th scope="col">Ticker</th></tr></thead>
-        <tbody>
-          <tr data-selected><td><button aria-pressed="true">NVIDIA</button></td><td>NVDAc</td></tr>
-          <tr><td><button aria-pressed="false">Alphabet</button></td><td>GOOGLc</td></tr>
-          <tr><td><button aria-pressed="false">Meta</button></td><td>METAc</td></tr>
-        </tbody>
-      </table>
-      <p role="status">NVDAc selected</p>
     </div>
   </section>
 </main>

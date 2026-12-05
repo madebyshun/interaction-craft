@@ -2,15 +2,21 @@
 
 ![Five original Quadra illustrations lifting in sequence](assets/quadra-icons.gif)
 
-Open [index.html](index.html) locally in a browser for the interactive gallery and table example. It runs without a build step. The [asset library](assets/) uses Quadra’s original source files. The GIF renders five of the original element illustrations.
+Open [index.html](index.html) locally in a browser for the interactive gallery and table example. It runs without a build step. The asset library documents Quadra as a case study. The GIF renders five original Quadra illustrations.
+
+## How the repositories fit together
+
+**Interaction Craft** is the reusable guide. It owns the examples, interaction checks, and showcase exports. **Quadra** owns the product code and its visual system. The copied artwork in this guidebook is a snapshot for the case study. Product changes and canonical asset edits belong in [Quadra](https://github.com/madebyshun/quadra).
+
+The showcase starts with the playable table example, then explains the element rules, and ends with the Quadra case study. This gives a reader a way to try a pattern before looking at the product assets.
 
 ## Visual library
 
 | Set | Contents |
 | --- | --- |
 | [Elements](assets/elements/) | 12 original Quadra SVG illustrations, including the Treasury Basket allocation graphic, Markets, Wallet Signature, and Fee Flow. |
-| [Desktop icons](assets/desktop/) | 6 original tool glyphs, sized for the desktop rather than editorial cards. |
-| [Q-001](assets/q001/) | 6 views of the Quadra machine. |
+| [Desktop icons](assets/desktop/) | 6 redrawn guidebook glyphs on a 24-unit grid with consistent 1.75-unit strokes. |
+| [Q-001](assets/q001/) | 6 views of the Quadra machine, with adjusted casing seams and vents on the front-left, high-angle, and rear illustrations. |
 | [Brand](assets/brand/) | Wordmark, mark, cobalt lockup, and computer-sky image. |
 
 ## Visual system
@@ -20,8 +26,12 @@ Open [index.html](index.html) locally in a browser for the interactive gallery a
 | Desktop | Cobalt wallpaper behind a warm-paper interface. Add texture to the wallpaper and keep interactive surfaces quiet. |
 | Window | Thin dark border, hard 4 px offset shadow, gray title bar, warm paper body. Use a lighter title bar for inactive windows. |
 | Icon | Draw a silhouette with visible front, side and top faces. Fill faces with different dot densities on one aligned grid, then add a sparse shadow. Keep the outline readable without the texture. |
-| Data and labels | Use a sans-serif for actions and descriptions, mono for tickers, amounts and coordinates. Keep button labels short. |
+| Data and labels | Use Inter for actions and descriptions, JetBrains Mono for tickers, amounts and coordinates, and Newsreader for editorial headlines. Keep button labels short. |
 | Interaction colors | Warm gray `#ddd4c3` for hover, lavender `#e9e6ff` with a cobalt leading rule for selected, and a distinct cobalt outline for keyboard focus. |
+
+### Before creating an element
+
+Read [Quadra’s visual system](https://github.com/madebyshun/quadra/blob/main/docs/VISUAL_SYSTEM.md). Reuse an existing shape when it already represents the action. Check new work at its intended output size for consistent line weight, clipping, readable silhouette, and recognizable interaction states.
 
 ## Rebuild the behavior
 
