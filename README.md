@@ -7,6 +7,10 @@ Reusable agent skills for making interactions feel responsive, clear, and reliab
 | [interaction-craft](skills/interaction-craft/SKILL.md) | Turn 12 concepts from game feel, product UX, and concurrency into concrete changes and acceptance checks. |
 | [quadra-interface-craft](skills/quadra-interface-craft/SKILL.md) | Review desktop product flows using Quadra's design language, with references to Benji Taylor's public work. |
 
+## Quadra Interface Guidebook
+
+The [guidebook](guidebook/README.md) documents the desktop visual system and interaction patterns. It includes an interactive gallery, five downloadable SVGs, and a [looping GIF](guidebook/assets/quadra-icons.gif).
+
 ## Install
 
 ```sh

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quadra Interface Guidebook</title>
+<style>
+:root{color-scheme:light;--ink:#24221e;--paper:#fffdf6;--face:#f4f0e6;--rule:#d4cfc3;--blue:#2422cf;--selected:#e9e6ff;--hover:#ddd4c3;--mono:ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--face);font:15px/1.5 system-ui,sans-serif}
+header,main,footer{width:min(1120px,calc(100% - 40px));margin-inline:auto}
+header{padding:56px 0 34px}
+header p{max-width:580px;color:#565049}
+h1{font-size:clamp(34px,7vw,72px);letter-spacing:-.065em;line-height:1;margin:0}
+h2{font-size:22px;letter-spacing:-.02em;margin:0 0 12px}
+section{margin-bottom:38px}
+a{color:var(--blue)}
+.gallery{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid var(--ink);box-shadow:4px 4px var(--ink)}
+.card{display:grid;place-items:center;gap:6px;padding:10px 8px 18px;color:var(--ink);font:12px var(--mono);text-decoration:none;background:var(--card)}
+.card img{width:100%;height:auto;transition:transform 160ms ease}
+.card:hover img,.card:focus-visible img{transform:translateY(-6px)}
+.card:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:-3px}
+.tools{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:18px}
+.window{max-width:680px;border:1px solid var(--ink);background:var(--paper);box-shadow:4px 4px var(--ink)}
+.window header{width:auto;margin:0;padding:7px 12px;border-bottom:1px solid var(--ink);background:#d6d6d6;font:600 13px system-ui,sans-serif}
+.window table{border-collapse:collapse;width:100%;text-align:left}
+.window th,.window td{border-bottom:1px solid var(--rule);padding:8px 12px}
+.window th{font:12px var(--mono);background:var(--face)}
+.window tr:hover td{background:var(--hover)}
+.window tr[data-selected] td{background:var(--selected)}
+.window tr[data-selected] td:first-child{box-shadow:inset 4px 0 var(--blue)}
+.window td:nth-child(2){font:12px var(--mono)}
+.window td button{border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.window [role=status]{min-height:43px;margin:0;padding:9px 12px;color:var(--blue);font:12px/2 var(--mono)}
+footer{padding-bottom:30px}
+@media(max-width:670px){header{padding-top:30px}.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.card img{transition:none}.card:hover img,.card:focus-visible img{transform:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Quadra interface guidebook</h1>
+  <p>Halftone icons, warm-paper windows, and desktop interactions you can try and rebuild.</p>
+</header>
+<main>
+  <section aria-labelledby="icons">
+    <h2 id="icons">Halftone icons</h2>
+    <div class="gallery">
+      <a class="card" style="--card:#f1e8f6" href="assets/watchlist.svg" download><img src="assets/watchlist.svg" alt="">Watchlist</a>
+      <a class="card" style="--card:#d8f3e8" href="assets/stock-tokens.svg" download><img src="assets/stock-tokens.svg" alt="">Stock Tokens</a>
+      <a class="card" style="--card:#fbe4ec" href="assets/basket.svg" download><img src="assets/basket.svg" alt="">Treasury Basket</a>
+      <a class="card" style="--card:#fdf0d8" href="assets/markets.svg" download><img src="assets/markets.svg" alt="">Markets</a>
+      <a class="card" style="--card:#e8e7ef" href="assets/verdict.svg" download><img src="assets/verdict.svg" alt="">Token Verdict</a>
+    </div>
+    <div class="tools"><a href="assets/quadra-icons.gif" download>Download GIF</a><a href="README.md">Read the build guide</a></div>
+  </section>
+  <section aria-labelledby="selection">
+    <h2 id="selection">Table interaction</h2>
+    <div class="window">
+      <header>Stocks</header>
+      <table>
+        <thead><tr><th scope="col">Company</th><th scope="col">Ticker</th></tr></thead>
+        <tbody>
+          <tr data-selected><td><button aria-pressed="true">NVIDIA</button></td><td>NVDAc</td></tr>
+          <tr><td><button aria-pressed="false">Alphabet</button></td><td>GOOGLc</td></tr>
+          <tr><td><button aria-pressed="false">Meta</button></td><td>METAc</td></tr>
+        </tbody>
+      </table>
+      <p role="status">NVDAc selected</p>
+    </div>
+  </section>
+</main>
+<footer><a href="https://quadracomputer.xyz/">Open Quadra</a> · <a href="https://github.com/madebyshun/interaction-craft">View source</a></footer>
+<script>
+const body = document.querySelector(".window tbody");
+const status = document.querySelector(".window [role=status]");
+body.addEventListener("click", (event) => {
+  const row = event.target.closest("tr");
+  if (!row) return;
+  const previous = body.querySelector("[data-selected]");
+  previous.removeAttribute("data-selected");
+  previous.querySelector("button").setAttribute("aria-pressed", "false");
+  row.setAttribute("data-selected", "");
+  row.querySelector("button").setAttribute("aria-pressed", "true");
+  status.textContent = row.cells[1].textContent + " selected";
+});
+</script>
+</body>
+</html>
