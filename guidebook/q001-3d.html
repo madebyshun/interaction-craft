@@ -583,47 +583,50 @@ for (let i = 0; i < 4; i++) {
 }
 registerPart(pcbGroup, new THREE.Vector3(-0.62, -0.04, 0.05));
 
-// --- D. Internal CRT Glass Tube + Copper Deflection Yoke ---
+// --- D. Internal CRT Glass Tube + Copper Deflection Yoke (unified -0.06 tilt frame) ---
 const crtGroup = new THREE.Group();
-// Curved CRT screen face
-const screenPlane = new THREE.Mesh(new THREE.PlaneGeometry(0.64, 0.48, 16, 12), matGlass);
+crtGroup.position.set(0, 0.11, 0.34);
+crtGroup.rotation.x = -0.06;
+
+// Curved CRT screen face — recessed cleanly behind +0.09 front bezel surface
+const screenPlane = new THREE.Mesh(new THREE.PlaneGeometry(0.65, 0.49, 18, 14), matGlass);
 const posAttr = screenPlane.geometry.attributes.position;
 for (let i = 0; i < posAttr.count; i++) {
   const vx = posAttr.getX(i);
   const vy = posAttr.getY(i);
-  // Authentic convex CRT glass bulge
-  const bulge = 0.032 * (1 - (vx * vx) / 0.16 - (vy * vy) / 0.10);
+  const bulge = 0.024 * (1 - (vx * vx) / 0.14 - (vy * vy) / 0.09);
   posAttr.setZ(i, Math.max(0, bulge));
 }
 screenPlane.geometry.computeVertexNormals();
-screenPlane.position.set(0, 0.89, 0.425);
-screenPlane.rotation.x = -0.06;
+screenPlane.position.set(0, 0.78, 0.042);
 crtGroup.add(screenPlane);
 
-// Glass funnel behind the screen (visible when exploded!)
-const funnel = new THREE.Mesh(new THREE.ConeGeometry(0.36, 0.48, 4), matRecess);
-funnel.rotation.x = -Math.PI / 2 - 0.06;
+// Glass funnel frustum strictly BEHIND the screen (z = -0.39 .. -0.01, never clips front!)
+const funnel = new THREE.Mesh(new THREE.CylinderGeometry(0.10, 0.28, 0.38, 4), matRecess);
+funnel.rotation.x = -Math.PI / 2;
 funnel.rotation.z = Math.PI / 4;
-funnel.position.set(0, 0.89, 0.16);
+funnel.position.set(0, 0.78, -0.20);
 crtGroup.add(funnel);
 
-const yoke = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.13, 0.16, 20), matCopper);
-yoke.rotation.x = Math.PI / 2 - 0.06;
-yoke.position.set(0, 0.88, -0.10);
+const yoke = new THREE.Mesh(new THREE.CylinderGeometry(0.10, 0.12, 0.14, 20), matCopper);
+yoke.rotation.x = Math.PI / 2;
+yoke.position.set(0, 0.78, -0.43);
 crtGroup.add(yoke);
 
-const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.22, 16), matCobalt);
-neck.rotation.x = Math.PI / 2 - 0.06;
-neck.position.set(0, 0.87, -0.24);
+const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.18, 16), matCobalt);
+neck.rotation.x = Math.PI / 2;
+neck.position.set(0, 0.78, -0.55);
 crtGroup.add(neck);
-registerPart(crtGroup, new THREE.Vector3(0, 0.16, 0.18));
+registerPart(crtGroup, new THREE.Vector3(0, 0.12, 0.16));
 
-// --- E. Front Bezel Faceplate (3.5° lean, recessed CRT frame, floppy slot, cobalt Q badge) ---
+// --- E. Front Bezel Faceplate (unified -0.06 tilt frame — every detail flush at z=+0.09) ---
 const frontGroup = new THREE.Group();
-// Outer front shell with cutout window for CRT
+frontGroup.position.set(0, 0.11, 0.34);
+frontGroup.rotation.x = -0.06;
+
 const frontOuter = new THREE.Shape();
 const fw = 0.94, fh = 1.21, fr = 0.055;
-const fx = -fw / 2, fy = 0.11;
+const fx = -fw / 2, fy = 0.0;
 frontOuter.moveTo(fx + fr, fy);
 frontOuter.lineTo(fx + fw - fr, fy);
 frontOuter.quadraticCurveTo(fx + fw, fy, fx + fw, fy + fr);
@@ -636,7 +639,7 @@ frontOuter.quadraticCurveTo(fx, fy, fx + fr, fy);
 
 const crtHole = new THREE.Path();
 const hw = 0.64, hh = 0.48, hr = 0.055;
-const hx = -hw / 2, hy = 0.65;
+const hx = -hw / 2, hy = 0.54;
 crtHole.moveTo(hx + hr, hy);
 crtHole.lineTo(hx + hw - hr, hy);
 crtHole.quadraticCurveTo(hx + hw, hy, hx + hw, hy + hr);
@@ -649,70 +652,55 @@ crtHole.quadraticCurveTo(hx, hy, hx + hr, hy);
 frontOuter.holes.push(crtHole);
 
 const frontGeo = new THREE.ExtrudeGeometry(frontOuter, {
-  depth: 0.20,
+  depth: 0.14,
   bevelEnabled: true,
   bevelSegments: 3,
-  bevelSize: 0.022,
-  bevelThickness: 0.022,
+  bevelSize: 0.02,
+  bevelThickness: 0.02,
 });
-frontGeo.translate(0, 0, -0.10);
+frontGeo.translate(0, 0, -0.07); // front surface is exactly z = +0.09
 const frontMesh = new THREE.Mesh(frontGeo, matBeige);
-frontMesh.position.set(0, 0, 0.36);
-frontMesh.rotation.x = -0.06;
 frontMesh.castShadow = true;
 frontMesh.receiveShadow = true;
 frontGroup.add(frontMesh);
 
-// Recessed dark CRT bezel trim
-const bezelLip = new THREE.Mesh(roundedBox(0.69, 0.53, 0.05, 0.06, 0.008), matRecess);
-bezelLip.position.set(0, 0.89, 0.42);
-bezelLip.rotation.x = -0.06;
-// Put it slightly behind glass
-bezelLip.position.z = 0.39;
-frontGroup.add(bezelLip);
-
-// Signature Horizontal Seam Line
-const seam = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.008, 0.015), matRecess);
-seam.position.set(0, 0.33, 0.485);
+// Signature Horizontal Seam Groove (flush on z = +0.088)
+const seam = new THREE.Mesh(new THREE.BoxGeometry(0.93, 0.008, 0.008), matRecess);
+seam.position.set(0, 0.22, 0.088);
 frontGroup.add(seam);
 
-// Cobalt Q-001 Badge (bottom-left)
-const qBadge = new THREE.Mesh(roundedBox(0.085, 0.085, 0.02, 0.014, 0.004), matCobalt);
-qBadge.position.set(-0.34, 0.42, 0.486);
-qBadge.rotation.x = -0.06;
+// Cobalt Q-001 Badge (low-profile inset flush at z = +0.091)
+const qBadge = new THREE.Mesh(roundedBox(0.082, 0.082, 0.008, 0.012, 0.002), matCobalt);
+qBadge.position.set(-0.34, 0.31, 0.091);
 frontGroup.add(qBadge);
-const qDot = new THREE.Mesh(new THREE.BoxGeometry(0.036, 0.036, 0.024), matButter);
-qDot.position.set(-0.34, 0.422, 0.49);
-qDot.rotation.x = -0.06;
+const qDot = new THREE.Mesh(new THREE.BoxGeometry(0.034, 0.034, 0.010), matButter);
+qDot.position.set(-0.34, 0.31, 0.092);
 frontGroup.add(qDot);
 
-// 3.5" Floppy Drive Slot (bottom-right)
-const floppySlot = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.024, 0.03), matInk);
-floppySlot.position.set(0.20, 0.43, 0.482);
-floppySlot.rotation.x = -0.06;
+// 3.5" Floppy Drive Slot (flush dark opening at z = +0.088)
+const floppySlot = new THREE.Mesh(new THREE.BoxGeometry(0.30, 0.018, 0.008), matInk);
+floppySlot.position.set(0.20, 0.32, 0.088);
 frontGroup.add(floppySlot);
-const floppyNotch = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.05, 0.03), matInk);
-floppyNotch.position.set(0.20, 0.43, 0.482);
-floppyNotch.rotation.x = -0.06;
+const floppyNotch = new THREE.Mesh(new THREE.BoxGeometry(0.065, 0.038, 0.008), matInk);
+floppyNotch.position.set(0.20, 0.32, 0.088);
 frontGroup.add(floppyNotch);
 
-registerPart(frontGroup, new THREE.Vector3(0, 0.04, 0.62));
-
-// --- F. Interactive Ejectable 3.5" Cobalt Floppy Disk ---
+// --- F. Interactive Ejectable 3.5" Cobalt Floppy Disk (parented to frontGroup!) ---
 const floppyGroup = new THREE.Group();
-const diskBody = new THREE.Mesh(roundedBox(0.28, 0.016, 0.30, 0.01, 0.003), matCobalt);
+const diskBody = new THREE.Mesh(roundedBox(0.27, 0.014, 0.28, 0.008, 0.002), matCobalt);
 diskBody.castShadow = true;
 floppyGroup.add(diskBody);
-const diskShutter = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.02, 0.10), matBeigeDark);
-diskShutter.position.set(0.02, 0, -0.09);
+const diskShutter = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.017, 0.09), matBeigeDark);
+diskShutter.position.set(0.02, 0, -0.08);
 floppyGroup.add(diskShutter);
-const diskLabel = new THREE.Mesh(new THREE.BoxGeometry(0.20, 0.019, 0.14), matButter);
-diskLabel.position.set(0, 0, 0.07);
+const diskLabel = new THREE.Mesh(new THREE.BoxGeometry(0.19, 0.016, 0.13), matButter);
+diskLabel.position.set(0, 0, 0.065);
 floppyGroup.add(diskLabel);
 
-floppyGroup.position.set(0.20, 0.43, 0.34); // resting inside drive
-floppyGroup.rotation.x = -0.06;
-quadraRig.add(floppyGroup);
+floppyGroup.position.set(0.20, 0.32, -0.07); // hidden inside drive when inserted
+frontGroup.add(floppyGroup);
+
+registerPart(frontGroup, new THREE.Vector3(0, 0.04, 0.58));
 
 // --- G. Matching Q-001 Mechanical Keyboard & Single-Button Mouse ---
 const deskGroup = new THREE.Group();
@@ -882,7 +870,7 @@ let shaderMode = 'studio';
 let autoSpin = true;
 let explodeTarget = 0;
 let explodeCurrent = 0;
-let floppyTargetZ = 0.34;
+let floppyTargetZ = -0.07;
 let camLerp = null;
 
 const camPresets = {
@@ -923,7 +911,7 @@ function setCamera(name) {
 
 function toggleFloppy() {
   floppyInserted = !floppyInserted;
-  floppyTargetZ = floppyInserted ? 0.34 : 0.74;
+  floppyTargetZ = floppyInserted ? -0.07 : 0.24;
   document.getElementById('btn-floppy').setAttribute('aria-pressed', String(!floppyInserted));
   playFloppySfx(!floppyInserted);
 }
@@ -1029,10 +1017,8 @@ function animate(now) {
     p.obj.position.copy(p.base).addScaledVector(p.explode, explodeCurrent);
   }
 
-  // Smooth floppy eject / insert (tracks front bezel explode offset too)
-  const targetZ = floppyTargetZ + explodeCurrent * 0.62;
-  floppyGroup.position.z += (targetZ - floppyGroup.position.z) * Math.min(1, dt * 10);
-  floppyGroup.position.y = 0.43 + explodeCurrent * 0.04;
+  // Smooth floppy eject / insert (local to frontGroup)
+  floppyGroup.position.z += (floppyTargetZ - floppyGroup.position.z) * Math.min(1, dt * 10);
 
   // Subtle breathing float + optional turntable
   if (autoSpin) {
