@@ -1,2 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="48" height="48" fill="none" stroke-linecap="square" stroke-linejoin="miter" shape-rendering="geometricPrecision"><title>verify</title><path d="M12 2.8 19 5.5v6.2c0 4.3-2.9 7.3-7 9-4.1-1.7-7-4.7-7-9V5.5Z" fill="#fffdf6" stroke="#24221e" stroke-width="1.5"/>
-    <path d="m8.4 11.8 2.5 2.5 4.7-5.1" stroke="#0a3dff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#24221e" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+<rect x="4" y="3" width="16" height="18" rx="2" fill="#fffdf6"/>
+<path d="M8 9h8M8 13h5"/>
+<circle cx="15.5" cy="15.5" r="3" fill="#0a3dff" stroke="#fffdf6" stroke-width="1.2"/>
+</svg>

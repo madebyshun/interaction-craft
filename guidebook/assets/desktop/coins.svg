@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="48" height="48" fill="none" stroke-linecap="square" stroke-linejoin="miter" shape-rendering="geometricPrecision"><title>coins</title><ellipse cx="9.5" cy="17.2" rx="5.5" ry="2.2" fill="#f4f0e6" stroke="#24221e" stroke-width="1.4"/>
-    <path d="M4 17.2v-3.2c0 1.2 2.5 2.2 5.5 2.2s5.5-1 5.5-2.2v3.2" fill="#fffdf6" stroke="#24221e" stroke-width="1.4"/>
-    <ellipse cx="9.5" cy="14" rx="5.5" ry="2.2" fill="#fffdf6" stroke="#24221e" stroke-width="1.4"/>
-    <circle cx="16.2" cy="9.2" r="4.6" fill="#0a3dff" stroke="#24221e" stroke-width="1.4"/>
-    <circle cx="16.2" cy="9.2" r="1.5" fill="#fffdf6"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#24221e" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="10" cy="13.5" r="5.5" fill="#fffdf6"/>
+<circle cx="14.5" cy="10.5" r="5.5" fill="#0a3dff"/>
+<path d="M12.5 10.5h4M14.5 8.5v4" stroke="#fffdf6" stroke-width="1.5"/>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+<title>Quadra Social · Never Holds Your Key (1:1)</title>
+<rect width="800" height="800" fill="#0a3dff"/>
+<rect x="44" y="44" width="712" height="712" fill="#fffdf6" stroke="#24221e" stroke-width="4"/>
+<text x="88" y="114" font-family="JetBrains Mono,ui-monospace,Menlo,monospace" font-size="16" fill="#0a3dff">SECURITY INVARIANT / 001</text>
+<text x="88" y="216" font-family="Inter,system-ui,Helvetica,Arial,sans-serif" font-weight="800" font-size="68" letter-spacing="-3" fill="#24221e">quadra</text>
+<text x="88" y="286" font-family="Inter,system-ui,Helvetica,Arial,sans-serif" font-weight="800" font-size="68" letter-spacing="-3" fill="#0a3dff">never holds</text>
+<text x="88" y="356" font-family="Inter,system-ui,Helvetica,Arial,sans-serif" font-weight="800" font-size="68" letter-spacing="-3" fill="#24221e">your key.</text>
+
+<rect x="88" y="424" width="624" height="176" fill="#f4f0e6" stroke="#24221e" stroke-width="2.5"/>
+<text x="122" y="476" font-family="JetBrains Mono,ui-monospace,Menlo,monospace" font-size="20" fill="#0a3dff">01 / local pre-sign trap scan</text>
+<text x="122" y="518" font-family="JetBrains Mono,ui-monospace,Menlo,monospace" font-size="20" fill="#24221e">02 / zero server-side private keys</text>
+<text x="122" y="560" font-family="JetBrains Mono,ui-monospace,Menlo,monospace" font-size="20" fill="#24221e">03 / every tx signed in your wallet</text>
+
+<text x="88" y="704" font-family="JetBrains Mono,ui-monospace,Menlo,monospace" font-size="18" fill="#565049">quadracomputer.xyz · base 8453</text>
+</svg>

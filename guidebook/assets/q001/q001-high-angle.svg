@@ -17,18 +17,18 @@
     <stop offset="100%" stop-color="#1621a8"/>
   </radialGradient>
 </defs>
-<ellipse cx="158" cy="204" rx="74" ry="11" fill="url(#shadow-dots)"/>
-<g stroke="#24221e" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><polygon points="166.4,229.0 206.4,195.4 206.4,184.0 166.4,217.6" fill="#cbc4b6"/><polygon points="93.6,208.6 166.4,229.0 166.4,217.6 93.6,197.2" fill="#d9d2c4"/><polygon points="168.7,220.5 212.7,183.5 212.7,109.2 203.7,96.6 168.7,116.4" fill="url(#dots-fine)"/><polygon points="200.7,193.6 212.7,183.5 212.7,109.2 203.7,96.6 200.7,97.9" fill="url(#dots-dense)" stroke="none"/><polygon points="168.7,220.5 212.7,183.5 212.7,109.2 203.7,96.6 168.7,116.4" fill="none"/><polygon points="122.3,73.9 203.7,96.6 168.7,116.4 87.3,93.6" fill="#f5f1e7"/><polygon points="87.3,197.7 168.7,220.5 168.7,116.4 87.3,93.6" fill="#faf7ef"/><g transform="matrix(-0.500 0.420 0.000 -0.875 212.703 194.919)"><path d="M10 22H44M10 27H44M10 32H44" fill="none" stroke-width="1.6"/></g><g transform="matrix(0.866 0.242 0.000 0.875 87.297 93.631)">
-      <rect x="9" y="10" width="76" height="67" rx="8" fill="#e5dfd2" stroke="none"/>
+<ellipse cx="154" cy="205" rx="76" ry="11" fill="url(#shadow-dots)"/>
+<g stroke="#24221e" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><polygon points="162.0,231.7 209.5,193.1 209.5,180.7 162.0,219.4" fill="#cbc4b6"/><polygon points="91.0,212.5 162.0,231.7 162.0,219.4 91.0,200.1" fill="#dad3c5"/><polygon points="163.7,223.6 217.7,179.7 217.7,100.3 207.7,88.1 166.7,113.5" fill="url(#dots-fine)"/><polygon points="198.7,195.2 217.7,179.7 217.7,100.3 207.7,88.1 198.7,93.5" fill="url(#dots-dense)" stroke="none"/><polygon points="163.7,223.6 217.7,179.7 217.7,100.3 207.7,88.1 166.7,113.5" fill="none"/><polygon points="126.3,66.0 207.7,88.1 166.7,113.5 85.3,91.4" fill="#f5f1e7"/><polygon points="82.3,201.6 163.7,223.6 166.7,113.5 85.3,91.4" fill="#faf7ef"/><g transform="matrix(-0.500 0.407 0.000 -0.883 217.703 192.078)"><path d="M12 22H52M12 27H52M12 32H52" fill="none" stroke-width="1.55"/></g><g transform="matrix(0.866 0.235 -0.025 0.903 85.297 91.402)">
+      <rect x="9" y="10" width="76" height="68" rx="8" fill="#e5dfd2" stroke="none"/>
       <path d="M10 17C10 12.5 13 10 17 10H77C81 10 84 12.5 84 17V21H10Z" fill="#cfc8ba" stroke="none"/>
-      <rect x="14" y="15" width="66" height="56" rx="6.5" fill="url(#crt-blue)" stroke="#24221e" stroke-width="1.5"/>
+      <rect x="14" y="15" width="66" height="57" rx="6.5" fill="url(#crt-blue)" stroke="#24221e" stroke-width="1.5"/>
       <path d="M18 22h58M18 27h58M18 32h58M18 37h58M18 42h58M18 47h58M18 52h58M18 57h58M18 62h58" stroke="#1824b5" stroke-width="0.7" opacity=".42"/>
       <path d="M20 26l19-7m-19 12 31-12" stroke="#fffdf6" stroke-width="1.15" opacity=".42"/>
-      <path d="M0 91H94" stroke="#565049" stroke-width="1.05"/>
-      <rect x="46" y="89.5" width="36" height="3.2" rx="1" fill="#24221e" stroke="none"/>
-      <circle cx="85.5" cy="91.1" r="0.9" fill="#24221e" stroke="none"/>
-      <rect x="11" y="81.5" width="7.5" height="7.5" rx="1.2" fill="#0a3dff" stroke="none"/>
-      <circle cx="14.7" cy="84.9" r="1.65" fill="none" stroke="#fffdf6" stroke-width="1"/>
-      <path d="M16.35 84.9v2.7" stroke="#fffdf6" stroke-width="1"/>
+      <path d="M0 93H94" stroke="#565049" stroke-width="1.05"/>
+      <rect x="46" y="91.5" width="36" height="3.2" rx="1" fill="#24221e" stroke="none"/>
+      <circle cx="85.5" cy="93.1" r="0.9" fill="#24221e" stroke="none"/>
+      <rect x="11" y="83" width="7.5" height="7.5" rx="1.2" fill="#0a3dff" stroke="none"/>
+      <circle cx="14.7" cy="86.4" r="1.65" fill="none" stroke="#fffdf6" stroke-width="1"/>
+      <path d="M16.35 86.4v2.7" stroke="#fffdf6" stroke-width="1"/>
     </g></g>
 </svg>

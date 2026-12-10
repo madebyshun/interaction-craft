@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 320">
+<title>656 Tokenized Stock LPs · Fees vs Impermanent Loss</title>
+<rect width="560" height="320" fill="#fffdf6"/>
+<path d="M0 40H560M0 80H560M0 120H560M0 160H560M0 200H560M0 240H560M0 280H560" stroke="#e9e4d9" stroke-width="1"/>
+<text x="24" y="34" font-family="JetBrains Mono,ui-monospace,Menlo,monospace" font-size="11" fill="#0a3dff">CHART 02 / 656 POOLS · BITQUERY AUDIT</text>
+<text x="24" y="56" font-family="Inter,system-ui,Helvetica,Arial,sans-serif" font-weight="700" font-size="20" letter-spacing="-0.6" fill="#24221e">lp fees earned vs impermanent loss</text>
+
+<!-- Axis -->
+<path d="M72 232H512M72 90V232" stroke="#24221e" stroke-width="1.5"/>
+<!-- Fees bar ($7.3M -> height 95) -->
+<rect x="132" y="137" width="96" height="95" fill="#0a3dff" stroke="#24221e" stroke-width="1.5"/>
+<text x="180" y="126" text-anchor="middle" font-family="Newsreader,Georgia,serif" font-style="italic" font-size="22" fill="#0a3dff">$7.3M</text>
+<text x="180" y="252" text-anchor="middle" font-family="JetBrains Mono,ui-monospace,Menlo,monospace" font-size="11.5" fill="#24221e">lp fees earned</text>
+
+<!-- IL bar ($9.7M -> height 126) -->
+<rect x="316" y="106" width="96" height="126" fill="#d6342b" stroke="#24221e" stroke-width="1.5"/>
+<text x="364" y="95" text-anchor="middle" font-family="Newsreader,Georgia,serif" font-style="italic" font-size="22" fill="#d6342b">-$9.7M</text>
+<text x="364" y="252" text-anchor="middle" font-family="JetBrains Mono,ui-monospace,Menlo,monospace" font-size="11.5" fill="#24221e">impermanent loss</text>
+
+<text x="24" y="294" font-family="JetBrains Mono,ui-monospace,Menlo,monospace" font-size="10.5" fill="#565049">net lp deficit: -$2.4M across 656 tokenized stock pools</text>
+</svg>

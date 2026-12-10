@@ -17,18 +17,18 @@
     <stop offset="100%" stop-color="#1621a8"/>
   </radialGradient>
 </defs>
-<ellipse cx="158" cy="204" rx="74" ry="11" fill="url(#shadow-dots)"/>
-<g stroke="#24221e" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><polygon points="108.0,202.0 192.0,202.0 192.0,189.0 108.0,189.0" fill="#d9d2c4"/><polygon points="103.0,189.0 197.0,189.0 197.0,70.0 103.0,70.0" fill="#faf7ef"/><g transform="matrix(1.000 0.000 0.000 1.000 103.000 70.000)">
-      <rect x="9" y="10" width="76" height="67" rx="8" fill="#e5dfd2" stroke="none"/>
+<ellipse cx="154" cy="205" rx="76" ry="11" fill="url(#shadow-dots)"/>
+<g stroke="#24221e" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><polygon points="109.0,203.0 191.0,203.0 191.0,189.0 109.0,189.0" fill="#dad3c5"/><polygon points="103.0,189.0 197.0,189.0 197.0,67.0 103.0,67.0" fill="#faf7ef"/><g transform="matrix(1.000 0.000 0.000 1.000 103.000 67.000)">
+      <rect x="9" y="10" width="76" height="68" rx="8" fill="#e5dfd2" stroke="none"/>
       <path d="M10 17C10 12.5 13 10 17 10H77C81 10 84 12.5 84 17V21H10Z" fill="#cfc8ba" stroke="none"/>
-      <rect x="14" y="15" width="66" height="56" rx="6.5" fill="url(#crt-blue)" stroke="#24221e" stroke-width="1.5"/>
+      <rect x="14" y="15" width="66" height="57" rx="6.5" fill="url(#crt-blue)" stroke="#24221e" stroke-width="1.5"/>
       <path d="M18 22h58M18 27h58M18 32h58M18 37h58M18 42h58M18 47h58M18 52h58M18 57h58M18 62h58" stroke="#1824b5" stroke-width="0.7" opacity=".42"/>
       <path d="M20 26l19-7m-19 12 31-12" stroke="#fffdf6" stroke-width="1.15" opacity=".42"/>
-      <path d="M0 91H94" stroke="#565049" stroke-width="1.05"/>
-      <rect x="46" y="89.5" width="36" height="3.2" rx="1" fill="#24221e" stroke="none"/>
-      <circle cx="85.5" cy="91.1" r="0.9" fill="#24221e" stroke="none"/>
-      <rect x="11" y="81.5" width="7.5" height="7.5" rx="1.2" fill="#0a3dff" stroke="none"/>
-      <circle cx="14.7" cy="84.9" r="1.65" fill="none" stroke="#fffdf6" stroke-width="1"/>
-      <path d="M16.35 84.9v2.7" stroke="#fffdf6" stroke-width="1"/>
+      <path d="M0 93H94" stroke="#565049" stroke-width="1.05"/>
+      <rect x="46" y="91.5" width="36" height="3.2" rx="1" fill="#24221e" stroke="none"/>
+      <circle cx="85.5" cy="93.1" r="0.9" fill="#24221e" stroke="none"/>
+      <rect x="11" y="83" width="7.5" height="7.5" rx="1.2" fill="#0a3dff" stroke="none"/>
+      <circle cx="14.7" cy="86.4" r="1.65" fill="none" stroke="#fffdf6" stroke-width="1"/>
+      <path d="M16.35 86.4v2.7" stroke="#fffdf6" stroke-width="1"/>
     </g></g>
 </svg>

@@ -3,79 +3,100 @@ import { writeFileSync } from 'node:fs';
 const save = (path, svg) => writeFileSync(new URL('assets/' + path, import.meta.url), svg + '\n');
 
 // ---------------------------------------------------------------------------
-// 1. REDESIGNED QUADRA IDENTITY (Swiss / Braun lowercase geometric grotesk
-//    paired with the iconic Q-001 rounded cobalt keycap 'q' mark)
+// 1. CANONICAL QUADRA LOGOMARK (from public/brand/icon.svg) + VECTOR LOGOTYPE
 // ---------------------------------------------------------------------------
-// Lowercase 'quadra' constructed on a 44-unit vertical grid (baseline y=35, x-height y=11..35, stroke ~5.4)
-// Letters: q (x=54..80), u (x=86..110), a (x=116..140), d (x=146..172), r (x=179..196), a (x=200..224)
-const wordmarkPaths = [
-  // q: circle bowl + right stem descending to y=43
-  'M66.5 11C59.3 11 54 16.3 54 23.2C54 30.1 59.3 35.4 66.2 35.4C69.6 35.4 72.3 34.1 74 32V43H79.6V11.6H74V14.4C72.3 12.3 69.7 11 66.5 11ZM67 15.8C71.1 15.8 74 18.9 74 23.2C74 27.5 71.1 30.6 67 30.6C62.8 30.6 59.8 27.5 59.8 23.2C59.8 18.9 62.8 15.8 67 15.8Z',
-  // u: clean U-bowl + right stem
-  'M86.5 11.6V25.5C86.5 31.8 90.4 35.4 96.4 35.4C99.9 35.4 102.6 34 104.3 31.7V34.8H109.9V11.6H104.3V24.6C104.3 28.4 101.9 30.6 98.2 30.6C94.5 30.6 92.1 28.5 92.1 24.5V11.6H86.5Z',
-  // a (first): geometric single-story circular 'a' matching Swiss grotesk
-  'M127.5 11C120.3 11 115 16.3 115 23.2C115 30.1 120.3 35.4 127.2 35.4C130.6 35.4 133.3 34.1 135 32V34.8H140.6V11.6H135V14.4C133.3 12.3 130.7 11 127.5 11ZM128 15.8C132.1 15.8 135 18.9 135 23.2C135 27.5 132.1 30.6 128 30.6C123.8 30.6 120.8 27.5 120.8 23.2C120.8 18.9 123.8 15.8 128 15.8Z',
-  // d: circular bowl + tall right ascender from y=2
-  'M159.5 11C152.3 11 147 16.3 147 23.2C147 30.1 152.3 35.4 159.2 35.4C162.6 35.4 165.3 34.1 167 32V34.8H172.6V2H167V14.4C165.3 12.3 162.7 11 159.5 11ZM160 15.8C164.1 15.8 167 18.9 167 23.2C167 27.5 164.1 30.6 160 30.6C155.8 30.6 152.8 27.5 152.8 23.2C152.8 18.9 155.8 15.8 160 15.8Z',
-  // r: crisp vertical stem + architectural shoulder
-  'M179.6 11.6V34.8H185.2V22.4C185.2 18.3 187.7 16.1 191.6 16.1C192.6 16.1 193.5 16.2 194.2 16.4V11.1C193.4 11 192.7 11 192 11C188.6 11 186.4 12.4 185.1 15.1V11.6H179.6Z',
-  // a (second)
-  'M209.5 11C202.3 11 197 16.3 197 23.2C197 30.1 202.3 35.4 209.2 35.4C212.6 35.4 215.3 34.1 217 32V34.8H222.6V11.6H217V14.4C215.3 12.3 212.7 11 209.5 11ZM210 15.8C214.1 15.8 217 18.9 217 23.2C217 27.5 214.1 30.6 210 30.6C205.8 30.6 202.8 27.5 202.8 23.2C202.8 18.9 205.8 15.8 210 15.8Z',
+const pixelDark = 'M6 5h20v1h-20zM5 6h1v1h-1zM26 6h1v1h-1zM5 7h1v1h-1zM7 7h18v1h-18zM26 7h1v1h-1zM5 8h1v1h-1zM7 8h1v1h-1zM24 8h1v1h-1zM26 8h1v1h-1zM5 9h1v1h-1zM7 9h1v1h-1zM24 9h1v1h-1zM26 9h1v1h-1zM5 10h1v1h-1zM7 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM5 11h1v1h-1zM7 11h1v1h-1zM24 11h1v1h-1zM26 11h1v1h-1zM5 12h1v1h-1zM7 12h1v1h-1zM24 12h1v1h-1zM26 12h1v1h-1zM5 13h1v1h-1zM7 13h1v1h-1zM24 13h1v1h-1zM26 13h1v1h-1zM5 14h1v1h-1zM7 14h1v1h-1zM24 14h1v1h-1zM26 14h1v1h-1zM5 15h1v1h-1zM7 15h1v1h-1zM24 15h1v1h-1zM26 15h1v1h-1zM5 16h1v1h-1zM7 16h1v1h-1zM24 16h1v1h-1zM26 16h1v1h-1zM5 17h1v1h-1zM7 17h1v1h-1zM24 17h1v1h-1zM26 17h1v1h-1zM5 18h1v1h-1zM7 18h1v1h-1zM24 18h1v1h-1zM26 18h1v1h-1zM5 19h1v1h-1zM7 19h18v1h-18zM26 19h1v1h-1zM5 20h1v1h-1zM26 20h1v1h-1zM5 21h1v1h-1zM26 21h1v1h-1zM5 22h1v1h-1zM17 22h6v1h-6zM26 22h1v1h-1zM5 23h1v1h-1zM26 23h1v1h-1zM5 24h1v1h-1zM26 24h1v1h-1zM5 25h1v1h-1zM26 25h1v1h-1zM6 26h20v1h-20zM7 27h1v1h-1zM24 27h1v1h-1zM7 28h18v1h-18z';
+const pixelBody = 'M6 6h20v1h-20zM6 7h1v1h-1zM25 7h1v1h-1zM6 8h1v1h-1zM25 8h1v1h-1zM6 9h1v1h-1zM25 9h1v1h-1zM6 10h1v1h-1zM25 10h1v1h-1zM6 11h1v1h-1zM25 11h1v1h-1zM6 12h1v1h-1zM25 12h1v1h-1zM6 13h1v1h-1zM25 13h1v1h-1zM6 14h1v1h-1zM25 14h1v1h-1zM6 15h1v1h-1zM25 15h1v1h-1zM6 16h1v1h-1zM25 16h1v1h-1zM6 17h1v1h-1zM25 17h1v1h-1zM6 18h1v1h-1zM25 18h1v1h-1zM6 19h1v1h-1zM25 19h1v1h-1zM6 20h20v1h-20zM6 21h20v1h-20zM6 22h2v1h-2zM10 22h7v1h-7zM23 22h3v1h-3zM6 23h20v1h-20zM6 24h20v1h-20z';
+const pixelScreen = 'M8 8h16v1h-16zM8 9h5v1h-5zM19 9h5v1h-5zM8 10h4v1h-4zM14 10h4v1h-4zM20 10h4v1h-4zM8 11h3v1h-3zM13 11h6v1h-6zM21 11h3v1h-3zM8 12h3v1h-3zM13 12h6v1h-6zM21 12h3v1h-3zM8 13h3v1h-3zM13 13h6v1h-6zM21 13h3v1h-3zM8 14h3v1h-3zM13 14h3v1h-3zM18 14h1v1h-1zM21 14h3v1h-3zM8 15h3v1h-3zM13 15h4v1h-4zM20 15h4v1h-4zM8 16h4v1h-4zM14 16h4v1h-4zM20 16h4v1h-4zM8 17h5v1h-5zM19 17h1v1h-1zM22 17h2v1h-2zM8 18h16v1h-16zM8 22h2v1h-2z';
+const pixelQ = 'M13 9h6v1h-6zM12 10h2v1h-2zM18 10h2v1h-2zM11 11h2v1h-2zM19 11h2v1h-2zM11 12h2v1h-2zM19 12h2v1h-2zM11 13h2v1h-2zM19 13h2v1h-2zM11 14h2v1h-2zM16 14h2v1h-2zM19 14h2v1h-2zM11 15h2v1h-2zM17 15h3v1h-3zM12 16h2v1h-2zM18 16h2v1h-2zM13 17h6v1h-6zM20 17h2v1h-2z';
+const pixelBase = 'M6 25h20v1h-20zM8 27h16v1h-16z';
+
+const canonicalLogomark = (scale = 1, tx = 0, ty = 0, monochromeWhite = false) => monochromeWhite
+  ? `<g transform="translate(${tx} ${ty}) scale(${scale})" shape-rendering="crispEdges">
+      <path fill="#fffdf6" d="${pixelDark}"/>
+      <path fill="#0a3dff" d="${pixelBody}${pixelScreen}${pixelBase}"/>
+      <path fill="#fffdf6" d="${pixelQ}"/>
+    </g>`
+  : `<g transform="translate(${tx} ${ty}) scale(${scale})" shape-rendering="crispEdges">
+      <path fill="#24221e" d="${pixelDark}"/>
+      <path fill="#f4f0e6" d="${pixelBody}"/>
+      <path fill="#0a3dff" d="${pixelScreen}"/>
+      <path fill="#fffdf6" d="${pixelQ}"/>
+      <path fill="#b8b2a4" d="${pixelBase}"/>
+    </g>`;
+
+// Standalone canonical logomarks
+save('brand/icon.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><title>Quadra logomark</title>${canonicalLogomark(1, 0, 0, false)}</svg>`);
+save('brand/icon-white.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><title>Quadra logomark white</title>${canonicalLogomark(1, 0, 0, true)}</svg>`);
+
+// Custom vector lowercase 'quadra' logotype (tight Swiss grotesk, zero system font fallback)
+// Letters positioned from x=0..186, baseline y=34, ascender y=2, descender y=42
+const logotypeGlyphs = [
+  // q (0..26)
+  'M12.5 11C5.3 11 0 16.3 0 23.2C0 30.1 5.3 35.4 12.2 35.4C15.6 35.4 18.3 34.1 20 32V43H25.6V11.6H20V14.4C18.3 12.3 15.7 11 12.5 11ZM13 15.8C17.1 15.8 20 18.9 20 23.2C20 27.5 17.1 30.6 13 30.6C8.8 30.6 5.8 27.5 5.8 23.2C5.8 18.9 8.8 15.8 13 15.8Z',
+  // u (32..56)
+  'M32.5 11.6V25.5C32.5 31.8 36.4 35.4 42.4 35.4C45.9 35.4 48.6 34 50.3 31.7V34.8H55.9V11.6H50.3V24.6C50.3 28.4 47.9 30.6 44.2 30.6C40.5 30.6 38.1 28.5 38.1 24.5V11.6H32.5Z',
+  // a (61..87)
+  'M73.5 11C66.3 11 61 16.3 61 23.2C61 30.1 66.3 35.4 73.2 35.4C76.6 35.4 79.3 34.1 81 32V34.8H86.6V11.6H81V14.4C79.3 12.3 76.7 11 73.5 11ZM74 15.8C78.1 15.8 81 18.9 81 23.2C81 27.5 78.1 30.6 74 30.6C69.8 30.6 66.8 27.5 66.8 23.2C66.8 18.9 69.8 15.8 74 15.8Z',
+  // d (93..119)
+  'M105.5 11C98.3 11 93 16.3 93 23.2C93 30.1 98.3 35.4 105.2 35.4C108.6 35.4 111.3 34.1 113 32V34.8H118.6V2H113V14.4C111.3 12.3 108.7 11 105.5 11ZM106 15.8C110.1 15.8 113 18.9 113 23.2C113 27.5 110.1 30.6 106 30.6C101.8 30.6 98.8 27.5 98.8 23.2C98.8 18.9 101.8 15.8 106 15.8Z',
+  // r (125..141)
+  'M125.6 11.6V34.8H131.2V22.4C131.2 18.3 133.7 16.1 137.6 16.1C138.6 16.1 139.5 16.2 140.2 16.4V11.1C139.4 11 138.7 11 138 11C134.6 11 132.4 12.4 131.1 15.1V11.6H125.6Z',
+  // a (143..169)
+  'M155.5 11C148.3 11 143 16.3 143 23.2C143 30.1 148.3 35.4 155.2 35.4C158.6 35.4 161.3 34.1 163 32V34.8H168.6V11.6H163V14.4C161.3 12.3 158.7 11 155.5 11ZM156 15.8C160.1 15.8 163 18.9 163 23.2C163 27.5 160.1 30.6 156 30.6C151.8 30.6 148.8 27.5 148.8 23.2C148.8 18.9 151.8 15.8 156 15.8Z',
 ].join(' ');
 
-// Q-001 hardware badge (40x40 rounded square with inner CRT bezel + crisp lowercase 'q')
-const badgeMark = (boxFill, glyphFill, bezelStroke) => `
-  <rect x="2" y="3" width="38" height="38" rx="8" fill="${boxFill}"/>
-  <rect x="6.5" y="7.5" width="29" height="29" rx="4.5" fill="none" stroke="${bezelStroke}" stroke-width="1.5" opacity=".35"/>
-  <path fill="${glyphFill}" fill-rule="evenodd" d="M20.2 13.5C15.6 13.5 12.2 16.9 12.2 21.4C12.2 25.9 15.6 29.3 20.1 29.3C22.2 29.3 23.9 28.5 25 27.1V34H28.8V13.9H25V15.7C23.9 14.3 22.3 13.5 20.2 13.5ZM20.5 16.8C23.2 16.8 25 18.8 25 21.4C25 24 23.2 26 20.5 26C17.8 26 16 24 16 21.4C16 18.8 17.8 16.8 20.5 16.8Z"/>
-`;
+// Standalone logotype only
+save('brand/logotype.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 182 46">
+<title>Quadra logotype</title>
+<path fill="#24221e" fill-rule="evenodd" d="${logotypeGlyphs}"/>
+<rect x="174" y="29" width="6" height="6" rx="1" fill="#0a3dff"/>
+</svg>`);
 
-// On warm paper (#fffdf6): cobalt Q-badge + warm ink lowercase 'quadra' + cobalt square period
+// Full lockup on warm paper: Canonical pixel CRT logomark + vector 'quadra.' logotype
 save('brand/wordmark.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 242 46">
-<title>Quadra wordmark</title>
-${badgeMark('#0a3dff', '#fffdf6', '#fffdf6')}
-<path fill="#24221e" fill-rule="evenodd" d="${wordmarkPaths}"/>
-<rect x="229" y="29" width="6.5" height="6.5" rx="1" fill="#0a3dff"/>
+<title>Quadra logo lockup (paper)</title>
+${canonicalLogomark(1.45, -4, -1, false)}
+<g transform="translate(52 1)">
+  <path fill="#24221e" fill-rule="evenodd" d="${logotypeGlyphs}"/>
+  <rect x="174" y="29" width="6" height="6" rx="1" fill="#0a3dff"/>
+</g>
 </svg>`);
 
-// On cobalt (#0a3dff): warm-paper Q-badge + warm-paper lowercase 'quadra' + subtle warm-paper period
+// Full lockup on cobalt: White/paper pixel CRT logomark + white/paper 'quadra.' logotype
 save('brand/logo-on-blue.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 242 46">
-<title>Quadra wordmark on cobalt</title>
-${badgeMark('#fffdf6', '#0a3dff', '#0a3dff')}
-<path fill="#fffdf6" fill-rule="evenodd" d="${wordmarkPaths}"/>
-<rect x="229" y="29" width="6.5" height="6.5" rx="1" fill="#fffdf6"/>
-</svg>`);
-
-// Standalone 64x64 brand icon
-save('brand/icon.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-<title>Quadra icon</title>
-<rect x="4" y="4" width="56" height="56" rx="12" fill="#0a3dff"/>
-<rect x="10.5" y="10.5" width="43" height="43" rx="6.5" fill="none" stroke="#fffdf6" stroke-width="2" opacity=".35"/>
-<path fill="#fffdf6" fill-rule="evenodd" d="M30.5 19.5C23.8 19.5 18.8 24.5 18.8 31.1C18.8 37.7 23.8 42.7 30.3 42.7C33.4 42.7 35.9 41.5 37.5 39.5V49.6H43.1V20.1H37.5V22.7C35.9 20.7 33.6 19.5 30.5 19.5ZM31 24.3C34.9 24.3 37.5 27.2 37.5 31.1C37.5 35 34.9 37.9 31 37.9C27.1 37.9 24.4 35 24.4 31.1C24.4 27.2 27.1 24.3 31 24.3Z"/>
+<title>Quadra logo lockup (cobalt)</title>
+${canonicalLogomark(1.45, -4, -1, true)}
+<g transform="translate(52 1)">
+  <path fill="#fffdf6" fill-rule="evenodd" d="${logotypeGlyphs}"/>
+  <rect x="174" y="29" width="6" height="6" rx="1" fill="#fffdf6"/>
+</g>
 </svg>`);
 
 // ---------------------------------------------------------------------------
-// 2. Q-001 ORTHOGRAPHIC VIEWS — TRUE SLOPED-ROOF & REAR-CHAMFERED CHASSIS
-//    Matching src/assets/quadra-q001.svg industrial silhouette
+// 2. Q-001 ORTHOGRAPHIC VIEWS — TRUE MACINTOSH PLUS PROPORTIONS
+//    Real Mac Plus ratio: Width 244mm : Depth 277mm : Height 345mm (D > W!)
+//    With slight 3.5deg backward-leaning front bezel, sloped top, rear chamfer
 // ---------------------------------------------------------------------------
 const views = [
   ['front', 0, 0],
   ['front-left', -28, 9],
   ['front-right', 28, 9],
   ['right-profile', 90, 0],
-  ['high-angle', 30, 29],
+  ['high-angle', 30, 28],
   ['rear', 148, 9],
 ];
 
-const halfW = 47;          // 94 wide
-const frontZ = 44;         // front bezel plane
-const chamferZ = -26;      // where sloped roof meets 45-deg rear chamfer
-const rearZ = -44;         // rear panel plane
+const halfW = 47;          // 94 wide (244mm)
+const frontBottomZ = 54;   // 108 deep (277mm) -> deeper than wide!
+const frontTopZ = 48;      // subtle 3.5deg backward lean of the Mac Plus front face
+const chamferZ = -34;      // top slope meets rear chamfer
+const rearZ = -54;         // flat rear panel
 const baseBottom = 0;
-const bodyBottom = 13;
-const frontTop = 132;      // tall Macintosh-era front crown
-const rearTop = 121;       // gentle downward roof slope
-const rearShoulder = 98;   // rear chamfer shoulder
+const bodyBottom = 14;
+const frontTop = 136;      // 136 tall (345mm)
+const rearTop = 127;       // gentle downward roof slope
+const rearShoulder = 104;  // rear chamfer shoulder
 
 for (const [name, degrees, tilt] of views) {
   const yaw = degrees * Math.PI / 180;
@@ -87,16 +108,15 @@ for (const [name, degrees, tilt] of views) {
 
   const project = (x, y, z) => [
     150 + x * cosY - z * sinY,
-    202 - y * cosP + (x * sinY + z * cosY) * sinP,
+    203 - y * cosP + (x * sinY + z * cosY) * sinP,
   ];
 
-  // Signed screen-space normal test so we only draw visible faces cleanly
+  // Camera is at (+sinY*cosP, +sinP, +cosY*cosP) looking at origin
   const isFacing = (nx, ny, nz) => {
-    // Camera looks from (+sinY*cosP, +sinP, +cosY*cosP) toward origin
     const vx = sinY * cosP;
     const vy = sinP;
     const vz = cosY * cosP;
-    return nx * vx + ny * vy + nz * vz > 0.01;
+    return nx * vx + ny * vy + nz * vz > 0.015;
   };
 
   const poly = (pts, fill, extra = '') =>
@@ -111,31 +131,29 @@ for (const [name, degrees, tilt] of views) {
 
   const faces = [];
 
-  // A. Recessed base pedestal (inset 5px on sides & front)
-  const bx = halfW - 5;
-  const bfz = frontZ - 4;
-  const brz = rearZ + 4;
+  // A. Recessed pedestal base (tucked 6px inside chassis)
+  const bx = halfW - 6;
+  const bfz = frontBottomZ - 7;
+  const brz = rearZ + 6;
   if (isFacing(-1, 0, 0)) faces.push(poly([[-bx, baseBottom, brz], [-bx, baseBottom, bfz], [-bx, bodyBottom, bfz], [-bx, bodyBottom, brz]], '#cbc4b6'));
   if (isFacing(1, 0, 0))  faces.push(poly([[bx, baseBottom, bfz], [bx, baseBottom, brz], [bx, bodyBottom, brz], [bx, bodyBottom, bfz]], '#cbc4b6'));
-  if (isFacing(0, 0, 1))  faces.push(poly([[-bx, baseBottom, bfz], [bx, baseBottom, bfz], [bx, bodyBottom, bfz], [-bx, bodyBottom, bfz]], '#d9d2c4'));
+  if (isFacing(0, 0, 1))  faces.push(poly([[-bx, baseBottom, bfz], [bx, baseBottom, bfz], [bx, bodyBottom, bfz], [-bx, bodyBottom, bfz]], '#dad3c5'));
   if (isFacing(0, 0, -1)) faces.push(poly([[bx, baseBottom, brz], [-bx, baseBottom, brz], [-bx, bodyBottom, brz], [bx, bodyBottom, brz]], '#c7c0b2'));
 
-  // B. Main Q-001 sloped-and-chamfered chassis
-  // Side faces (5-vertex iconic silhouette!)
+  // B. Main Macintosh Plus / Q-001 chassis (5-vertex true side profile with tilted front & rear chamfer)
   const sideProfile = (sx) => [
-    [sx, bodyBottom, frontZ],
+    [sx, bodyBottom, frontBottomZ],
     [sx, bodyBottom, rearZ],
     [sx, rearShoulder, rearZ],
     [sx, rearTop, chamferZ],
-    [sx, frontTop, frontZ],
+    [sx, frontTop, frontTopZ],
   ];
-  // Deeper rear halftone band on side panel (matches prod Q-001 shading)
   const rearShadeBand = (sx) => [
-    [sx, bodyBottom, chamferZ + 6],
+    [sx, bodyBottom, -16],
     [sx, bodyBottom, rearZ],
     [sx, rearShoulder, rearZ],
     [sx, rearTop, chamferZ],
-    [sx, rearTop + 1.5, chamferZ + 6],
+    [sx, rearTop + 2.2, -16],
   ];
 
   if (isFacing(-1, 0, 0)) {
@@ -159,69 +177,72 @@ for (const [name, degrees, tilt] of views) {
     ], '#f1ece1'));
   }
 
-  // Rear-top 45-deg chamfer face (normal points up & back)
-  if (isFacing(0, 0.62, -0.78)) {
+  // Rear-top angled chamfer face
+  if (isFacing(0, 0.66, -0.75)) {
     faces.push(poly([
       [halfW, rearShoulder, rearZ],
       [-halfW, rearShoulder, rearZ],
       [-halfW, rearTop, chamferZ],
       [halfW, rearTop, chamferZ],
-    ], '#e9e3d6'));
+    ], '#e8e2d5'));
   }
 
-  // Sloped top roof face (normal points up & slightly back)
-  if (isFacing(0, 0.988, -0.155)) {
+  // Sloped top roof face
+  if (isFacing(0, 0.994, -0.11)) {
     faces.push(poly([
       [-halfW, rearTop, chamferZ],
       [halfW, rearTop, chamferZ],
-      [halfW, frontTop, frontZ],
-      [-halfW, frontTop, frontZ],
+      [halfW, frontTop, frontTopZ],
+      [-halfW, frontTop, frontTopZ],
     ], '#f5f1e7'));
   }
 
-  // Front face (y = bodyBottom..frontTop)
-  if (isFacing(0, 0, 1)) {
+  // Tilted front face (leans back 6px from frontBottomZ=54 to frontTopZ=48)
+  if (isFacing(0, 0.049, 0.998)) {
     faces.push(poly([
-      [-halfW, bodyBottom, frontZ],
-      [halfW, bodyBottom, frontZ],
-      [halfW, frontTop, frontZ],
-      [-halfW, frontTop, frontZ],
+      [-halfW, bodyBottom, frontBottomZ],
+      [halfW, bodyBottom, frontBottomZ],
+      [halfW, frontTop, frontTopZ],
+      [-halfW, frontTop, frontTopZ],
     ], '#faf7ef'));
   }
 
-  // C. Surface details (side vents, front CRT bezel + floppy + q badge, rear ports)
+  // C. Surface details
   const details = [];
 
   if (isFacing(-1, 0, 0)) {
-    details.push(group((u, v) => [-halfW, v, rearZ + u], '<path d="M10 22H44M10 27H44M10 32H44" fill="none" stroke-width="1.6"/>'));
+    details.push(group((u, v) => [-halfW, v, rearZ + u], '<path d="M12 22H52M12 27H52M12 32H52" fill="none" stroke-width="1.55"/>'));
   }
   if (isFacing(1, 0, 0)) {
-    details.push(group((u, v) => [halfW, v, rearZ + u], '<path d="M10 22H44M10 27H44M10 32H44" fill="none" stroke-width="1.6"/>'));
+    details.push(group((u, v) => [halfW, v, rearZ + u], '<path d="M12 22H52M12 27H52M12 32H52" fill="none" stroke-width="1.55"/>'));
   }
 
-  if (isFacing(0, 0, 1)) {
-    // Front face coordinates: u in [0..94] left-to-right, v in [0..119] top-to-bottom
-    details.push(group((u, v) => [-halfW + u, frontTop - v, frontZ], `
-      <rect x="9" y="10" width="76" height="67" rx="8" fill="#e5dfd2" stroke="none"/>
+  if (isFacing(0, 0.049, 0.998)) {
+    // Map (u, v) cleanly onto the tilted front plane: u in [0..94], v in [0..122] top-to-bottom
+    const dz = (frontBottomZ - frontTopZ) / (frontTop - bodyBottom);
+    details.push(group((u, v) => [-halfW + u, frontTop - v, frontTopZ + v * dz], `
+      <rect x="9" y="10" width="76" height="68" rx="8" fill="#e5dfd2" stroke="none"/>
       <path d="M10 17C10 12.5 13 10 17 10H77C81 10 84 12.5 84 17V21H10Z" fill="#cfc8ba" stroke="none"/>
-      <rect x="14" y="15" width="66" height="56" rx="6.5" fill="url(#crt-blue)" stroke="#24221e" stroke-width="1.5"/>
+      <rect x="14" y="15" width="66" height="57" rx="6.5" fill="url(#crt-blue)" stroke="#24221e" stroke-width="1.5"/>
       <path d="M18 22h58M18 27h58M18 32h58M18 37h58M18 42h58M18 47h58M18 52h58M18 57h58M18 62h58" stroke="#1824b5" stroke-width="0.7" opacity=".42"/>
       <path d="M20 26l19-7m-19 12 31-12" stroke="#fffdf6" stroke-width="1.15" opacity=".42"/>
-      <path d="M0 91H94" stroke="#565049" stroke-width="1.05"/>
-      <rect x="46" y="89.5" width="36" height="3.2" rx="1" fill="#24221e" stroke="none"/>
-      <circle cx="85.5" cy="91.1" r="0.9" fill="#24221e" stroke="none"/>
-      <rect x="11" y="81.5" width="7.5" height="7.5" rx="1.2" fill="#0a3dff" stroke="none"/>
-      <circle cx="14.7" cy="84.9" r="1.65" fill="none" stroke="#fffdf6" stroke-width="1"/>
-      <path d="M16.35 84.9v2.7" stroke="#fffdf6" stroke-width="1"/>
+      <path d="M0 93H94" stroke="#565049" stroke-width="1.05"/>
+      <rect x="46" y="91.5" width="36" height="3.2" rx="1" fill="#24221e" stroke="none"/>
+      <circle cx="85.5" cy="93.1" r="0.9" fill="#24221e" stroke="none"/>
+      <rect x="11" y="83" width="7.5" height="7.5" rx="1.2" fill="#0a3dff" stroke="none"/>
+      <circle cx="14.7" cy="86.4" r="1.65" fill="none" stroke="#fffdf6" stroke-width="1"/>
+      <path d="M16.35 86.4v2.7" stroke="#fffdf6" stroke-width="1"/>
     `));
   }
 
   if (isFacing(0, 0, -1)) {
     details.push(group((u, v) => [halfW - u, rearShoulder - v, rearZ], `
-      <path d="M0 57H94" stroke="#8a8377" stroke-width="1"/>
-      <path d="M18 66H48M18 70.5H48M18 75H48" fill="none" stroke-width="1.35"/>
-      <rect x="60" y="64" width="22" height="12" rx="2" fill="#24221e" stroke="none"/>
-      <path d="M66 68v4m5-4v4m5-4v4" stroke="#fffdf6" stroke-width="1.3"/>
+      <rect x="27" y="4" width="40" height="7" rx="2" fill="#d8d1c3" stroke-width="1.1"/>
+      <path d="M0 60H94" stroke="#8a8377" stroke-width="1"/>
+      <path d="M14 68H48M14 72.5H48M14 77H48" fill="none" stroke-width="1.35"/>
+      <rect x="58" y="66" width="24" height="12" rx="2" fill="#24221e" stroke="none"/>
+      <path d="M64 70v4m6-4v4m6-4v4" stroke="#fffdf6" stroke-width="1.3"/>
+      <rect x="14" y="44" width="14" height="9" rx="1.5" fill="#e5dfd2" stroke-width="1"/>
     `));
   }
 
@@ -244,7 +265,7 @@ for (const [name, degrees, tilt] of views) {
     <stop offset="100%" stop-color="#1621a8"/>
   </radialGradient>
 </defs>
-<ellipse cx="158" cy="204" rx="74" ry="11" fill="url(#shadow-dots)"/>
+<ellipse cx="154" cy="205" rx="76" ry="11" fill="url(#shadow-dots)"/>
 <g stroke="#24221e" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">${faces.join('')}${details.join('')}</g>
 </svg>`);
 }

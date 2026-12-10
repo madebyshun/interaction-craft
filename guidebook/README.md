@@ -15,9 +15,11 @@ The showcase starts with the playable table example, then explains the element r
 | Set | Contents |
 | --- | --- |
 | [Elements](assets/elements/) | 12 original Quadra SVG illustrations, including the Treasury Basket allocation graphic, Markets, Wallet Signature, and Fee Flow. |
-| [Desktop icons](assets/desktop/) | 12 prod-aligned one-ink glyphs on a 24-unit grid (`computer`, `stocks`, `traders`, `swap`, `wallet`, `safety`, `launch`, `coins`, `folder-agents`, `x402`, `mcp`, `verify`). |
-| [Q-001](assets/q001/) | Canonical prod SVG (`q001-canonical-prod.svg`, synced from `src/assets/quadra-q001.svg`) plus 6 upright orthographic views with cobalt halftone side panels and floor shadows. |
-| [Brand](assets/brand/) | Custom Quadra logotype in cobalt and warm paper, desktop mark, and computer-sky image. |
+| [Desktop icons](assets/desktop/) | 16 prod & analytics one-ink glyphs on a 24-unit grid (`computer`, `stocks`, `traders`, `swap`, `wallet`, `safety`, `launch`, `coins`, `folder-agents`, `x402`, `mcp`, `verify`, `chart`, `social`, `portfolio`, `terminal`). |
+| [Q-001](assets/q001/) | Canonical prod SVG (`q001-canonical-prod.svg`, synced from `src/assets/quadra-q001.svg`) plus 6 Macintosh Plus proportioned views (`W:D:H = 94:108:122`) with tilted front bezel, sloped roof, rear chamfer, and cobalt halftone dots. |
+| [Charts](assets/charts/) | 4 one-ink data visualizations (`chart-human-vs-bot-flow`, `chart-lp-fees-vs-il`, `chart-volume-share`, `chart-fee-split`). |
+| [Social](assets/social/) | 4 social-ready 16:9 & 1:1 templates (`social-q001-specimen`, `social-human-flow-report`, `social-zero-custody`, `social-split-wipe-poster`). |
+| [Brand](assets/brand/) | Canonical pixel CRT logomark (`icon.svg`, `icon-white.svg`), custom vector lowercase `quadra.` logotype (`logotype.svg`), and full lockups (`wordmark.svg`, `logo-on-blue.svg`). |
 
 ## Visual system
 
@@ -54,9 +56,10 @@ From this folder, run:
 node render-identity.mjs
 node render-desktop-icons.mjs
 node render-ascii.mjs
+node render-charts-social.mjs
 ```
 
-`render-identity.mjs` writes the redesigned lowercase Quadra wordmark + Q-badge lockups and the six sloped-back cobalt-halftone Q-001 views. `render-desktop-icons.mjs` writes all 12 prod-aligned one-ink 24×24 desktop glyphs. `render-ascii.mjs` generates the 5 zero-CORS 1-bit Bayer ASCII SVGs for the interactive split-wipe.
+`render-identity.mjs` preserves the canonical pixel CRT logomark, generates the vector `quadra.` logotype + lockups, and renders the 6 Macintosh Plus proportioned Q-001 views. `render-desktop-icons.mjs` writes 16 one-ink 24×24 desktop glyphs. `render-ascii.mjs` generates the 5 zero-CORS 1-bit Bayer ASCII SVGs. `render-charts-social.mjs` generates the 4 data charts and 4 social visual templates.
 
 ## Regenerate the GIF
 

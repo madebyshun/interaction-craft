@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 320">
+<title>Aerodrome 24h Tokenized Stock Flow · Base 8453</title>
+<rect width="560" height="320" fill="#fffdf6"/>
+<path d="M0 40H560M0 80H560M0 120H560M0 160H560M0 200H560M0 240H560M0 280H560" stroke="#e9e4d9" stroke-width="1"/>
+<text x="24" y="34" font-family="JetBrains Mono,ui-monospace,Menlo,monospace" font-size="11" fill="#0a3dff">CHART 01 / AERODROME SLIPSTREAM · BASE 8453</text>
+<text x="24" y="56" font-family="Inter,system-ui,Helvetica,Arial,sans-serif" font-weight="700" font-size="20" letter-spacing="-0.6" fill="#24221e">human order flow vs arb/mm loops</text>
+
+<!-- NVDAc -->
+<text x="24" y="106" font-family="JetBrains Mono,ui-monospace,Menlo,monospace" font-size="12" fill="#24221e">NVDAc</text>
+<rect x="96" y="90" width="400" height="24" fill="#f4f0e6" stroke="#24221e" stroke-width="1.2"/>
+<rect x="96" y="90" width="68" height="24" fill="#0a3dff"/>
+<text x="172" y="106" font-family="JetBrains Mono,ui-monospace,Menlo,monospace" font-size="11" fill="#24221e">17% human · 83% arb loops</text>
+
+<!-- GOOGLc -->
+<text x="24" y="152" font-family="JetBrains Mono,ui-monospace,Menlo,monospace" font-size="12" fill="#24221e">GOOGLc</text>
+<rect x="96" y="136" width="400" height="24" fill="#f4f0e6" stroke="#24221e" stroke-width="1.2"/>
+<rect x="96" y="136" width="48" height="24" fill="#0a3dff"/>
+<text x="152" y="152" font-family="JetBrains Mono,ui-monospace,Menlo,monospace" font-size="11" fill="#24221e">12% human · 88% arb loops</text>
+
+<!-- METAc -->
+<text x="24" y="198" font-family="JetBrains Mono,ui-monospace,Menlo,monospace" font-size="12" fill="#24221e">METAc</text>
+<rect x="96" y="182" width="400" height="24" fill="#f4f0e6" stroke="#24221e" stroke-width="1.2"/>
+<rect x="96" y="182" width="32" height="24" fill="#0a3dff"/>
+<text x="136" y="198" font-family="JetBrains Mono,ui-monospace,Menlo,monospace" font-size="11" fill="#24221e">8% human · 92% arb loops</text>
+
+<!-- Legend & Footer -->
+<rect x="24" y="246" width="12" height="12" fill="#0a3dff"/>
+<text x="42" y="256" font-family="JetBrains Mono,ui-monospace,Menlo,monospace" font-size="11" fill="#24221e">verified non-bot human flow (8%-17%)</text>
+<rect x="300" y="246" width="12" height="12" fill="#f4f0e6" stroke="#24221e" stroke-width="1.2"/>
+<text x="318" y="256" font-family="JetBrains Mono,ui-monospace,Menlo,monospace" font-size="11" fill="#24221e">arbitrage &amp; mm loops</text>
+<text x="24" y="294" font-family="JetBrains Mono,ui-monospace,Menlo,monospace" font-size="10.5" fill="#565049">source: quadra on-chain audit · zero inflated headline volume</text>
+</svg>

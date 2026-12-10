@@ -17,6 +17,6 @@
     <stop offset="100%" stop-color="#1621a8"/>
   </radialGradient>
 </defs>
-<ellipse cx="158" cy="204" rx="74" ry="11" fill="url(#shadow-dots)"/>
-<g stroke="#24221e" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><polygon points="110.0,202.0 190.0,202.0 190.0,189.0 110.0,189.0" fill="#cbc4b6"/><polygon points="106.0,189.0 194.0,189.0 194.0,104.0 176.0,81.0 106.0,70.0" fill="url(#dots-fine)"/><polygon points="170.0,189.0 194.0,189.0 194.0,104.0 176.0,81.0 170.0,79.5" fill="url(#dots-dense)" stroke="none"/><polygon points="106.0,189.0 194.0,189.0 194.0,104.0 176.0,81.0 106.0,70.0" fill="none"/><g transform="matrix(-1.000 0.000 0.000 -1.000 194.000 202.000)"><path d="M10 22H44M10 27H44M10 32H44" fill="none" stroke-width="1.6"/></g></g>
+<ellipse cx="154" cy="205" rx="76" ry="11" fill="url(#shadow-dots)"/>
+<g stroke="#24221e" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><polygon points="103.0,203.0 198.0,203.0 198.0,189.0 103.0,189.0" fill="#cbc4b6"/><polygon points="96.0,189.0 204.0,189.0 204.0,99.0 184.0,76.0 102.0,67.0" fill="url(#dots-fine)"/><polygon points="166.0,189.0 204.0,189.0 204.0,99.0 184.0,76.0 166.0,73.8" fill="url(#dots-dense)" stroke="none"/><polygon points="96.0,189.0 204.0,189.0 204.0,99.0 184.0,76.0 102.0,67.0" fill="none"/><g transform="matrix(-1.000 0.000 0.000 -1.000 204.000 203.000)"><path d="M12 22H52M12 27H52M12 32H52" fill="none" stroke-width="1.55"/></g></g>
 </svg>
