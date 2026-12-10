@@ -17,8 +17,8 @@ The showcase starts with the playable table example, then explains the element r
 | [Elements](assets/elements/) | 12 original Quadra SVG illustrations, including the Treasury Basket allocation graphic, Markets, Wallet Signature, and Fee Flow. |
 | [Desktop icons](assets/desktop/) | 18 prod-faithful Mac OS 8 colour glyphs from `src/ui/icons.tsx` (crisp `1.35px` ink outlines + flat pastel fills). |
 | [Q-001](assets/q001/) | Canonical prod SVG (`q001-canonical-prod.svg`, synced from `src/assets/quadra-q001.svg`) plus 6 rounded-corner Macintosh Plus proportioned views (`W:D:H = 94:108:122`). |
-| [Chart elements](assets/charts/) | 8 reusable `320×240` modular chart & data-viz SVG elements (`el-proportion-bar`, `el-candlesticks`, `el-depth-ladder`, `el-allocation-ring`, `el-burn-meter`, `el-delta-bars`, `el-routing-flow`, `el-bayer-heatmap`). |
-| [Social elements](assets/social/) | 8 reusable `320×240` modular graphic primitives for social composition (`el-platinum-frame`, `el-crop-marks`, `el-agent-bus`, `el-receipt-tape`, `el-floppy-35`, `el-key-shield`, `el-halftone-band`, `el-pointer-marquee`). |
+| [Chart elements](assets/charts/) | 12 reusable `320×240` modular chart & data-viz SVG elements (`el-proportion-bar`, `el-candlesticks`, `el-depth-ladder`, `el-allocation-ring`, `el-burn-meter`, `el-delta-bars`, `el-routing-flow`, `el-bayer-heatmap`, `el-bonding-curve`, `el-liquidity-pool`, `el-sparkline-pill`, `el-radial-gauge`). |
+| [Social & hardware elements](assets/social/) | 12 reusable `320×240` modular graphic & hardware primitives (`el-platinum-frame`, `el-crop-marks`, `el-agent-bus`, `el-receipt-tape`, `el-floppy-35`, `el-key-shield`, `el-halftone-band`, `el-pointer-marquee`, `el-mac-keyboard`, `el-crt-mouse`, `el-hardware-wallet`, `el-stamp-verified`). |
 | [Brand](assets/brand/) | Canonical pixel CRT logomark (`icon.svg`, `icon-white.svg`), custom vector lowercase `quadra.` logotype (`logotype.svg`), and full lockups (`wordmark.svg`, `logo-on-blue.svg`). |
 
 ## Visual system

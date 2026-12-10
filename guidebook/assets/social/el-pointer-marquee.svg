@@ -7,7 +7,6 @@
   <rect x="224" y="50" width="8" height="8" fill="#0a3dff"/>
   <rect x="48" y="160" width="8" height="8" fill="#0a3dff"/>
   <rect x="224" y="160" width="8" height="8" fill="#0a3dff"/>
-  <!-- Classic arrow cursor -->
   <path d="M196 112 L196 186 L214 169 L228 196 L242 189 L228 162 L252 162 Z" fill="#fffdf6" stroke="#24221e" stroke-width="2.2"/>
 </g>
 </svg>

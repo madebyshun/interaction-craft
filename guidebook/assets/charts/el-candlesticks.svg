@@ -1,16 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" role="img">
 <title>Element · Candlestick Series</title>
-
-<g stroke="#24221e" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
-  <path d="M40 184H280M40 52V184" fill="none"/>
-  <path d="M40 150H280M40 116H280M40 82H280" fill="none" stroke="#d4cfc3" stroke-width="1"/>
+<defs>
+  <pattern id="ht" width="4.5" height="4.5" patternUnits="userSpaceOnUse"><circle cx="2.25" cy="2.25" r="0.95" fill="#0a3dff" opacity=".72"/></pattern>
+  <pattern id="ht-soft" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r="0.85" fill="#0a3dff" opacity=".35"/></pattern>
+</defs>
+<g stroke="#24221e" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="38" y="42" width="248" height="156" fill="#24221e"/>
+  <rect x="34" y="38" width="248" height="156" fill="#fffdf6"/>
+  <path d="M34 156H282M34 122H282M34 88H282" fill="none" stroke="#e5dfd2" stroke-width="1"/>
+  <!-- Price level callout line -->
+  <path d="M34 74H242" fill="none" stroke="#0a3dff" stroke-width="1" stroke-dasharray="3 3"/>
+  <rect x="242" y="66" width="34" height="16" fill="#0a3dff" stroke="#24221e" stroke-width="1.2"/>
+  <path d="M250 74h18" stroke="#fffdf6" stroke-width="1.5"/>
   <!-- Candles -->
-  <path d="M74 118v50M116 96v58M158 108v46M200 72v66M242 60v56" fill="none"/>
-  <rect x="65" y="130" width="18" height="26" fill="#f4f0e6"/>
-  <rect x="107" y="110" width="18" height="32" fill="#0a3dff"/>
-  <rect x="149" y="120" width="18" height="20" fill="#d6342b"/>
-  <rect x="191" y="86" width="18" height="38" fill="#0a3dff"/>
-  <rect x="233" y="72" width="18" height="30" fill="#0a3dff"/>
-  <path d="M74 142 116 122 158 128 200 98 242 82" fill="none" stroke="#0a3dff" stroke-width="2" stroke-dasharray="4 4"/>
+  <path d="M68 124v48M108 102v54M148 112v44M188 76v64M228 58v54" fill="none"/>
+  <rect x="60" y="134" width="16" height="24" fill="#fdf3c6"/>
+  <rect x="100" y="114" width="16" height="30" fill="#0a3dff"/>
+  <rect x="140" y="122" width="16" height="20" fill="#d6342b"/>
+  <rect x="180" y="90" width="16" height="36" fill="#0a3dff"/>
+  <rect x="220" y="70" width="16" height="28" fill="#0a3dff"/>
+  <!-- Trend curve -->
+  <path d="M68 148 108 126 148 130 188 102 228 80" fill="none" stroke="#0a3dff" stroke-width="2"/>
+  <circle cx="228" cy="80" r="3.5" fill="#fffdf6" stroke="#0a3dff" stroke-width="2"/>
 </g>
 </svg>
