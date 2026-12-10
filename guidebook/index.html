@@ -74,7 +74,16 @@ main section{border-bottom:1px solid var(--rule);padding-bottom:28px;margin-bott
 .state-empty{padding:20px 12px;font:12px var(--mono);color:var(--muted);border-bottom:1px solid var(--rule)}
 .state-error{color:var(--warn)}
 
-/* Interactive ASCII / Printed Ink Split-Wipe */
+/* Interactive ASCII / Printed Ink Split-Wipe (exact 1:1 280x280 alignment) */
+:root{
+  --t-detent:90ms;
+  --t-select:140ms;
+  --t-window:220ms;
+  --t-wipe:680ms;
+  --ease-mech:cubic-bezier(.2,0,0,1);
+  --ease-out:cubic-bezier(.16,1,.3,1);
+  --ease-wipe:cubic-bezier(.65,0,.35,1);
+}
 .wipe-stage{
   position:relative;
   height:360px;
@@ -83,6 +92,7 @@ main section{border-bottom:1px solid var(--rule);padding-bottom:28px;margin-bott
   touch-action:none;
   border-bottom:1px solid var(--ink);
   background:var(--paper);
+  cursor:ew-resize;
 }
 .wipe-layer{position:absolute;inset:0;display:grid;place-items:center}
 .wipe-print{
@@ -91,16 +101,16 @@ main section{border-bottom:1px solid var(--rule);padding-bottom:28px;margin-bott
     linear-gradient(to bottom, rgba(212,207,195,.55) 1px, transparent 1px) 0 0 / 24px 24px,
     var(--paper);
 }
-.wipe-print img{width:256px;height:256px;object-fit:contain;pointer-events:none}
+.wipe-print img,.wipe-ascii img{width:280px;height:280px;object-fit:contain;pointer-events:none;display:block}
 .wipe-ascii{
   background:var(--deep);
   clip-path:inset(0 calc(100% - var(--pos, 50%)) 0 0);
   pointer-events:none;
 }
-.wipe-ascii img{width:256px;height:256px;object-fit:contain;image-rendering:pixelated;pointer-events:none}
+.wipe-ascii img{image-rendering:pixelated}
 .wipe-tag{position:absolute;top:12px;font:500 11px var(--mono);padding:3px 7px;border:1px solid currentColor;pointer-events:none;z-index:2}
-.wipe-tag--left{left:12px;color:var(--paper);background:rgba(23,27,41,.85)}
-.wipe-tag--right{right:12px;color:var(--cobalt);background:rgba(255,253,246,.92)}
+.wipe-tag--left{left:12px;color:var(--paper);background:rgba(23,27,41,.88)}
+.wipe-tag--right{right:12px;color:var(--cobalt);background:rgba(255,253,246,.94)}
 .wipe-divider{
   position:absolute;top:0;bottom:0;left:var(--pos, 50%);
   width:2px;background:var(--ink);transform:translateX(-1px);pointer-events:none;z-index:3;
@@ -111,9 +121,118 @@ main section{border-bottom:1px solid var(--rule);padding-bottom:28px;margin-bott
   border:2px solid var(--paper);box-shadow:0 0 0 1px var(--ink);
   display:grid;place-items:center;font:600 12px var(--mono);
 }
-.wipe-stage{cursor:ew-resize}
 .wipe-range{
   position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;z-index:4;
+}
+
+/* 3-Layer Icon Architecture Matrix */
+.icon-tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}
+.tier-card{border:1px solid var(--ink);background:var(--paper);box-shadow:3px 3px 0 var(--ink);display:flex;flex-direction:column}
+.tier-card header{width:auto;margin:0;padding:6px 10px;border-bottom:1px solid var(--ink);background:#d6d6d6;font:600 11px var(--mono);display:flex;justify-content:space-between}
+.tier-preview{
+  height:112px;display:flex;align-items:center;justify-content:center;gap:14px;padding:12px;
+  border-bottom:1px solid var(--rule);
+  background:
+    linear-gradient(to right, rgba(212,207,195,.35) 1px, transparent 1px) 0 0 / 16px 16px,
+    linear-gradient(to bottom, rgba(212,207,195,.35) 1px, transparent 1px) 0 0 / 16px 16px,
+    var(--paper);
+}
+.tier-preview--dark{background:var(--deep)}
+.tier-preview img{height:44px;width:auto;object-fit:contain}
+.tier-preview--editorial img{height:84px}
+.tier-preview--dark img{height:84px;image-rendering:pixelated}
+.tier-body{padding:10px 12px;font-size:12.5px;line-height:1.45}
+.tier-body strong{display:block;font:600 12px var(--mono);color:var(--cobalt);margin-bottom:4px}
+.tier-body p{margin:0;color:var(--muted)}
+
+/* Interactive Motion Grammar & Tokens Lab */
+.motion-lab{margin-top:20px;max-width:100%}
+.motion-grid{display:grid;grid-template-columns:250px minmax(0,1fr);border-bottom:1px solid var(--ink)}
+.motion-tokens{border-right:1px solid var(--rule);background:var(--face);display:grid;align-content:start}
+.token-row{
+  border:0;border-bottom:1px solid var(--rule);background:transparent;color:var(--ink);
+  text-align:left;padding:10px 12px;cursor:pointer;font:500 12px var(--mono);
+  display:grid;gap:2px;transition:background var(--t-detent) var(--ease-mech);
+}
+.token-row:hover{background:var(--hover)}
+.token-row[aria-pressed="true"]{background:var(--selected);box-shadow:inset 4px 0 var(--cobalt)}
+.token-row small{color:var(--muted);font-size:10.5px}
+.motion-stage{
+  min-height:240px;padding:24px;display:grid;place-items:center;position:relative;overflow:hidden;
+  background:
+    linear-gradient(to right, rgba(212,207,195,.4) 1px, transparent 1px) 0 0 / 20px 20px,
+    linear-gradient(to bottom, rgba(212,207,195,.4) 1px, transparent 1px) 0 0 / 20px 20px,
+    var(--paper);
+}
+.motion-demo{display:none;width:100%;max-width:420px}
+.motion-demo[data-active="true"]{display:grid;place-items:center;gap:14px}
+
+/* Demo 1: Mechanical Keycap Detent */
+.detent-btn{
+  border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);
+  font:600 13px var(--mono);padding:12px 22px;cursor:pointer;
+  box-shadow:4px 4px 0 var(--ink);
+  transition:transform var(--t-detent) var(--ease-mech),box-shadow var(--t-detent) var(--ease-mech),background var(--t-detent) var(--ease-mech);
+}
+.detent-btn:hover{background:#fdf3c6}
+.detent-btn:active,.detent-btn.is-pressed{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink);background:var(--cobalt);color:var(--paper)}
+
+/* Demo 2: Selection Lift & Leading Bar */
+.select-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%}
+.select-card{
+  border:1px solid var(--ink);background:var(--paper);padding:12px 8px;text-align:center;cursor:pointer;
+  font:500 11px var(--mono);box-shadow:2px 2px 0 var(--ink);
+  transition:transform var(--t-select) var(--ease-out),background var(--t-select) var(--ease-out),box-shadow var(--t-select) var(--ease-out);
+}
+.select-card img{width:40px;height:40px;display:block;margin:0 auto 6px}
+.select-card[aria-pressed="true"]{transform:translateY(-4px);background:var(--selected);box-shadow:inset 4px 0 var(--cobalt),4px 6px 0 var(--ink)}
+
+/* Demo 3: Platinum Window Minimize / Restore */
+.win-stage{width:100%;height:156px;position:relative;display:flex;flex-direction:column;justify-content:space-between;align-items:center}
+.mini-win{
+  width:260px;border:1px solid var(--ink);background:var(--paper);box-shadow:4px 4px 0 var(--ink);
+  transform-origin:bottom center;
+  transition:transform var(--t-window) var(--ease-out),opacity var(--t-window) var(--ease-out);
+}
+.mini-win.is-minimized{transform:translateY(68px) scale(.28);opacity:0;pointer-events:none}
+.mini-win-bar{background:#d6d6d6;border-bottom:1px solid var(--ink);padding:4px 8px;font:600 10.5px var(--mono);display:flex;justify-content:space-between}
+.mini-win-body{padding:12px;font:11.5px var(--mono);color:var(--muted)}
+.mini-taskbar{
+  width:100%;border-top:1px solid var(--ink);background:#d6d6d6;padding:5px 8px;
+  display:flex;justify-content:space-between;align-items:center;font:500 11px var(--mono);
+}
+
+/* Demo 4: CRT Boot & Electron Beam */
+.crt-bezel{
+  width:220px;height:148px;border:2px solid var(--ink);border-radius:10px;
+  background:#ece8dc;padding:12px;box-shadow:4px 4px 0 var(--ink);display:grid;
+}
+.crt-glass{
+  background:var(--deep);border:1.5px solid var(--ink);border-radius:6px;
+  position:relative;overflow:hidden;display:grid;place-items:center;
+}
+.crt-beam{
+  width:100%;height:100%;background:var(--cobalt);display:grid;place-items:center;
+  color:var(--paper);font:600 12px var(--mono);letter-spacing:.04em;
+  transform:scaleY(1);opacity:1;
+}
+.crt-glass.is-booting .crt-beam{animation:crtBoot var(--t-wipe) var(--ease-wipe) forwards}
+@keyframes crtBoot{
+  0%{transform:scaleX(.04) scaleY(.02);background:#fffdf6;opacity:1}
+  35%{transform:scaleX(1) scaleY(.03);background:#fffdf6;opacity:1}
+  70%{transform:scaleX(1) scaleY(1);background:#0a3dff;opacity:.95}
+  100%{transform:scaleX(1) scaleY(1);background:#0a3dff;opacity:1}
+}
+
+/* Simulated Reduced Motion inside Motion Lab */
+.motion-lab.reduced-sim *, .motion-lab.reduced-sim *::before, .motion-lab.reduced-sim *::after{
+  transition-duration:0.01ms !important;
+  animation-duration:0.01ms !important;
+}
+@media(max-width:760px){
+  .icon-tiers{grid-template-columns:1fr}
+  .motion-grid{grid-template-columns:1fr}
+  .motion-tokens{border-right:0;border-bottom:1px solid var(--rule)}
 }
 
 /* Galleries — unified one-ink warm paper + blueprint grid */
@@ -276,20 +395,23 @@ footer{padding:0 0 36px;font:12px var(--mono);color:var(--muted)}
   </section>
 
   <section aria-labelledby="ascii-wipe">
-    <p class="kicker">02 / icon & motion system</p>
-    <h2 id="ascii-wipe">Interactive 1-bit Bayer ASCII split-wipe</h2>
-    <p>Drag the divider (or use left/right arrow keys) to compare Quadra's dark 1-bit Bayer matrix mode (<code>#171b29</code> + <code>#0a3dff</code> + <code>#fffdf6</code>) against printed ink on warm graph paper.</p>
-    <div class="window">
+    <p class="kicker">02 / icon &amp; motion system</p>
+    <h2 id="ascii-wipe">Icon architecture, 1:1 Bayer split-wipe &amp; motion lab</h2>
+    <p>Every Quadra visual belongs to one of three icon layers and obeys mechanical, job-driven motion. Drag the divider (or click <code>▶ sweep</code>) to inspect exact 1:1 silhouette parity between 1-bit Bayer dither (<code>#171b29</code>) and printed ink (<code>#fffdf6</code>).</p>
+
+    <div class="window" style="max-width:100%">
       <header>
-        <span>quadra / split-wipe</span>
+        <span>quadra / split-wipe · 1:1 silhouette lock</span>
         <span>1-bit bayer &lt; &gt; printed ink</span>
       </header>
       <div class="window-bar" role="group" aria-label="Choose subject">
-        <button class="pill-btn" data-wipe-src="assets/q001/q001-canonical-prod.svg" data-ascii-src="assets/ascii/q001-prod.svg" aria-pressed="true">01 / q-001 prod</button>
+        <button class="pill-btn" data-wipe-src="assets/q001/q001-canonical-prod.svg" data-ascii-src="assets/ascii/q001-prod.svg" aria-pressed="true">01 / q-001</button>
         <button class="pill-btn" data-wipe-src="assets/elements/quadra-swap.svg" data-ascii-src="assets/ascii/swap.svg" aria-pressed="false">02 / swap</button>
-        <button class="pill-btn" data-wipe-src="assets/elements/quadra-launchpad.svg" data-ascii-src="assets/ascii/launchpad.svg" aria-pressed="false">03 / launchpad</button>
-        <button class="pill-btn" data-wipe-src="assets/elements/quadra-wallet-signature.svg" data-ascii-src="assets/ascii/wallet.svg" aria-pressed="false">04 / no custody</button>
-        <button class="pill-btn" data-wipe-src="assets/elements/quadra-token-verdict.svg" data-ascii-src="assets/ascii/verdict.svg" aria-pressed="false">05 / verdict</button>
+        <button class="pill-btn" data-wipe-src="assets/charts/el-bonding-curve.svg" data-ascii-src="assets/ascii/bonding-curve.svg" aria-pressed="false">03 / bonding curve</button>
+        <button class="pill-btn" data-wipe-src="assets/social/el-hardware-wallet.svg" data-ascii-src="assets/ascii/hardware-wallet.svg" aria-pressed="false">04 / hardware wallet</button>
+        <button class="pill-btn" data-wipe-src="assets/elements/quadra-launchpad.svg" data-ascii-src="assets/ascii/launchpad.svg" aria-pressed="false">05 / launchpad</button>
+        <button class="pill-btn" data-wipe-src="assets/elements/quadra-token-verdict.svg" data-ascii-src="assets/ascii/verdict.svg" aria-pressed="false">06 / verdict</button>
+        <button class="pill-btn" id="wipe-sweep-btn" type="button" aria-pressed="false" style="margin-left:auto">▶ auto-sweep</button>
       </div>
       <div class="wipe-stage" id="wipe-stage" style="--pos:50%">
         <div class="wipe-layer wipe-print">
@@ -298,12 +420,115 @@ footer{padding:0 0 36px;font:12px var(--mono);color:var(--muted)}
         <div class="wipe-layer wipe-ascii" aria-hidden="true">
           <img id="wipe-ascii-img" src="assets/ascii/q001-prod.svg" alt="">
         </div>
-        <span class="wipe-tag wipe-tag--left">mode / ascii dither (#171b29)</span>
+        <span class="wipe-tag wipe-tag--left">mode / 1-bit bayer (#171b29)</span>
         <span class="wipe-tag wipe-tag--right">mode / printed ink (#fffdf6)</span>
         <input class="wipe-range" id="wipe-range" type="range" min="0" max="100" value="50" aria-label="Split wipe position">
         <div class="wipe-divider" aria-hidden="true"><div class="wipe-handle">&lt;&gt;</div></div>
       </div>
-      <p role="status" id="wipe-status"><span>split: 50% / zero cyan, zero neon, one ink #0a3dff</span></p>
+      <p role="status" id="wipe-status"><span>split: 50% / 320×320 1-bit Bayer locked 1:1 to vector silhouette</span></p>
+    </div>
+
+    <div class="icon-tiers" aria-label="Three-layer icon architecture">
+      <div class="tier-card">
+        <header><span>01 / desktop chrome</span><span>24×24 · 1.35px</span></header>
+        <div class="tier-preview">
+          <img src="assets/desktop/markets.svg" alt="Markets desktop icon">
+          <img src="assets/desktop/wallet.svg" alt="Wallet desktop icon">
+          <img src="assets/desktop/terminal.svg" alt="Terminal desktop icon">
+        </div>
+        <div class="tier-body">
+          <strong>mac os 8 pastel glyphs</strong>
+          <p>Crisp <code>1.35px</code> ink outline with flat pastel fills from <code>src/ui/icons.tsx</code>. Used strictly for taskbar, desktop shortcuts, and app chrome.</p>
+        </div>
+      </div>
+      <div class="tier-card">
+        <header><span>02 / editorial &amp; data</span><span>320×240 · 2px</span></header>
+        <div class="tier-preview tier-preview--editorial">
+          <img src="assets/social/el-hardware-wallet.svg" alt="Hardware wallet editorial element">
+          <img src="assets/charts/el-radial-gauge.svg" alt="Radial gauge chart element">
+        </div>
+        <div class="tier-body">
+          <strong>isometric one-ink + halftone</strong>
+          <p>Warm paper <code>#fffdf6</code>, cobalt <code>#0a3dff</code> halftone shading, butter-yellow <code>#fdf3c6</code> accents, and hard offset shadows for docs, charts &amp; social.</p>
+        </div>
+      </div>
+      <div class="tier-card">
+        <header><span>03 / night &amp; motion</span><span>1-bit bayer</span></header>
+        <div class="tier-preview tier-preview--dark">
+          <img src="assets/ascii/q001-prod.svg" alt="Q-001 1-bit Bayer matrix">
+          <img src="assets/ascii/hardware-wallet.svg" alt="Hardware wallet 1-bit Bayer matrix">
+        </div>
+        <div class="tier-body">
+          <strong>ordered 4×4 bayer matrix</strong>
+          <p>Deep <code>#171b29</code> ground + cobalt <code>#0a3dff</code> + paper <code>#fffdf6</code> only. Zero cyan or neon glow. Used for CRT boot, wipes &amp; Remotion.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="window motion-lab" id="motion-lab">
+      <header>
+        <span>quadra / motion grammar · motion with a job</span>
+        <span>zero spring goo · mechanical detent</span>
+      </header>
+      <div class="window-bar" role="group" aria-label="Motion lab controls">
+        <button class="pill-btn" id="motion-replay-btn" type="button">↻ trigger demo</button>
+        <button class="pill-btn" id="motion-reduced-btn" type="button" aria-pressed="false" style="margin-left:auto">reduced-motion: off</button>
+      </div>
+      <div class="motion-grid">
+        <div class="motion-tokens" role="group" aria-label="Motion tokens">
+          <button class="token-row" type="button" data-motion-demo="detent" aria-pressed="true">
+            <span>01 / keycap detent</span>
+            <small>90ms · cubic-bezier(.2, 0, 0, 1)</small>
+          </button>
+          <button class="token-row" type="button" data-motion-demo="select" aria-pressed="false">
+            <span>02 / selection lift</span>
+            <small>140ms · cubic-bezier(.16, 1, .3, 1)</small>
+          </button>
+          <button class="token-row" type="button" data-motion-demo="window" aria-pressed="false">
+            <span>03 / window minimize</span>
+            <small>220ms · cubic-bezier(.16, 1, .3, 1)</small>
+          </button>
+          <button class="token-row" type="button" data-motion-demo="crt" aria-pressed="false">
+            <span>04 / crt electron boot</span>
+            <small>680ms · cubic-bezier(.65, 0, .35, 1)</small>
+          </button>
+        </div>
+        <div class="motion-stage">
+          <div class="motion-demo" data-demo-panel="detent" data-active="true">
+            <button class="detent-btn" id="detent-btn" type="button">sign local tx · 0xB200</button>
+            <small style="font:11px var(--mono);color:var(--muted)">Press &amp; hold: 4px hard shadow collapses to 1px in 90ms</small>
+          </div>
+          <div class="motion-demo" data-demo-panel="select" data-active="false">
+            <div class="select-cards">
+              <button class="select-card" type="button" aria-pressed="true"><img src="assets/desktop/stocks.svg" alt="">stocks</button>
+              <button class="select-card" type="button" aria-pressed="false"><img src="assets/desktop/swap.svg" alt="">swap</button>
+              <button class="select-card" type="button" aria-pressed="false"><img src="assets/desktop/safety.svg" alt="">check</button>
+            </div>
+            <small style="font:11px var(--mono);color:var(--muted)">Click any card: -4px lift + 4px cobalt leading bar in 140ms</small>
+          </div>
+          <div class="motion-demo" data-demo-panel="window" data-active="false">
+            <div class="win-stage">
+              <div class="mini-win" id="mini-win">
+                <div class="mini-win-bar"><span>quadra / swap</span><span>_ ×</span></div>
+                <div class="mini-win-body">NVDAc → USDC · zero custody</div>
+              </div>
+              <div class="mini-taskbar">
+                <span>taskbar / base 8453</span>
+                <button class="pill-btn" id="mini-win-toggle" type="button">minimize</button>
+              </div>
+            </div>
+          </div>
+          <div class="motion-demo" data-demo-panel="crt" data-active="false">
+            <div class="crt-bezel">
+              <div class="crt-glass" id="crt-glass">
+                <div class="crt-beam">QUADRA Q-001 · READY</div>
+              </div>
+            </div>
+            <small style="font:11px var(--mono);color:var(--muted)">Horizontal electron beam → cobalt screen settle in 680ms</small>
+          </div>
+        </div>
+      </div>
+      <p role="status" id="motion-status"><span>token --t-detent: 90ms / confirms physical key press without spring bounce</span></p>
     </div>
   </section>
 
@@ -536,19 +761,34 @@ function setTableMode(mode) {
 }
 modeButtons.forEach((btn) => btn.addEventListener("click", () => setTableMode(btn.dataset.mode)));
 
-// 2. Interactive 1-Bit Bayer ASCII <-> Printed Ink Split-Wipe (zero-CORS offline safe)
+// 2. Interactive 1-Bit Bayer ASCII <-> Printed Ink Split-Wipe (1:1 aligned + Auto-Sweep)
 const wipeStage = document.getElementById("wipe-stage");
 const wipeRange = document.getElementById("wipe-range");
 const wipeImg = document.getElementById("wipe-img");
 const wipeAsciiImg = document.getElementById("wipe-ascii-img");
 const wipeStatus = document.getElementById("wipe-status");
 const wipeButtons = document.querySelectorAll("[data-wipe-src]");
+const wipeSweepBtn = document.getElementById("wipe-sweep-btn");
 
-function setWipePos(pct) {
+let sweepRaf = null;
+let sweepStart = 0;
+
+function stopSweep() {
+  if (sweepRaf) {
+    cancelAnimationFrame(sweepRaf);
+    sweepRaf = null;
+  }
+  wipeSweepBtn.setAttribute("aria-pressed", "false");
+  wipeSweepBtn.textContent = "▶ auto-sweep";
+}
+
+function setWipePos(pct, fromSweep = false) {
   const clamped = Math.max(0, Math.min(100, Math.round(pct)));
   wipeRange.value = String(clamped);
   wipeStage.style.setProperty("--pos", clamped + "%");
-  wipeStatus.innerHTML = `<span>split: ${clamped}% / drag anywhere or use arrow keys</span>`;
+  wipeStatus.innerHTML = fromSweep
+    ? `<span>auto-sweep: ${clamped}% / 1:1 silhouette lock (click anywhere to take control)</span>`
+    : `<span>split: ${clamped}% / 320×320 1-bit Bayer locked 1:1 to vector silhouette</span>`;
 }
 
 function updateFromPointer(event) {
@@ -559,6 +799,7 @@ function updateFromPointer(event) {
 
 let draggingWipe = false;
 wipeStage.addEventListener("pointerdown", (event) => {
+  stopSweep();
   draggingWipe = true;
   wipeStage.setPointerCapture(event.pointerId);
   updateFromPointer(event);
@@ -569,7 +810,31 @@ wipeStage.addEventListener("pointermove", (event) => {
 wipeStage.addEventListener("pointerup", () => { draggingWipe = false; });
 wipeStage.addEventListener("pointercancel", () => { draggingWipe = false; });
 
-wipeRange.addEventListener("input", () => setWipePos(Number(wipeRange.value)));
+wipeRange.addEventListener("input", () => {
+  stopSweep();
+  setWipePos(Number(wipeRange.value));
+});
+
+wipeSweepBtn.addEventListener("click", () => {
+  if (sweepRaf) {
+    stopSweep();
+    return;
+  }
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    setWipePos(Number(wipeRange.value) < 50 ? 80 : 20);
+    return;
+  }
+  wipeSweepBtn.setAttribute("aria-pressed", "true");
+  wipeSweepBtn.textContent = "■ stop sweep";
+  sweepStart = performance.now();
+  const tick = (now) => {
+    const phase = ((now - sweepStart) % 3600) / 3600;
+    const wave = 50 - 42 * Math.cos(phase * Math.PI * 2);
+    setWipePos(wave, true);
+    sweepRaf = requestAnimationFrame(tick);
+  };
+  sweepRaf = requestAnimationFrame(tick);
+});
 
 wipeButtons.forEach((btn) => {
   btn.addEventListener("click", () => {
@@ -577,6 +842,79 @@ wipeButtons.forEach((btn) => {
     wipeImg.src = btn.dataset.wipeSrc;
     wipeAsciiImg.src = btn.dataset.asciiSrc;
   });
+});
+
+// 2b. Interactive Motion Grammar & Tokens Lab
+const motionLab = document.getElementById("motion-lab");
+const motionStatus = document.getElementById("motion-status");
+const tokenBtns = document.querySelectorAll("[data-motion-demo]");
+const demoPanels = document.querySelectorAll("[data-demo-panel]");
+const motionReplayBtn = document.getElementById("motion-replay-btn");
+const motionReducedBtn = document.getElementById("motion-reduced-btn");
+const detentBtn = document.getElementById("detent-btn");
+const selectCards = document.querySelectorAll(".select-card");
+const miniWin = document.getElementById("mini-win");
+const miniWinToggle = document.getElementById("mini-win-toggle");
+const crtGlass = document.getElementById("crt-glass");
+
+const motionCopy = {
+  detent: "token --t-detent: 90ms / confirms physical key press without spring bounce",
+  select: "token --t-select: 140ms / -4px lift + 4px cobalt bar clarifies active choice",
+  window: "token --t-window: 220ms / minimizes to taskbar and restores exact bounds",
+  crt: "token --t-wipe: 680ms / horizontal electron beam settles into cobalt CRT screen",
+};
+
+let activeDemo = "detent";
+
+function triggerActiveDemo() {
+  if (activeDemo === "detent") {
+    detentBtn.classList.add("is-pressed");
+    setTimeout(() => detentBtn.classList.remove("is-pressed"), 180);
+  } else if (activeDemo === "select") {
+    const arr = Array.from(selectCards);
+    const cur = arr.findIndex((c) => c.getAttribute("aria-pressed") === "true");
+    const next = (cur + 1) % arr.length;
+    arr.forEach((c, i) => c.setAttribute("aria-pressed", String(i === next)));
+  } else if (activeDemo === "window") {
+    const minimized = miniWin.classList.toggle("is-minimized");
+    miniWinToggle.textContent = minimized ? "restore" : "minimize";
+  } else if (activeDemo === "crt") {
+    crtGlass.classList.remove("is-booting");
+    void crtGlass.offsetWidth;
+    crtGlass.classList.add("is-booting");
+  }
+}
+
+tokenBtns.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    activeDemo = btn.dataset.motionDemo;
+    tokenBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+    demoPanels.forEach((p) => { p.dataset.active = String(p.dataset.demoPanel === activeDemo); });
+    motionStatus.innerHTML = `<span>${motionCopy[activeDemo]}</span>`;
+    triggerActiveDemo();
+  });
+});
+
+motionReplayBtn.addEventListener("click", triggerActiveDemo);
+
+motionReducedBtn.addEventListener("click", () => {
+  const on = motionLab.classList.toggle("reduced-sim");
+  motionReducedBtn.setAttribute("aria-pressed", String(on));
+  motionReducedBtn.textContent = `reduced-motion: ${on ? "on" : "off"}`;
+  motionStatus.innerHTML = on
+    ? `<span>prefers-reduced-motion active / all transitions collapse to instant state swaps</span>`
+    : `<span>${motionCopy[activeDemo]}</span>`;
+});
+
+selectCards.forEach((card) => {
+  card.addEventListener("click", () => {
+    selectCards.forEach((c) => c.setAttribute("aria-pressed", String(c === card)));
+  });
+});
+
+miniWinToggle.addEventListener("click", () => {
+  const minimized = miniWin.classList.toggle("is-minimized");
+  miniWinToggle.textContent = minimized ? "restore" : "minimize";
 });
 
 // 3. Interactive Platinum Specimen Inspector (click any of the 61 gallery cards)

@@ -10,12 +10,13 @@ mkdirSync(outDir, { recursive: true });
 const subjects = [
   ['q001-prod', 'assets/q001/q001-canonical-prod.svg'],
   ['swap', 'assets/elements/quadra-swap.svg'],
+  ['bonding-curve', 'assets/charts/el-bonding-curve.svg'],
+  ['hardware-wallet', 'assets/social/el-hardware-wallet.svg'],
   ['launchpad', 'assets/elements/quadra-launchpad.svg'],
-  ['wallet', 'assets/elements/quadra-wallet-signature.svg'],
   ['verdict', 'assets/elements/quadra-token-verdict.svg'],
 ];
 
-// 4x4 Bayer ordered dither matrix
+// 4x4 Bayer ordered dither matrix (normalized 0..15)
 const BAYER4 = [
   [ 0,  8,  2, 10],
   [12,  4, 14,  6],
@@ -23,26 +24,36 @@ const BAYER4 = [
   [15,  7, 13,  5],
 ];
 
-const SIZE = 240;
-const CELL = 3; // 80x80 crisp 1-bit Bayer matrix
+// Exact 1:1 aspect-ratio-preserving render inside a 320x320 square with ZERO extra padding,
+// matching CSS `width: 280px; height: 280px; object-fit: contain;` pixel-for-pixel.
+const SIZE = 320;
+const CELL = 2; // 160x160 fine 1-bit Bayer matrix
 
 for (const [slug, relPath] of subjects) {
   const svgRaw = readFileSync(new URL(relPath, import.meta.url), 'utf8');
-  const resvg = new Resvg(svgRaw, {
+
+  // First probe natural aspect ratio via viewBox or width render
+  const probe = new Resvg(svgRaw, {
     fitTo: { mode: 'width', value: SIZE },
     background: 'rgba(0,0,0,0)',
-  });
-  const rendered = resvg.render();
+  }).render();
+
+  const fitMode = probe.height > probe.width
+    ? { mode: 'height', value: SIZE }
+    : { mode: 'width', value: SIZE };
+
+  const rendered = new Resvg(svgRaw, {
+    fitTo: fitMode,
+    background: 'rgba(0,0,0,0)',
+  }).render();
+
   const rw = rendered.width;
   const rh = rendered.height;
   const pixels = rendered.pixels;
 
-  // Center into a 240x240 viewBox preserving aspect ratio
-  const scale = Math.min((SIZE - 16) / rw, (SIZE - 16) / rh);
-  const drawW = rw * scale;
-  const drawH = rh * scale;
-  const offX = (SIZE - drawW) / 2;
-  const offY = (SIZE - drawH) / 2;
+  // Exact center with ZERO extra margin so silhouette aligns 1:1 with object-fit:contain
+  const offX = Math.floor((SIZE - rw) / 2);
+  const offY = Math.floor((SIZE - rh) / 2);
 
   const cobaltRects = [];
   const paperRects = [];
@@ -50,36 +61,63 @@ for (const [slug, relPath] of subjects) {
 
   for (let y = 0; y < SIZE; y += CELL) {
     for (let x = 0; x < SIZE; x += CELL) {
-      const sx = Math.floor((x - offX) / scale);
-      const sy = Math.floor((y - offY) / scale);
+      const sx = x - offX;
+      const sy = y - offY;
       if (sx < 0 || sy < 0 || sx >= rw || sy >= rh) continue;
 
-      const idx = (sy * rw + sx) * 4;
-      const a = pixels[idx + 3];
-      if (a < 40) continue;
+      // Sample 2x2 block average for crisp antialias-free thresholding
+      let rSum = 0, gSum = 0, bSum = 0, aSum = 0, cnt = 0;
+      for (let dy = 0; dy < CELL; dy++) {
+        for (let dx = 0; dx < CELL; dx++) {
+          const px = Math.min(rw - 1, sx + dx);
+          const py = Math.min(rh - 1, sy + dy);
+          const idx = (py * rw + px) * 4;
+          const a = pixels[idx + 3];
+          if (a > 24) {
+            rSum += pixels[idx];
+            gSum += pixels[idx + 1];
+            bSum += pixels[idx + 2];
+            aSum += a;
+            cnt++;
+          }
+        }
+      }
+      if (cnt === 0) continue;
 
-      const r = pixels[idx];
-      const g = pixels[idx + 1];
-      const b = pixels[idx + 2];
+      const r = rSum / cnt;
+      const g = gSum / cnt;
+      const b = bSum / cnt;
       const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
       const t = (BAYER4[(y / CELL) & 3][(x / CELL) & 3] + 0.5) / 16;
 
-      const isCobalt = b > r + 35 && b > g + 18;
-      if (isCobalt) {
-        if (lum > t * 0.65) {
+      const isCobalt = b > r + 32 && b > g + 16;
+      const isInk = lum < 0.25 && !isCobalt;
+
+      if (isInk) {
+        // Sharp warm-ink contours become bright cobalt wireframe pixels
+        cobaltRects.push(`M${x} ${y}h2v2h-2z`);
+      } else if (isCobalt) {
+        // Cobalt fills & halftone planes become rich 1-bit cobalt/indigo dither
+        if (lum > t * 0.62) {
           cobaltRects.push(`M${x} ${y}h2v2h-2z`);
         } else {
           indigoRects.push(`M${x} ${y}h2v2h-2z`);
         }
-      } else if (lum < 0.24) {
-        // Dark ink outlines become bright cobalt matrix dots
-        cobaltRects.push(`M${x} ${y}h2v2h-2z`);
-      } else if (lum > t * 0.92) {
-        // Warm paper planes become crisp 1-bit Bayer paper dots
-        paperRects.push(`M${x} ${y}h2v2h-2z`);
-      } else if (lum > t * 0.45) {
-        // Subtle cobalt halftone midtone on dark ground
-        cobaltRects.push(`M${x} ${y}h1v1h-1z`);
+      } else if (lum > 0.86) {
+        // Bright warm paper planes -> ordered 1-bit Bayer paper dots (dense & legible)
+        if (lum > t * 0.96) {
+          paperRects.push(`M${x} ${y}h2v2h-2z`);
+        }
+      } else if (lum > 0.55) {
+        // Mid-warm paper / butter-yellow shading -> alternating paper + cobalt dither
+        if (lum > t * 1.05) {
+          paperRects.push(`M${x} ${y}h1v1h-1z`);
+        } else if (lum > t * 0.55) {
+          cobaltRects.push(`M${x} ${y}h1v1h-1z`);
+        }
+      } else if (lum > t * 0.5) {
+        // Darker shaded sides -> indigo Bayer matrix
+        indigoRects.push(`M${x} ${y}h2v2h-2z`);
       }
     }
   }
@@ -94,4 +132,4 @@ for (const [slug, relPath] of subjects) {
 
   writeFileSync(new URL(slug + '.svg', outDir), outSvg);
 }
-console.log('Generated 5 1-bit Bayer ASCII SVGs in assets/ascii/');
+console.log(`Generated ${subjects.length} precision 1-bit Bayer ASCII SVGs (320x320, 1:1 aligned) in assets/ascii/`);
