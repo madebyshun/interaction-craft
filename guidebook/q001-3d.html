@@ -79,6 +79,7 @@ body.clean-capture .hint-toast{display:block}
   .hud-specs{display:none}
 }
 </style>
+<script src="q001-model.js"></script>
 <script type="importmap">
 {
   "imports": {
@@ -98,7 +99,7 @@ body.clean-capture .hint-toast{display:block}
       <h1 class="hud-title">quadra<span>.</span> q-001</h1>
       <p class="hud-sub">100% procedural three.js · zero external meshes, textures or audio files.</p>
       <div class="hud-specs">
-        <div>ratio <b>94:108:122</b></div>
+        <div>w:d:h <b>95:100:127</b></div>
         <div>fps <b id="fps-val">60</b></div>
         <div>custody <b>zero</b></div>
         <div>mode <b id="mode-val">studio</b></div>
@@ -112,7 +113,9 @@ body.clean-capture .hint-toast{display:block}
     <button class="btn" id="btn-spin" type="button" aria-pressed="true" title="Toggle turntable (Space)">spin</button>
     <button class="btn" id="btn-sound" type="button" aria-pressed="true" title="Synthesized Web Audio SFX">sfx: on</button>
     <button class="btn" id="btn-clean" type="button" title="Hide UI for clean X video capture (H)">rec [h]</button>
-    <a class="btn" href="index.html" style="text-decoration:none">← guidebook</a>
+    <a class="btn" href="q001-scene-glitter.html" style="text-decoration:none">scene: glitter</a>
+    <a class="btn" href="q001-scene-diorama.html" style="text-decoration:none">scene: diorama</a>
+    <a class="btn" href="index.html" style="text-decoration:none">guidebook</a>
   </div>
 
   <div class="hud-bottom">
@@ -224,154 +227,127 @@ function playCrtBootSfx() {
 }
 
 // ---------------------------------------------------------------------------
-// 2. PROCEDURAL LIVE CRT SCREEN (CanvasTexture running Quadra OS / Base 8453)
+// 2. THE MACHINE (shared with the scene pages: q001-model.js) + ITS SCREEN
 // ---------------------------------------------------------------------------
-const screenCanvas = document.createElement('canvas');
-screenCanvas.width = 512;
-screenCanvas.height = 384;
-const sctx = screenCanvas.getContext('2d');
-const screenTex = new THREE.CanvasTexture(screenCanvas);
-screenTex.colorSpace = THREE.SRGBColorSpace;
-screenTex.minFilter = THREE.LinearFilter;
-screenTex.magFilter = THREE.NearestFilter;
+const q = Q001.build(THREE);
+const quadraRig = q.rig;
 
 let bootProgress = 1.0;
-let floppyInserted = true;
 
-function drawCrtScreen(timeSec) {
-  const w = screenCanvas.width;
-  const h = screenCanvas.height;
+// quadra.bot `price NVDAc|AAPLc|TSLAc`, read 2026-12-10, source dexscreener.
+// Measured rows, not a simulation: re-read before reusing these anywhere.
+const SCREEN_ROWS = [
+  { name: 'NVDAc', price: 133.16, vol: 39491685.38, volLabel: '$39.5M' },
+  { name: 'AAPLc', price: 348.59, vol: 4489417.82, volLabel: '$4.49M' },
+  { name: 'TSLAc', price: 350.78, vol: 13156.67, volLabel: '$13.2K' },
+];
 
-  // Deep CRT glass off state
-  sctx.fillStyle = '#070b1a';
-  sctx.fillRect(0, 0, w, h);
-
-  if (bootProgress < 1.0) {
-    // Electron beam expansion
-    const p = bootProgress;
-    if (p < 0.35) {
-      const bw = w * (p / 0.35);
-      sctx.fillStyle = '#fffdf6';
-      sctx.fillRect((w - bw) / 2, h / 2 - 4, bw, 8);
-    } else {
-      const bh = h * Math.min(1, (p - 0.35) / 0.55);
-      sctx.fillStyle = '#0a3dff';
-      sctx.fillRect(0, (h - bh) / 2, w, bh);
-      sctx.fillStyle = '#fffdf6';
-      sctx.fillRect(0, (h - bh) / 2, w, 3);
-      sctx.fillRect(0, (h + bh) / 2 - 3, w, 3);
-    }
-    screenTex.needsUpdate = true;
-    return;
-  }
-
-  // Cobalt CRT Glow Background
-  const grad = sctx.createRadialGradient(w * 0.5, h * 0.45, 24, w * 0.5, h * 0.5, 310);
+function drawDesktop(ctx, w, h, timeSec) {
+  const grad = ctx.createRadialGradient(w * 0.5, h * 0.45, 24, w * 0.5, h * 0.5, 310);
   grad.addColorStop(0, '#1e54ff');
   grad.addColorStop(1, '#0827b8');
-  sctx.fillStyle = grad;
-  sctx.fillRect(0, 0, w, h);
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, w, h);
+  ctx.fillStyle = 'rgba(255,253,246,0.06)';
+  for (let y = 0; y < h; y += 6) ctx.fillRect(0, y, w, 1);
 
-  // Subtle pixel grid
-  sctx.fillStyle = 'rgba(255,253,246,0.06)';
-  for (let y = 0; y < h; y += 6) sctx.fillRect(0, y, w, 1);
+  // Menu bar
+  ctx.fillStyle = '#fffdf6';
+  ctx.fillRect(0, 0, w, 28);
+  ctx.fillStyle = '#24221e';
+  ctx.fillRect(0, 28, w, 2);
+  ctx.font = 'bold 14px "JetBrains Mono", monospace';
+  ctx.fillText('q  quadra os 1.0', 14, 19);
+  ctx.fillStyle = '#0a3dff';
+  ctx.fillText('BASE 8453 · ZERO CUSTODY', w - 218, 19);
 
-  // Classic Platinum Menu Bar
-  sctx.fillStyle = '#fffdf6';
-  sctx.fillRect(0, 0, w, 28);
-  sctx.fillStyle = '#24221e';
-  sctx.fillRect(0, 28, w, 2);
-  sctx.font = 'bold 14px "JetBrains Mono", monospace';
-  sctx.fillText('q  quadra os 1.0', 14, 19);
-  sctx.fillStyle = '#0a3dff';
-  sctx.fillText('BASE 8453 · ZERO CUSTODY', w - 218, 19);
-
-  // Main Platinum Window inside CRT
+  // Window
   const wx = 32, wy = 52, ww = 448, wh = 294;
-  sctx.fillStyle = '#171b29';
-  sctx.fillRect(wx + 6, wy + 6, ww, wh);
-  sctx.fillStyle = '#fffdf6';
-  sctx.fillRect(wx, wy, ww, wh);
-  sctx.strokeStyle = '#24221e';
-  sctx.lineWidth = 2;
-  sctx.strokeRect(wx, wy, ww, wh);
+  ctx.fillStyle = '#171b29';
+  ctx.fillRect(wx + 6, wy + 6, ww, wh);
+  ctx.fillStyle = '#fffdf6';
+  ctx.fillRect(wx, wy, ww, wh);
+  ctx.strokeStyle = '#24221e';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(wx, wy, ww, wh);
+  ctx.fillStyle = '#d6d6d6';
+  ctx.fillRect(wx, wy, ww, 28);
+  ctx.strokeRect(wx, wy, ww, 28);
+  ctx.fillStyle = '#24221e';
+  ctx.font = 'bold 13px "JetBrains Mono", monospace';
+  ctx.fillText('quadra / stocks · 24h volume', wx + 12, wy + 19);
 
-  // Window Title Bar
-  sctx.fillStyle = '#d6d6d6';
-  sctx.fillRect(wx, wy, ww, 28);
-  sctx.strokeRect(wx, wy, ww, 28);
-  sctx.fillStyle = '#24221e';
-  sctx.font = 'bold 13px "JetBrains Mono", monospace';
-  sctx.fillText('quadra / stocks · live human flow', wx + 12, wy + 19);
-
-  // Live animated tickers
-  const rows = [
-    { name: 'NVDAc', pct: 14 + Math.sin(timeSec * 1.4) * 2.5, vol: '$4.2M', sel: true },
-    { name: 'GOOGLc', pct: 11 + Math.cos(timeSec * 1.1) * 1.8, vol: '$2.8M', sel: false },
-    { name: 'METAc', pct: 16 + Math.sin(timeSec * 1.8 + 1) * 2.1, vol: '$1.9M', sel: false },
-  ];
-
-  rows.forEach((r, i) => {
+  // Bars: each row's share of the three rows' combined 24h volume, so TSLAc's
+  // thin pool honestly draws as almost nothing.
+  const volSum = SCREEN_ROWS.reduce((s, r) => s + r.vol, 0);
+  const sel = Math.floor(timeSec / 2.4) % SCREEN_ROWS.length; // the cursor walks the rows
+  SCREEN_ROWS.forEach((r, i) => {
     const ry = wy + 44 + i * 52;
-    if (r.sel) {
-      sctx.fillStyle = '#e9e6ff';
-      sctx.fillRect(wx + 12, ry - 4, ww - 24, 42);
-      sctx.fillStyle = '#0a3dff';
-      sctx.fillRect(wx + 12, ry - 4, 6, 42);
+    if (i === sel) {
+      ctx.fillStyle = '#e9e6ff';
+      ctx.fillRect(wx + 12, ry - 4, ww - 24, 42);
+      ctx.fillStyle = '#0a3dff';
+      ctx.fillRect(wx + 12, ry - 4, 6, 42);
     }
-    sctx.fillStyle = '#24221e';
-    sctx.font = 'bold 16px "JetBrains Mono", monospace';
-    sctx.fillText(r.name, wx + 28, ry + 22);
-    sctx.fillStyle = '#565049';
-    sctx.font = '14px "JetBrains Mono", monospace';
-    sctx.fillText(r.vol, wx + 130, ry + 22);
-
-    // Mini cobalt bar
-    const bw = Math.round(r.pct * 7.2);
-    sctx.fillStyle = '#f4f0e6';
-    sctx.fillRect(wx + 224, ry + 7, 146, 20);
-    sctx.fillStyle = '#0a3dff';
-    sctx.fillRect(wx + 224, ry + 7, bw, 20);
-    sctx.strokeStyle = '#24221e';
-    sctx.lineWidth = 1.5;
-    sctx.strokeRect(wx + 224, ry + 7, 146, 20);
-
-    sctx.fillStyle = '#0a3dff';
-    sctx.font = 'bold 13px "JetBrains Mono", monospace';
-    sctx.fillText(`${r.pct.toFixed(1)}%`, wx + 380, ry + 22);
+    ctx.fillStyle = '#24221e';
+    ctx.font = 'bold 16px "JetBrains Mono", monospace';
+    ctx.fillText(r.name, wx + 28, ry + 22);
+    ctx.fillStyle = '#565049';
+    ctx.font = '14px "JetBrains Mono", monospace';
+    ctx.fillText(`$${r.price.toFixed(2)}`, wx + 118, ry + 22);
+    const bw = Math.max(1, Math.round((r.vol / volSum) * 146));
+    ctx.fillStyle = '#f4f0e6';
+    ctx.fillRect(wx + 224, ry + 7, 146, 20);
+    ctx.fillStyle = '#0a3dff';
+    ctx.fillRect(wx + 224, ry + 7, bw, 20);
+    ctx.strokeStyle = '#24221e';
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(wx + 224, ry + 7, 146, 20);
+    ctx.fillStyle = '#0a3dff';
+    ctx.font = 'bold 13px "JetBrains Mono", monospace';
+    ctx.fillText(r.volLabel, wx + 380, ry + 22);
   });
 
-  // Live animated sparkline footer
+  // Provenance footer
   const sy = wy + 216;
-  sctx.fillStyle = '#fdf3c6';
-  sctx.fillRect(wx + 12, sy, ww - 24, 62);
-  sctx.strokeStyle = '#24221e';
-  sctx.lineWidth = 1.5;
-  sctx.strokeRect(wx + 12, sy, ww - 24, 62);
+  ctx.fillStyle = '#fdf3c6';
+  ctx.fillRect(wx + 12, sy, ww - 24, 62);
+  ctx.strokeStyle = '#24221e';
+  ctx.lineWidth = 1.5;
+  ctx.strokeRect(wx + 12, sy, ww - 24, 62);
+  ctx.fillStyle = '#24221e';
+  ctx.font = '12px "JetBrains Mono", monospace';
+  ctx.fillText('read 2026-12-10 · dexscreener · base 8453', wx + 26, sy + 48);
+  ctx.fillStyle = '#171b29';
+  ctx.fillRect(wx + 18, sy + 8, 206, 20);
+  ctx.fillStyle = '#fffdf6';
+  ctx.font = 'bold 11px "JetBrains Mono", monospace';
+  ctx.fillText(q.floppyInserted ? 'DISK: QUADRA_8453.IMG' : 'DISK: EJECTED', wx + 26, sy + 22);
+  if (Math.floor(timeSec * 2) % 2 === 0) ctx.fillRect(wx + 206, sy + 12, 8, 12);
 
-  sctx.beginPath();
-  for (let i = 0; i <= 28; i++) {
-    const px = wx + 24 + i * 14.5;
-    const py = sy + 36 + Math.sin(timeSec * 2.2 + i * 0.45) * 12 + Math.cos(i * 0.9) * 5;
-    if (i === 0) sctx.moveTo(px, py);
-    else sctx.lineTo(px, py);
+  ctx.fillStyle = 'rgba(23,27,41,0.14)';
+  for (let y = 0; y < h; y += 3) ctx.fillRect(0, y, w, 1);
+}
+
+function drawBoot(ctx, w, h, p) {
+  ctx.fillStyle = '#070b1a';
+  ctx.fillRect(0, 0, w, h);
+  if (p < 0.35) {
+    const bw = w * (p / 0.35);
+    ctx.fillStyle = '#fffdf6';
+    ctx.fillRect((w - bw) / 2, h / 2 - 4, bw, 8);
+  } else {
+    const bh = h * Math.min(1, (p - 0.35) / 0.55);
+    ctx.fillStyle = '#0a3dff';
+    ctx.fillRect(0, (h - bh) / 2, w, bh);
+    ctx.fillStyle = '#fffdf6';
+    ctx.fillRect(0, (h - bh) / 2, w, 3);
+    ctx.fillRect(0, (h + bh) / 2 - 3, w, 3);
   }
-  sctx.strokeStyle = '#0a3dff';
-  sctx.lineWidth = 3;
-  sctx.stroke();
+}
 
-  // Floppy status badge
-  sctx.fillStyle = '#171b29';
-  sctx.fillRect(wx + 18, sy + 6, 178, 20);
-  sctx.fillStyle = '#fffdf6';
-  sctx.font = 'bold 11px "JetBrains Mono", monospace';
-  sctx.fillText(floppyInserted ? 'DISK: QUADRA_8453.IMG' : 'DISK: EJECTED', wx + 26, sy + 20);
-
-  // CRT Scanlines & subtle vignette
-  sctx.fillStyle = 'rgba(23,27,41,0.14)';
-  for (let y = 0; y < h; y += 3) sctx.fillRect(0, y, w, 1);
-
-  screenTex.needsUpdate = true;
+function drawCrtScreen(timeSec) {
+  q.screen.paint((ctx, w, h) => (bootProgress < 1 ? drawBoot(ctx, w, h, bootProgress) : drawDesktop(ctx, w, h, timeSec)));
 }
 
 // ---------------------------------------------------------------------------
@@ -418,13 +394,14 @@ keyLight.shadow.camera.bottom = -d;
 keyLight.shadow.bias = -0.0005;
 scene.add(keyLight);
 
-const cobaltRim = new THREE.DirectionalLight('#4a74ff', 0.85);
+// Rim is a pale cobalt, not a saturated one: a saturated rim tints the beige
+// case past the post-pass `isBlue` threshold, and the riso/bayer/blueprint
+// modes then print a solid cobalt blob on the side of the machine.
+const cobaltRim = new THREE.DirectionalLight('#b8c6ff', 0.6);
 cobaltRim.position.set(-4.5, 2.5, -3.2);
 scene.add(cobaltRim);
-
-const crtGlow = new THREE.PointLight('#0a3dff', 0.9, 3.2);
-crtGlow.position.set(0, 0.92, 0.82);
-scene.add(crtGlow);
+// The CRT spill light is a spot parented to the front bezel further down
+// (`crtGlow`), so it turns with the machine and only lights the desk.
 
 // Blueprint Floor Grid + Shadow Catcher
 const floorGroup = new THREE.Group();
@@ -441,307 +418,9 @@ floorGroup.add(gridHelper);
 scene.add(floorGroup);
 
 // ---------------------------------------------------------------------------
-// 4. PROCEDURAL QUADRA Q-001 3D HARDWARE (exact 94:108:122 Mac Plus ratios!)
+// 4. THE RIG (built in section 2 by q001-model.js)
 // ---------------------------------------------------------------------------
-// Helper for soft rounded industrial boxes using ExtrudeGeometry
-function roundedBox(w, h, depth, radius = 0.045, bevel = 0.018) {
-  const r = Math.min(radius, w / 2 - 0.002, h / 2 - 0.002);
-  const shape = new THREE.Shape();
-  const x = -w / 2, y = -h / 2;
-  shape.moveTo(x + r, y);
-  shape.lineTo(x + w - r, y);
-  shape.quadraticCurveTo(x + w, y, x + w, y + r);
-  shape.lineTo(x + w, y + h - r);
-  shape.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-  shape.lineTo(x + r, y + h);
-  shape.quadraticCurveTo(x, y + h, x, y + h - r);
-  shape.lineTo(x, y + r);
-  shape.quadraticCurveTo(x, y, x + r, y);
-
-  const geo = new THREE.ExtrudeGeometry(shape, {
-    depth: Math.max(0.005, depth - bevel * 2),
-    bevelEnabled: bevel > 0,
-    bevelSegments: 3,
-    steps: 1,
-    bevelSize: bevel,
-    bevelThickness: bevel,
-  });
-  geo.center();
-  return geo;
-}
-
-// Materials
-const matBeige = new THREE.MeshStandardMaterial({ color: '#f3efe4', roughness: 0.58, metalness: 0.04 });
-const matBeigeDark = new THREE.MeshStandardMaterial({ color: '#dfd9ca', roughness: 0.65, metalness: 0.05 });
-const matRecess = new THREE.MeshStandardMaterial({ color: '#d5cfc0', roughness: 0.72, metalness: 0.04 });
-const matInk = new THREE.MeshStandardMaterial({ color: '#24221e', roughness: 0.45, metalness: 0.15 });
-const matCobalt = new THREE.MeshStandardMaterial({ color: '#0a3dff', roughness: 0.32, metalness: 0.12 });
-const matButter = new THREE.MeshStandardMaterial({ color: '#fdf3c6', roughness: 0.48, metalness: 0.05 });
-const matPcb = new THREE.MeshStandardMaterial({ color: '#142763', roughness: 0.4, metalness: 0.35 });
-const matCopper = new THREE.MeshStandardMaterial({ color: '#d89b48', roughness: 0.3, metalness: 0.8 });
-const matGlass = new THREE.MeshStandardMaterial({
-  map: screenTex,
-  emissive: new THREE.Color('#0a3dff'),
-  emissiveMap: screenTex,
-  emissiveIntensity: 0.72,
-  roughness: 0.18,
-  metalness: 0.05,
-});
-
-const quadraRig = new THREE.Group();
 scene.add(quadraRig);
-
-// Explodable sub-assemblies with resting and exploded offsets
-const parts = [];
-function registerPart(obj, explodeOffset) {
-  parts.push({ obj, base: obj.position.clone(), explode: explodeOffset });
-  quadraRig.add(obj);
-}
-
-// --- A. Stepped Pedestal Base (W=0.94, D=1.08, H=1.22 scale) ---
-const baseGroup = new THREE.Group();
-const foot = new THREE.Mesh(roundedBox(0.86, 0.11, 0.96, 0.04, 0.015), matBeigeDark);
-foot.position.set(0, 0.055, -0.02);
-foot.castShadow = true;
-foot.receiveShadow = true;
-baseGroup.add(foot);
-registerPart(baseGroup, new THREE.Vector3(0, -0.28, 0));
-
-// --- B. Rear Main Chassis Shell (sloped roof + 45° rear chamfer + side vents) ---
-const rearGroup = new THREE.Group();
-// Build authentic Mac Plus side silhouette and extrude across X (width = 0.94)
-const sideShape = new THREE.Shape();
-// z mapped to shape.x (-0.54 rear .. +0.30 front join), y mapped to shape.y (0.11 .. 1.32)
-sideShape.moveTo(-0.54, 0.11);
-sideShape.lineTo(0.28, 0.11);
-sideShape.lineTo(0.22, 1.31); // 3.5° backward lean toward front join
-sideShape.lineTo(-0.36, 1.24); // subtle sloped roof
-sideShape.lineTo(-0.54, 1.06); // iconic 45° rear chamfer
-sideShape.closePath();
-
-const rearGeo = new THREE.ExtrudeGeometry(sideShape, {
-  depth: 0.90,
-  bevelEnabled: true,
-  bevelSegments: 3,
-  bevelSize: 0.025,
-  bevelThickness: 0.025,
-});
-rearGeo.translate(0, 0, -0.45);
-rearGeo.rotateY(-Math.PI / 2); // now X=width(0.95), Y=height, Z=depth
-const rearMesh = new THREE.Mesh(rearGeo, matBeige);
-rearMesh.castShadow = true;
-rearMesh.receiveShadow = true;
-rearGroup.add(rearMesh);
-
-// Side cooling vents (both left & right)
-for (const side of [-1, 1]) {
-  for (let i = 0; i < 4; i++) {
-    const vent = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.016, 0.28), matInk);
-    vent.position.set(side * 0.472, 0.24 + i * 0.036, -0.24);
-    rearGroup.add(vent);
-  }
-}
-
-// Rear ports & cobalt power toggle
-const portPlate = new THREE.Mesh(roundedBox(0.54, 0.14, 0.03, 0.02, 0.005), matBeigeDark);
-portPlate.position.set(0, 0.25, -0.56);
-rearGroup.add(portPlate);
-const powerSwitch = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.055, 0.04), matCobalt);
-powerSwitch.position.set(-0.18, 0.25, -0.57);
-rearGroup.add(powerSwitch);
-for (let i = 0; i < 3; i++) {
-  const port = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.04, 0.03), matInk);
-  port.position.set(0.02 + i * 0.105, 0.25, -0.568);
-  rearGroup.add(port);
-}
-registerPart(rearGroup, new THREE.Vector3(0, 0.08, -0.68));
-
-// --- C. Internal Logic Board (Base 8453 PCB — revealed in Exploded View!) ---
-const pcbGroup = new THREE.Group();
-const board = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.035, 0.72), matPcb);
-board.position.set(0, 0.20, -0.06);
-board.castShadow = true;
-pcbGroup.add(board);
-
-// Main Cobalt ASIC chip + copper traces
-const cpu = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.04, 0.22), matInk);
-cpu.position.set(-0.08, 0.235, -0.05);
-pcbGroup.add(cpu);
-const cpuBadge = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.044, 0.12), matCobalt);
-cpuBadge.position.set(-0.08, 0.238, -0.05);
-pcbGroup.add(cpuBadge);
-
-for (let i = 0; i < 6; i++) {
-  const ram = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.03, 0.12), matInk);
-  ram.position.set(0.12 + (i % 3) * 0.085, 0.23, -0.18 + Math.floor(i / 3) * 0.18);
-  pcbGroup.add(ram);
-}
-for (let i = 0; i < 4; i++) {
-  const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.08, 12), matCopper);
-  cap.position.set(-0.28, 0.25, -0.24 + i * 0.12);
-  pcbGroup.add(cap);
-}
-registerPart(pcbGroup, new THREE.Vector3(-0.62, -0.04, 0.05));
-
-// --- D. Internal CRT Glass Tube + Copper Deflection Yoke (unified -0.06 tilt frame) ---
-const crtGroup = new THREE.Group();
-crtGroup.position.set(0, 0.11, 0.34);
-crtGroup.rotation.x = -0.06;
-
-// Curved CRT screen face — recessed cleanly behind +0.09 front bezel surface
-const screenPlane = new THREE.Mesh(new THREE.PlaneGeometry(0.65, 0.49, 18, 14), matGlass);
-const posAttr = screenPlane.geometry.attributes.position;
-for (let i = 0; i < posAttr.count; i++) {
-  const vx = posAttr.getX(i);
-  const vy = posAttr.getY(i);
-  const bulge = 0.024 * (1 - (vx * vx) / 0.14 - (vy * vy) / 0.09);
-  posAttr.setZ(i, Math.max(0, bulge));
-}
-screenPlane.geometry.computeVertexNormals();
-screenPlane.position.set(0, 0.78, 0.042);
-crtGroup.add(screenPlane);
-
-// Glass funnel frustum strictly BEHIND the screen (z = -0.39 .. -0.01, never clips front!)
-const funnel = new THREE.Mesh(new THREE.CylinderGeometry(0.10, 0.28, 0.38, 4), matRecess);
-funnel.rotation.x = -Math.PI / 2;
-funnel.rotation.z = Math.PI / 4;
-funnel.position.set(0, 0.78, -0.20);
-crtGroup.add(funnel);
-
-const yoke = new THREE.Mesh(new THREE.CylinderGeometry(0.10, 0.12, 0.14, 20), matCopper);
-yoke.rotation.x = Math.PI / 2;
-yoke.position.set(0, 0.78, -0.43);
-crtGroup.add(yoke);
-
-const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.18, 16), matCobalt);
-neck.rotation.x = Math.PI / 2;
-neck.position.set(0, 0.78, -0.55);
-crtGroup.add(neck);
-registerPart(crtGroup, new THREE.Vector3(0, 0.12, 0.16));
-
-// --- E. Front Bezel Faceplate (unified -0.06 tilt frame — every detail flush at z=+0.09) ---
-const frontGroup = new THREE.Group();
-frontGroup.position.set(0, 0.11, 0.34);
-frontGroup.rotation.x = -0.06;
-
-const frontOuter = new THREE.Shape();
-const fw = 0.94, fh = 1.21, fr = 0.055;
-const fx = -fw / 2, fy = 0.0;
-frontOuter.moveTo(fx + fr, fy);
-frontOuter.lineTo(fx + fw - fr, fy);
-frontOuter.quadraticCurveTo(fx + fw, fy, fx + fw, fy + fr);
-frontOuter.lineTo(fx + fw, fy + fh - fr);
-frontOuter.quadraticCurveTo(fx + fw, fy + fh, fx + fw - fr, fy + fh);
-frontOuter.lineTo(fx + fr, fy + fh);
-frontOuter.quadraticCurveTo(fx, fy + fh, fx, fy + fh - fr);
-frontOuter.lineTo(fx, fy + fr);
-frontOuter.quadraticCurveTo(fx, fy, fx + fr, fy);
-
-const crtHole = new THREE.Path();
-const hw = 0.64, hh = 0.48, hr = 0.055;
-const hx = -hw / 2, hy = 0.54;
-crtHole.moveTo(hx + hr, hy);
-crtHole.lineTo(hx + hw - hr, hy);
-crtHole.quadraticCurveTo(hx + hw, hy, hx + hw, hy + hr);
-crtHole.lineTo(hx + hw, hy + hh - hr);
-crtHole.quadraticCurveTo(hx + hw, hy + hh, hx + hw - hr, hy + hh);
-crtHole.lineTo(hx + hr, hy + hh);
-crtHole.quadraticCurveTo(hx, hy + hh, hx, hy + hh - hr);
-crtHole.lineTo(hx, hy + hr);
-crtHole.quadraticCurveTo(hx, hy, hx + hr, hy);
-frontOuter.holes.push(crtHole);
-
-const frontGeo = new THREE.ExtrudeGeometry(frontOuter, {
-  depth: 0.14,
-  bevelEnabled: true,
-  bevelSegments: 3,
-  bevelSize: 0.02,
-  bevelThickness: 0.02,
-});
-frontGeo.translate(0, 0, -0.07); // front surface is exactly z = +0.09
-const frontMesh = new THREE.Mesh(frontGeo, matBeige);
-frontMesh.castShadow = true;
-frontMesh.receiveShadow = true;
-frontGroup.add(frontMesh);
-
-// Signature Horizontal Seam Groove (flush on z = +0.088)
-const seam = new THREE.Mesh(new THREE.BoxGeometry(0.93, 0.008, 0.008), matRecess);
-seam.position.set(0, 0.22, 0.088);
-frontGroup.add(seam);
-
-// Cobalt Q-001 Badge (low-profile inset flush at z = +0.091)
-const qBadge = new THREE.Mesh(roundedBox(0.082, 0.082, 0.008, 0.012, 0.002), matCobalt);
-qBadge.position.set(-0.34, 0.31, 0.091);
-frontGroup.add(qBadge);
-const qDot = new THREE.Mesh(new THREE.BoxGeometry(0.034, 0.034, 0.010), matButter);
-qDot.position.set(-0.34, 0.31, 0.092);
-frontGroup.add(qDot);
-
-// 3.5" Floppy Drive Slot (flush dark opening at z = +0.088)
-const floppySlot = new THREE.Mesh(new THREE.BoxGeometry(0.30, 0.018, 0.008), matInk);
-floppySlot.position.set(0.20, 0.32, 0.088);
-frontGroup.add(floppySlot);
-const floppyNotch = new THREE.Mesh(new THREE.BoxGeometry(0.065, 0.038, 0.008), matInk);
-floppyNotch.position.set(0.20, 0.32, 0.088);
-frontGroup.add(floppyNotch);
-
-// --- F. Interactive Ejectable 3.5" Cobalt Floppy Disk (parented to frontGroup!) ---
-const floppyGroup = new THREE.Group();
-const diskBody = new THREE.Mesh(roundedBox(0.27, 0.014, 0.28, 0.008, 0.002), matCobalt);
-diskBody.castShadow = true;
-floppyGroup.add(diskBody);
-const diskShutter = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.017, 0.09), matBeigeDark);
-diskShutter.position.set(0.02, 0, -0.08);
-floppyGroup.add(diskShutter);
-const diskLabel = new THREE.Mesh(new THREE.BoxGeometry(0.19, 0.016, 0.13), matButter);
-diskLabel.position.set(0, 0, 0.065);
-floppyGroup.add(diskLabel);
-
-floppyGroup.position.set(0.20, 0.32, -0.07); // hidden inside drive when inserted
-frontGroup.add(floppyGroup);
-
-registerPart(frontGroup, new THREE.Vector3(0, 0.04, 0.58));
-
-// --- G. Matching Q-001 Mechanical Keyboard & Single-Button Mouse ---
-const deskGroup = new THREE.Group();
-
-// Keyboard body
-const kbBody = new THREE.Mesh(roundedBox(1.16, 0.075, 0.42, 0.025, 0.012), matBeige);
-kbBody.position.set(-0.08, 0.045, 0.96);
-kbBody.rotation.x = 0.09;
-kbBody.castShadow = true;
-kbBody.receiveShadow = true;
-deskGroup.add(kbBody);
-
-// Tactile Keycaps
-for (let r = 0; r < 3; r++) {
-  const cols = r === 2 ? 7 : 10;
-  for (let c = 0; c < cols; c++) {
-    const isEsc = r === 0 && c === 0;
-    const isEnter = r === 1 && c === 9;
-    const isSpace = r === 2 && c === 3;
-    const kw = isSpace ? 0.42 : isEnter ? 0.11 : 0.082;
-    const kx = isSpace ? -0.08 : -0.53 + c * 0.10 + (r === 2 && c > 3 ? 0.34 : 0);
-    const keyMat = isEsc || isEnter ? matCobalt : (r === 1 && c === 8 ? matButter : matBeigeDark);
-    const cap = new THREE.Mesh(new THREE.BoxGeometry(kw, 0.036, 0.082), keyMat);
-    cap.position.set(kx, 0.092 - r * 0.008, 0.85 + r * 0.105);
-    cap.rotation.x = 0.09;
-    cap.castShadow = true;
-    deskGroup.add(cap);
-  }
-}
-
-// Single-Button Vintage CRT Mouse
-const mouseBody = new THREE.Mesh(roundedBox(0.24, 0.068, 0.34, 0.04, 0.014), matBeige);
-mouseBody.position.set(0.76, 0.038, 0.98);
-mouseBody.castShadow = true;
-mouseBody.receiveShadow = true;
-deskGroup.add(mouseBody);
-const mouseBtn = new THREE.Mesh(roundedBox(0.17, 0.024, 0.12, 0.015, 0.004), matCobalt);
-mouseBtn.position.set(0.76, 0.072, 0.89);
-deskGroup.add(mouseBtn);
-
-registerPart(deskGroup, new THREE.Vector3(0, -0.10, 0.45));
 
 // ---------------------------------------------------------------------------
 // 5. FULLSCREEN REAL-TIME GLSL SHADER COMPOSITOR (Studio / Riso Halftone / 1-Bit Bayer / Blueprint)
@@ -752,7 +431,7 @@ const postCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
 
 const postUniforms = {
   tDiffuse: { value: rt.texture },
-  uResolution: { value: new THREE.Vector2(window.innerWidth, window.innerHeight) },
+  uResolution: { value: new THREE.Vector2(window.innerWidth * renderer.getPixelRatio(), window.innerHeight * renderer.getPixelRatio()) },
   uMode: { value: 0 }, // 0=studio, 1=riso halftone, 2=1-bit bayer, 3=blueprint
 };
 
@@ -868,15 +547,13 @@ postScene.add(postQuad);
 // ---------------------------------------------------------------------------
 let shaderMode = 'studio';
 let autoSpin = true;
-let explodeTarget = 0;
-let explodeCurrent = 0;
-let floppyTargetZ = -0.07;
 let camLerp = null;
+let rigTargetRot = null;
 
 const camPresets = {
   hero:   { pos: new THREE.Vector3(2.55, 1.85, 3.65), target: new THREE.Vector3(0, 0.70, 0.12) },
   front:  { pos: new THREE.Vector3(0.00, 1.02, 3.85), target: new THREE.Vector3(0, 0.72, 0.00) },
-  screen: { pos: new THREE.Vector3(0.00, 0.96, 1.82), target: new THREE.Vector3(0, 0.88, 0.38) },
+  screen: { pos: new THREE.Vector3(0.00, 0.90, 1.62), target: new THREE.Vector3(0, 0.87, 0.38) },
   rear:   { pos: new THREE.Vector3(-2.35, 1.55, -3.25), target: new THREE.Vector3(0, 0.68, -0.05) },
   desk:   { pos: new THREE.Vector3(1.65, 2.35, 3.15), target: new THREE.Vector3(0.06, 0.42, 0.52) },
 };
@@ -903,6 +580,10 @@ function setCamera(name) {
   autoSpin = false;
   document.getElementById('btn-spin').setAttribute('aria-pressed', 'false');
   camLerp = { pos: p.pos.clone(), target: p.target.clone() };
+  // Presets are written for the machine facing +z. The turntable may have
+  // left it at any angle, so ease the rig back to the NEAREST full turn
+  // (never unwinding several spins) — otherwise "crt" frames the side panel.
+  rigTargetRot = Math.round(quadraRig.rotation.y / (Math.PI * 2)) * Math.PI * 2;
   document.querySelectorAll('[data-cam]').forEach((b) =>
     b.setAttribute('aria-pressed', String(b.dataset.cam === name))
   );
@@ -910,10 +591,9 @@ function setCamera(name) {
 }
 
 function toggleFloppy() {
-  floppyInserted = !floppyInserted;
-  floppyTargetZ = floppyInserted ? -0.07 : 0.24;
-  document.getElementById('btn-floppy').setAttribute('aria-pressed', String(!floppyInserted));
-  playFloppySfx(!floppyInserted);
+  q.setFloppy(!q.floppyInserted);
+  document.getElementById('btn-floppy').setAttribute('aria-pressed', String(!q.floppyInserted));
+  playFloppySfx(!q.floppyInserted);
 }
 
 function triggerBoot() {
@@ -928,7 +608,7 @@ document.querySelectorAll('[data-cam]').forEach((btn) =>
   btn.addEventListener('click', () => setCamera(btn.dataset.cam))
 );
 explodeRange.addEventListener('input', () => {
-  explodeTarget = Number(explodeRange.value) / 100;
+  q.setExplode(Number(explodeRange.value) / 100);
 });
 
 document.getElementById('btn-floppy').addEventListener('click', toggleFloppy);
@@ -962,8 +642,8 @@ document.addEventListener('keydown', (e) => {
   else if (e.key.toLowerCase() === 'f') toggleFloppy();
   else if (e.key.toLowerCase() === 'b') triggerBoot();
   else if (e.key.toLowerCase() === 'e') {
-    explodeTarget = explodeTarget > 0.5 ? 0 : 1;
-    explodeRange.value = String(Math.round(explodeTarget * 100));
+    q.setExplode(q.explode > 0.5 ? 0 : 1);
+    explodeRange.value = String(Math.round(q.explode * 100));
     playClick(480);
   } else if (e.key.toLowerCase() === 'h') {
     document.body.classList.toggle('clean-capture');
@@ -1011,18 +691,19 @@ function animate(now) {
   }
   drawCrtScreen(timeSec);
 
-  // Smooth exploded view interpolation
-  explodeCurrent += (explodeTarget - explodeCurrent) * Math.min(1, dt * 8);
-  for (const p of parts) {
-    p.obj.position.copy(p.base).addScaledVector(p.explode, explodeCurrent);
-  }
-
-  // Smooth floppy eject / insert (local to frontGroup)
-  floppyGroup.position.z += (floppyTargetZ - floppyGroup.position.z) * Math.min(1, dt * 10);
+  // Explode, floppy and cable visibility all live in the shared model
+  q.update(dt);
 
   // Subtle breathing float + optional turntable
   if (autoSpin) {
+    rigTargetRot = null;
     quadraRig.rotation.y += dt * 0.34;
+  } else if (rigTargetRot !== null) {
+    quadraRig.rotation.y += (rigTargetRot - quadraRig.rotation.y) * Math.min(1, dt * 6);
+    if (Math.abs(rigTargetRot - quadraRig.rotation.y) < 1e-4) {
+      quadraRig.rotation.y = rigTargetRot;
+      rigTargetRot = null;
+    }
   }
 
   // Camera preset lerp

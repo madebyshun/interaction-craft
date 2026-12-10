@@ -21,6 +21,18 @@ The showcase starts with the playable table example, then explains the element r
 | [Social & hardware elements](assets/social/) | 12 reusable `320×240` modular graphic & hardware primitives (`el-platinum-frame`, `el-crop-marks`, `el-agent-bus`, `el-receipt-tape`, `el-floppy-35`, `el-key-shield`, `el-halftone-band`, `el-pointer-marquee`, `el-mac-keyboard`, `el-crt-mouse`, `el-hardware-wallet`, `el-stamp-verified`). |
 | [Brand](assets/brand/) | Canonical pixel CRT logomark (`icon.svg`, `icon-white.svg`), custom vector lowercase `quadra.` logotype (`logotype.svg`), and full lockups (`wordmark.svg`, `logo-on-blue.svg`). |
 
+## Q-001 in 3D
+
+Three pages share one procedural model, [`q001-model.js`](q001-model.js). It loads no meshes, textures or images. Open any of the pages straight from disk.
+
+| Page | What it is |
+| --- | --- |
+| [q001-3d.html](q001-3d.html) | Studio: turntable, five cameras, four shader looks, exploded view, floppy eject. The CRT shows NVDAc / AAPLc / TSLAc prices and 24h volume read 2026-12-10 from dexscreener. Re-read them before reusing. |
+| [q001-scene-glitter.html](q001-scene-glitter.html) | Close-up beauty pass: metal flakes dusted around the screen catch three orbiting lights. 14 s seamless loop. |
+| [q001-scene-diorama.html](q001-scene-diorama.html) | Isometric dusk diorama: the machine on a cracked slab, grass over a rail line, a terminal typing that it holds no keys. 16 s seamless loop. |
+
+Each scene loops exactly, so one recorded cycle loops cleanly. Press `h` to hide the UI, `space` to pause and `r` to restart.
+
 ## Visual system
 
 | Element | Recipe |
