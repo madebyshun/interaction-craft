@@ -1,6 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 240">
 <title>Q-001 · right profile</title>
-<defs><pattern id="dots" width="3" height="3" patternUnits="userSpaceOnUse"><rect width="3" height="3" fill="#d2c9ba"/><circle cx="1" cy="1" r=".58" fill="#2422cf"/></pattern></defs>
-<ellipse cx="150" cy="193" rx="82" ry="10" fill="#2422cf" opacity=".13"/>
-<g stroke="#292621" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"><polygon points="191,191 109,191 109,182 191,182" fill="#a7a094"/><polygon points="196,182 104,182 104,75 196,75" fill="url(#dots)"/><g transform="matrix(-1 0 0 -1 196 191)"><path d="M12 19H42M12 23H42M12 27H42" fill="none"/></g></g>
+<defs>
+  <pattern id="dots" width="3.5" height="3.5" patternUnits="userSpaceOnUse"><rect width="3.5" height="3.5" fill="#f4f0e6"/><circle cx="1.75" cy="1.75" r=".95" fill="#0a3dff"/></pattern>
+  <pattern id="shadow-dots" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.05" fill="#0a3dff" opacity=".55"/></pattern>
+</defs>
+<ellipse cx="156" cy="201" rx="74" ry="12" fill="url(#shadow-dots)"/>
+<g stroke="#24221e" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"><polygon points="188.0,198.0 112.0,198.0 112.0,188.0 188.0,188.0" fill="#cfc8ba"/><polygon points="193.0,188.0 107.0,188.0 107.0,70.0 193.0,70.0" fill="url(#dots)"/><g transform="matrix(-1.000 0.000 0.000 -1.000 193.000 198.000)"><path d="M12 20H44M12 25H44M12 30H44" fill="none"/></g></g>
 </svg>

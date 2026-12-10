@@ -116,7 +116,8 @@ main section{border-bottom:1px solid var(--rule);padding-bottom:28px;margin-bott
 
 /* Galleries — unified one-ink warm paper + blueprint grid */
 .gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}
-.gallery--machine,.gallery--desktop{grid-template-columns:repeat(3,minmax(0,1fr))}
+.gallery--machine{grid-template-columns:repeat(3,minmax(0,1fr))}
+.gallery--desktop{grid-template-columns:repeat(4,minmax(0,1fr))}
 .card{
   display:grid;place-items:center;gap:8px;padding:14px 10px 16px;
   color:var(--ink);font:500 12px var(--mono);text-align:center;text-decoration:none;
@@ -125,11 +126,14 @@ main section{border-bottom:1px solid var(--rule);padding-bottom:28px;margin-bott
     linear-gradient(to bottom, rgba(212,207,195,.35) 1px, transparent 1px) 0 0 / 20px 20px,
     var(--paper);
 }
+.card--canonical{grid-column:1 / -1;padding:22px 16px}
+.card--canonical img{max-width:290px;aspect-ratio:620/680}
+.card--canonical small{display:block;color:var(--cobalt);font:500 11px var(--mono)}
 .card:hover{background:var(--selected)}
 .card img{width:100%;height:auto;object-fit:contain;transition:transform 160ms ease}
 .gallery--elements .card img{aspect-ratio:4/3;padding:4px}
-.gallery--desktop .card img{width:52px;margin:10px 0}
-.gallery--machine .card img{aspect-ratio:5/4;max-width:260px}
+.gallery--desktop .card img{width:48px;height:48px;margin:8px 0}
+.gallery--machine .card:not(.card--canonical) img{aspect-ratio:5/4;max-width:260px}
 .card:hover img,.card:focus-visible img{transform:translateY(-5px)}
 .card:focus-visible,button:focus-visible,.wipe-range:focus-visible + .wipe-divider .wipe-handle{outline:2px solid var(--cobalt);outline-offset:2px}
 
@@ -218,7 +222,7 @@ footer{padding:0 0 36px;font:12px var(--mono);color:var(--muted)}
         <span>1-bit bayer &lt; &gt; printed ink</span>
       </header>
       <div class="window-bar" role="group" aria-label="Choose subject">
-        <button class="pill-btn" data-wipe-src="assets/q001/q001-front-left.svg" aria-pressed="true">01 / q-001</button>
+        <button class="pill-btn" data-wipe-src="assets/q001/q001-canonical-prod.svg" aria-pressed="true">01 / q-001 prod</button>
         <button class="pill-btn" data-wipe-src="assets/elements/quadra-swap.svg" aria-pressed="false">02 / swap</button>
         <button class="pill-btn" data-wipe-src="assets/elements/quadra-launchpad.svg" aria-pressed="false">03 / launchpad</button>
         <button class="pill-btn" data-wipe-src="assets/elements/quadra-wallet-signature.svg" aria-pressed="false">04 / no custody</button>
@@ -226,7 +230,7 @@ footer{padding:0 0 36px;font:12px var(--mono);color:var(--muted)}
       </div>
       <div class="wipe-stage" id="wipe-stage" style="--pos:50%">
         <div class="wipe-layer wipe-print">
-          <img id="wipe-img" src="assets/q001/q001-front-left.svg" alt="Quadra printed ink illustration">
+          <img id="wipe-img" src="assets/q001/q001-canonical-prod.svg" alt="Quadra Q-001 canonical production illustration">
         </div>
         <div class="wipe-layer wipe-ascii" aria-hidden="true">
           <canvas id="wipe-canvas" width="250" height="250"></canvas>
@@ -316,22 +320,30 @@ footer{padding:0 0 36px;font:12px var(--mono);color:var(--muted)}
 
   <section aria-labelledby="desktop-icons">
     <p class="kicker">06 / desktop icons</p>
-    <h2 id="desktop-icons">Desktop tool icons (24-unit grid)</h2>
+    <h2 id="desktop-icons">Desktop tool icons (12 prod-aligned glyphs · 24-unit grid)</h2>
+    <p>One-ink <code>#24221e</code> outlines with <code>#0a3dff</code> cobalt accents on <code>#fffdf6</code> warm paper. Select any glyph to download its SVG.</p>
     <div class="gallery gallery--desktop">
       <a class="card" href="assets/desktop/computer.svg" download><img src="assets/desktop/computer.svg" alt="">my computer</a>
-      <a class="card" href="assets/desktop/coins.svg" download><img src="assets/desktop/coins.svg" alt="">coins</a>
-      <a class="card" href="assets/desktop/launch.svg" download><img src="assets/desktop/launch.svg" alt="">launch</a>
-      <a class="card" href="assets/desktop/safety.svg" download><img src="assets/desktop/safety.svg" alt="">check</a>
+      <a class="card" href="assets/desktop/stocks.svg" download><img src="assets/desktop/stocks.svg" alt="">stocks</a>
+      <a class="card" href="assets/desktop/traders.svg" download><img src="assets/desktop/traders.svg" alt="">traders</a>
+      <a class="card" href="assets/desktop/swap.svg" download><img src="assets/desktop/swap.svg" alt="">swap</a>
       <a class="card" href="assets/desktop/wallet.svg" download><img src="assets/desktop/wallet.svg" alt="">wallet</a>
+      <a class="card" href="assets/desktop/safety.svg" download><img src="assets/desktop/safety.svg" alt="">check</a>
+      <a class="card" href="assets/desktop/launch.svg" download><img src="assets/desktop/launch.svg" alt="">launch</a>
+      <a class="card" href="assets/desktop/coins.svg" download><img src="assets/desktop/coins.svg" alt="">coins</a>
       <a class="card" href="assets/desktop/folder-agents.svg" download><img src="assets/desktop/folder-agents.svg" alt="">agents</a>
+      <a class="card" href="assets/desktop/x402.svg" download><img src="assets/desktop/x402.svg" alt="">x402</a>
+      <a class="card" href="assets/desktop/mcp.svg" download><img src="assets/desktop/mcp.svg" alt="">mcp</a>
+      <a class="card" href="assets/desktop/verify.svg" download><img src="assets/desktop/verify.svg" alt="">verify</a>
     </div>
   </section>
 
   <section aria-labelledby="machine">
     <p class="kicker">07 / q-001 views</p>
-    <h2 id="machine">Q-001 orthographic views</h2>
-    <p>Six views projected from the same chassis. Select any view to download its SVG.</p>
+    <h2 id="machine">Q-001 canonical prod &amp; orthographic views</h2>
+    <p>Synced directly from <code>src/assets/quadra-q001.svg</code> with six upright cobalt-halftone projections from the same chassis. Select any view to download its SVG.</p>
     <div class="gallery gallery--machine">
+      <a class="card card--canonical" href="assets/q001/q001-canonical-prod.svg" download><img src="assets/q001/q001-canonical-prod.svg" alt="Quadra Q-001 canonical production SVG"><span>canonical prod · src/assets/quadra-q001.svg</span><small>620×680 · cobalt halftone side panel + floor shadow</small></a>
       <a class="card" href="assets/q001/q001-front.svg" download><img src="assets/q001/q001-front.svg" alt="">front</a>
       <a class="card" href="assets/q001/q001-front-left.svg" download><img src="assets/q001/q001-front-left.svg" alt="">front left</a>
       <a class="card" href="assets/q001/q001-front-right.svg" download><img src="assets/q001/q001-front-right.svg" alt="">front right</a>

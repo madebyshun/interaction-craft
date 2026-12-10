@@ -15,8 +15,8 @@ The showcase starts with the playable table example, then explains the element r
 | Set | Contents |
 | --- | --- |
 | [Elements](assets/elements/) | 12 original Quadra SVG illustrations, including the Treasury Basket allocation graphic, Markets, Wallet Signature, and Fee Flow. |
-| [Desktop icons](assets/desktop/) | 6 redrawn guidebook glyphs on a 24-unit grid with consistent 1.75-unit strokes. |
-| [Q-001](assets/q001/) | 6 views of the Quadra machine, projected from a shared chassis, with the front bezel and rear ports placed on their respective faces. |
+| [Desktop icons](assets/desktop/) | 12 prod-aligned one-ink glyphs on a 24-unit grid (`computer`, `stocks`, `traders`, `swap`, `wallet`, `safety`, `launch`, `coins`, `folder-agents`, `x402`, `mcp`, `verify`). |
+| [Q-001](assets/q001/) | Canonical prod SVG (`q001-canonical-prod.svg`, synced from `src/assets/quadra-q001.svg`) plus 6 upright orthographic views with cobalt halftone side panels and floor shadows. |
 | [Brand](assets/brand/) | Custom Quadra logotype in cobalt and warm paper, desktop mark, and computer-sky image. |
 
 ## Visual system
@@ -46,9 +46,16 @@ Read [Quadra’s visual system](https://github.com/madebyshun/quadra/blob/main/d
 | Treasury Basket | Edit allocation in place, preserve the total when redistributing, and make quote loading and failure visible. | Change a weight by keyboard and confirm the sum. |
 | Media Player | Keep the screen, transport and status in consistent positions. Enable controls only when the source supports them. | Open two files in two windows. Pause one and check the other keeps its position. |
 
-## Regenerate the Q-001 views and logotype
+## Regenerate the Q-001 views, logotype, and desktop icons
 
-From this folder, run `node render-identity.mjs`. The script writes six orthographic views and two SVG color variants of the custom lettering.
+From this folder, run:
+
+```sh
+node render-identity.mjs
+node render-desktop-icons.mjs
+```
+
+`render-identity.mjs` writes the six upright cobalt-halftone Q-001 views and two SVG color variants of the custom lettering. `render-desktop-icons.mjs` writes all 12 prod-aligned one-ink 24×24 desktop glyphs.
 
 ## Regenerate the GIF
 
