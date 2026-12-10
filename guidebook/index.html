@@ -149,6 +149,62 @@ main section{border-bottom:1px solid var(--rule);padding-bottom:28px;margin-bott
 .tools{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:16px;font:500 13px var(--mono)}
 footer{padding:0 0 36px;font:12px var(--mono);color:var(--muted)}
 
+/* Platinum Specimen Inspector Modal */
+.inspector-backdrop{
+  position:fixed;inset:0;z-index:100;
+  background:rgba(23,27,41,.58);
+  display:none;place-items:center;padding:20px;
+}
+.inspector-backdrop[data-open="true"]{display:grid}
+.inspector-window{
+  width:min(680px,100%);
+  border:1px solid var(--ink);
+  background:var(--paper);
+  box-shadow:6px 6px 0 var(--ink);
+}
+.inspector-window header{
+  width:auto;margin:0;padding:8px 12px;
+  border-bottom:1px solid var(--ink);
+  background:#d6d6d6;
+  font:600 12px var(--mono);
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+}
+.inspector-close{
+  border:1px solid var(--ink);background:var(--paper);color:var(--ink);
+  font:600 11px var(--mono);padding:2px 8px;cursor:pointer;
+}
+.inspector-close:hover{background:var(--hover)}
+.inspector-stage{
+  height:360px;display:grid;place-items:center;padding:28px;
+  border-bottom:1px solid var(--ink);
+  transition:background 140ms ease;
+}
+.inspector-stage img{
+  max-width:100%;max-height:100%;width:auto;height:auto;
+  object-fit:contain;
+}
+.inspector-stage[data-surface="grid"]{
+  background:
+    linear-gradient(to right, rgba(212,207,195,.45) 1px, transparent 1px) 0 0 / 20px 20px,
+    linear-gradient(to bottom, rgba(212,207,195,.45) 1px, transparent 1px) 0 0 / 20px 20px,
+    var(--paper);
+}
+.inspector-stage[data-surface="paper"]{background:var(--paper)}
+.inspector-stage[data-surface="cobalt"]{background:var(--cobalt)}
+.inspector-stage[data-surface="deep"]{background:var(--deep)}
+.inspector-footer{
+  padding:10px 12px;background:var(--face);
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;
+  font:12px var(--mono);
+}
+.inspector-path{color:var(--muted);word-break:break-all}
+.inspector-dl{
+  display:inline-block;text-decoration:none;
+  border:1px solid var(--ink);background:var(--cobalt);color:var(--paper);
+  font:500 11px var(--mono);padding:5px 11px;
+}
+.inspector-dl:hover{background:var(--blue)}
+
 @media(max-width:760px){
   .guide-layout{grid-template-columns:minmax(0,1fr);gap:20px}
   .guide-layout nav{position:static;display:flex;flex-wrap:wrap}
@@ -160,6 +216,7 @@ footer{padding:0 0 36px;font:12px var(--mono);color:var(--muted)}
   .brand-board img{height:96px;padding:14px}
   .wipe-stage{height:280px}
   .wipe-print img,.wipe-ascii canvas{width:190px;height:190px}
+  .inspector-stage{height:260px;padding:18px}
 }
 @media(prefers-reduced-motion:reduce){
   .card img{transition:none}
@@ -171,7 +228,7 @@ footer{padding:0 0 36px;font:12px var(--mono);color:var(--muted)}
 <header>
   <img class="masthead-logo" src="assets/brand/wordmark.svg" alt="Quadra">
   <h1>interface guidebook</h1>
-  <p>A printed personal-computer visual and interaction system for Base. Test the honest table states, drag the 1-bit ASCII split-wipe, and download canonical Quadra SVG assets.</p>
+  <p>A printed personal-computer visual and interaction system for Base. Test the honest table states, drag the 1-bit ASCII split-wipe, and click any of the 61 modular SVG specimens to inspect across surfaces or download.</p>
 </header>
 
 <div class="guide-layout">
@@ -184,8 +241,8 @@ footer{padding:0 0 36px;font:12px var(--mono);color:var(--muted)}
   <a href="#elements">05 / illustrations</a>
   <a href="#desktop-icons">06 / desktop icons</a>
   <a href="#machine">07 / q-001 views</a>
-  <a href="#charts">08 / charts &amp; data</a>
-  <a href="#social">09 / social visuals</a>
+  <a href="#charts">08 / chart elements</a>
+  <a href="#social">09 / hardware &amp; social</a>
 </nav>
 
 <main>
@@ -367,8 +424,8 @@ footer{padding:0 0 36px;font:12px var(--mono);color:var(--muted)}
 
   <section aria-labelledby="charts">
     <p class="kicker">08 / chart &amp; data elements</p>
-    <h2 id="charts">Modular chart &amp; data-viz elements</h2>
-    <p>Reusable atomic <code>320×240</code> SVG building blocks for composing charts, audits, and metrics across product UI and articles.</p>
+    <h2 id="charts">Modular chart &amp; data-viz elements (12 atomic SVGs)</h2>
+    <p>Reusable atomic <code>320×240</code> SVG building blocks for composing charts, audits, and metrics across product UI and articles. Click any specimen to inspect on 4 surfaces or download.</p>
     <div class="gallery gallery--charts">
       <a class="card" href="assets/charts/el-proportion-bar.svg" download><img src="assets/charts/el-proportion-bar.svg" alt="">proportion bar</a>
       <a class="card" href="assets/charts/el-candlesticks.svg" download><img src="assets/charts/el-candlesticks.svg" alt="">candlesticks</a>
@@ -378,13 +435,17 @@ footer{padding:0 0 36px;font:12px var(--mono);color:var(--muted)}
       <a class="card" href="assets/charts/el-delta-bars.svg" download><img src="assets/charts/el-delta-bars.svg" alt="">delta bars</a>
       <a class="card" href="assets/charts/el-routing-flow.svg" download><img src="assets/charts/el-routing-flow.svg" alt="">routing flow</a>
       <a class="card" href="assets/charts/el-bayer-heatmap.svg" download><img src="assets/charts/el-bayer-heatmap.svg" alt="">dot heatmap</a>
+      <a class="card" href="assets/charts/el-bonding-curve.svg" download><img src="assets/charts/el-bonding-curve.svg" alt="">bonding curve</a>
+      <a class="card" href="assets/charts/el-liquidity-pool.svg" download><img src="assets/charts/el-liquidity-pool.svg" alt="">liquidity pool</a>
+      <a class="card" href="assets/charts/el-sparkline-pill.svg" download><img src="assets/charts/el-sparkline-pill.svg" alt="">sparkline pill</a>
+      <a class="card" href="assets/charts/el-radial-gauge.svg" download><img src="assets/charts/el-radial-gauge.svg" alt="">radial gauge</a>
     </div>
   </section>
 
   <section aria-labelledby="social">
-    <p class="kicker">09 / social &amp; editorial elements</p>
-    <h2 id="social">Modular graphic elements for social composition</h2>
-    <p>Reusable atomic <code>320×240</code> visual primitives (window frames, crop marks, bus connectors, receipts, floppy, shield, halftone ribbon, cursor) for building social posts.</p>
+    <p class="kicker">09 / hardware &amp; social elements</p>
+    <h2 id="social">Modular hardware, UI &amp; social primitives (12 atomic SVGs)</h2>
+    <p>Reusable atomic <code>320×240</code> visual primitives (Platinum frames, crop marks, bus connectors, receipts, floppy, shield, halftone ribbon, cursor, Mac keyboard, CRT mouse, hardware wallet, verified stamp) for building social visuals and editorial layouts.</p>
     <div class="gallery gallery--social">
       <a class="card" href="assets/social/el-platinum-frame.svg" download><img src="assets/social/el-platinum-frame.svg" alt="">platinum frame</a>
       <a class="card" href="assets/social/el-crop-marks.svg" download><img src="assets/social/el-crop-marks.svg" alt="">crop marks</a>
@@ -394,12 +455,38 @@ footer{padding:0 0 36px;font:12px var(--mono);color:var(--muted)}
       <a class="card" href="assets/social/el-key-shield.svg" download><img src="assets/social/el-key-shield.svg" alt="">key shield</a>
       <a class="card" href="assets/social/el-halftone-band.svg" download><img src="assets/social/el-halftone-band.svg" alt="">halftone band</a>
       <a class="card" href="assets/social/el-pointer-marquee.svg" download><img src="assets/social/el-pointer-marquee.svg" alt="">cursor marquee</a>
+      <a class="card" href="assets/social/el-mac-keyboard.svg" download><img src="assets/social/el-mac-keyboard.svg" alt="">mac keyboard</a>
+      <a class="card" href="assets/social/el-crt-mouse.svg" download><img src="assets/social/el-crt-mouse.svg" alt="">crt mouse</a>
+      <a class="card" href="assets/social/el-hardware-wallet.svg" download><img src="assets/social/el-hardware-wallet.svg" alt="">hardware wallet</a>
+      <a class="card" href="assets/social/el-stamp-verified.svg" download><img src="assets/social/el-stamp-verified.svg" alt="">verified stamp</a>
     </div>
   </section>
 </main>
 </div>
 
 <footer>quadra / one ink / warm paper / zero custody · <a href="https://quadracomputer.xyz/">quadracomputer.xyz</a> · <a href="https://github.com/madebyshun/interaction-craft">source</a></footer>
+
+<div class="inspector-backdrop" id="inspector" data-open="false" role="dialog" aria-modal="true" aria-labelledby="inspector-title">
+  <div class="inspector-window">
+    <header>
+      <span id="inspector-title">specimen / inspector</span>
+      <button class="inspector-close" id="inspector-close" type="button" aria-label="Close inspector">esc ×</button>
+    </header>
+    <div class="window-bar" role="group" aria-label="Preview background surface">
+      <button class="pill-btn" type="button" data-surface-btn="grid" aria-pressed="true">blueprint grid</button>
+      <button class="pill-btn" type="button" data-surface-btn="paper" aria-pressed="false">warm paper</button>
+      <button class="pill-btn" type="button" data-surface-btn="cobalt" aria-pressed="false">cobalt #0a3dff</button>
+      <button class="pill-btn" type="button" data-surface-btn="deep" aria-pressed="false">deep #171b29</button>
+    </div>
+    <div class="inspector-stage" id="inspector-stage" data-surface="grid">
+      <img id="inspector-img" src="" alt="">
+    </div>
+    <div class="inspector-footer">
+      <span class="inspector-path" id="inspector-path"></span>
+      <a class="inspector-dl" id="inspector-dl" href="" download>download svg</a>
+    </div>
+  </div>
+</div>
 
 <script>
 // 1. Honest 4-state Stocks Table Playground
@@ -490,6 +577,57 @@ wipeButtons.forEach((btn) => {
     wipeImg.src = btn.dataset.wipeSrc;
     wipeAsciiImg.src = btn.dataset.asciiSrc;
   });
+});
+
+// 3. Interactive Platinum Specimen Inspector (click any of the 61 gallery cards)
+const inspector = document.getElementById("inspector");
+const inspectorTitle = document.getElementById("inspector-title");
+const inspectorStage = document.getElementById("inspector-stage");
+const inspectorImg = document.getElementById("inspector-img");
+const inspectorPath = document.getElementById("inspector-path");
+const inspectorDl = document.getElementById("inspector-dl");
+const inspectorClose = document.getElementById("inspector-close");
+const surfaceBtns = document.querySelectorAll("[data-surface-btn]");
+
+function setInspectorSurface(surface) {
+  inspectorStage.dataset.surface = surface;
+  surfaceBtns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.surfaceBtn === surface)));
+}
+
+function openInspector(card) {
+  const href = card.getAttribute("href");
+  const label = (card.textContent || "").trim().replace(/\s+/g, " ");
+  inspectorTitle.textContent = `specimen / ${label}`;
+  inspectorImg.src = href;
+  inspectorImg.alt = label;
+  inspectorPath.textContent = href;
+  inspectorDl.href = href;
+  setInspectorSurface("grid");
+  inspector.dataset.open = "true";
+  inspectorClose.focus();
+}
+
+function closeInspector() {
+  inspector.dataset.open = "false";
+}
+
+document.querySelectorAll(".gallery .card").forEach((card) => {
+  card.addEventListener("click", (event) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    openInspector(card);
+  });
+});
+
+surfaceBtns.forEach((btn) => {
+  btn.addEventListener("click", () => setInspectorSurface(btn.dataset.surfaceBtn));
+});
+inspectorClose.addEventListener("click", closeInspector);
+inspector.addEventListener("click", (event) => {
+  if (event.target === inspector) closeInspector();
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && inspector.dataset.open === "true") closeInspector();
 });
 </script>
 </body>
