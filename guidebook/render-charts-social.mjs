@@ -13,11 +13,11 @@ for (const dir of [chartsDir, socialDir]) {
 
 const saveChart = (name, title, body) => writeFileSync(
   new URL(name + '.svg', chartsDir),
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" role="img">\n<title>${title}</title>\n${body}\n</svg>\n`
+  `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="240" viewBox="0 0 320 240" role="img">\n<title>${title}</title>\n${body}\n</svg>\n`
 );
 const saveSocial = (name, title, body) => writeFileSync(
   new URL(name + '.svg', socialDir),
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" role="img">\n<title>${title}</title>\n${body}\n</svg>\n`
+  `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="240" viewBox="0 0 320 240" role="img">\n<title>${title}</title>\n${body}\n</svg>\n`
 );
 
 const DEFS = `<defs>
@@ -355,12 +355,12 @@ saveSocial('el-halftone-band', 'Element · Cobalt Halftone Ribbon', `
 // 8. Pixel Cursor & Selection Marquee
 saveSocial('el-pointer-marquee', 'Element · Selection Marquee &amp; Cursor', `
 <g stroke="#24221e" stroke-width="1.6" stroke-linejoin="round">
-  <rect x="52" y="54" width="176" height="110" fill="#e9e6ff" stroke="#0a3dff" stroke-width="1.8" stroke-dasharray="6 4"/>
-  <rect x="48" y="50" width="8" height="8" fill="#0a3dff"/>
-  <rect x="224" y="50" width="8" height="8" fill="#0a3dff"/>
-  <rect x="48" y="160" width="8" height="8" fill="#0a3dff"/>
-  <rect x="224" y="160" width="8" height="8" fill="#0a3dff"/>
-  <path d="M196 112 L196 186 L214 169 L228 196 L242 189 L228 162 L252 162 Z" fill="#fffdf6" stroke="#24221e" stroke-width="2.2"/>
+  <rect x="50" y="44" width="174" height="108" fill="#e9e6ff" stroke="#0a3dff" stroke-width="1.8" stroke-dasharray="6 4"/>
+  <rect x="46" y="40" width="8" height="8" fill="#0a3dff"/>
+  <rect x="220" y="40" width="8" height="8" fill="#0a3dff"/>
+  <rect x="46" y="148" width="8" height="8" fill="#0a3dff"/>
+  <rect x="220" y="148" width="8" height="8" fill="#0a3dff"/>
+  <path d="M214 114 L214 182 L231 166 L244 191 L257 184 L244 160 L266 160 Z" fill="#fffdf6" stroke="#24221e" stroke-width="2.2"/>
 </g>`);
 
 // 9. Q-001 Vintage Mechanical Keyboard (NEW)
@@ -383,17 +383,17 @@ saveSocial('el-mac-keyboard', 'Element · Q-001 Mechanical Keyboard', `${DEFS}
 // 10. Single-Button Vintage CRT Mouse (NEW)
 saveSocial('el-crt-mouse', 'Element · Vintage CRT Mouse', `${DEFS}
 <g stroke="#24221e" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
-  <ellipse cx="164" cy="196" rx="58" ry="10" fill="url(#ht-soft)" stroke="none"/>
+  <ellipse cx="164" cy="194" rx="58" ry="10" fill="url(#ht-soft)" stroke="none"/>
   <!-- Cord -->
-  <path d="M160 66 C160 40 202 36 218 52 C230 64 252 60 264 42" fill="none" stroke="#24221e" stroke-width="2.2"/>
+  <path d="M160 62 C160 36 202 32 218 48 C230 60 252 56 264 38" fill="none" stroke="#24221e" stroke-width="2.2"/>
   <!-- Mouse Body -->
-  <rect x="116" y="70" width="96" height="122" rx="12" fill="#24221e"/>
-  <rect x="112" y="66" width="96" height="122" rx="12" fill="#faf7ef"/>
+  <rect x="116" y="66" width="96" height="120" rx="12" fill="#24221e"/>
+  <rect x="112" y="62" width="96" height="120" rx="12" fill="#faf7ef"/>
   <!-- Single Cobalt Click Button -->
-  <rect x="124" y="78" width="72" height="44" rx="6" fill="#0a3dff"/>
-  <path d="M112 132H208" stroke="#cfc8ba" stroke-width="1.4"/>
+  <rect x="124" y="74" width="72" height="44" rx="6" fill="#0a3dff"/>
+  <path d="M112 128H208" stroke="#cfc8ba" stroke-width="1.4"/>
   <!-- Subtle q mark -->
-  <rect x="154" y="156" width="12" height="12" rx="2" fill="#fdf3c6"/>
+  <rect x="154" y="152" width="12" height="12" rx="2" fill="#fdf3c6"/>
 </g>`);
 
 // 11. Hardware Signer Dongle (NEW)
@@ -419,16 +419,17 @@ saveSocial('el-hardware-wallet', 'Element · Hardware Signer Dongle', `${DEFS}
 // 12. Circular Editorial Verification Seal (NEW)
 saveSocial('el-stamp-verified', 'Element · Editorial Verification Seal', `${DEFS}
 <g stroke="#0a3dff" stroke-width="1.8" fill="none">
-  <circle cx="160" cy="120" r="76" fill="#fffdf6"/>
-  <circle cx="160" cy="120" r="68" stroke-dasharray="4 4"/>
-  <circle cx="160" cy="120" r="52" fill="#fdf3c6" stroke="#24221e" stroke-width="1.6"/>
-  <circle cx="160" cy="120" r="36" fill="#0a3dff" stroke="#24221e" stroke-width="1.6"/>
-  <path d="M145 120l10 10 22-22" stroke="#fffdf6" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="160" cy="202" rx="62" ry="9" fill="url(#ht-soft)" stroke="none"/>
+  <circle cx="160" cy="114" r="70" fill="#fffdf6"/>
+  <circle cx="160" cy="114" r="62" stroke-dasharray="4 4"/>
+  <circle cx="160" cy="114" r="48" fill="#fdf3c6" stroke="#24221e" stroke-width="1.6"/>
+  <circle cx="160" cy="114" r="33" fill="#0a3dff" stroke="#24221e" stroke-width="1.6"/>
+  <path d="M146 114l9 9 20-20" stroke="#fffdf6" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
   <!-- 4 cardinal stars/dots -->
   <circle cx="160" cy="56" r="2.5" fill="#0a3dff" stroke="none"/>
-  <circle cx="160" cy="184" r="2.5" fill="#0a3dff" stroke="none"/>
-  <circle cx="96" cy="120" r="2.5" fill="#0a3dff" stroke="none"/>
-  <circle cx="224" cy="120" r="2.5" fill="#0a3dff" stroke="none"/>
+  <circle cx="160" cy="172" r="2.5" fill="#0a3dff" stroke="none"/>
+  <circle cx="102" cy="114" r="2.5" fill="#0a3dff" stroke="none"/>
+  <circle cx="218" cy="114" r="2.5" fill="#0a3dff" stroke="none"/>
 </g>`);
 
 console.log('Generated 12 Flagship Chart Elements + 12 Flagship Social/Hardware Elements');
