@@ -46,16 +46,17 @@ Read [Quadra’s visual system](https://github.com/madebyshun/quadra/blob/main/d
 | Treasury Basket | Edit allocation in place, preserve the total when redistributing, and make quote loading and failure visible. | Change a weight by keyboard and confirm the sum. |
 | Media Player | Keep the screen, transport and status in consistent positions. Enable controls only when the source supports them. | Open two files in two windows. Pause one and check the other keeps its position. |
 
-## Regenerate the Q-001 views, logotype, and desktop icons
+## Regenerate the Q-001 views, logotype, desktop icons, and 1-bit ASCII maps
 
 From this folder, run:
 
 ```sh
 node render-identity.mjs
 node render-desktop-icons.mjs
+node render-ascii.mjs
 ```
 
-`render-identity.mjs` writes the six upright cobalt-halftone Q-001 views and two SVG color variants of the custom lettering. `render-desktop-icons.mjs` writes all 12 prod-aligned one-ink 24×24 desktop glyphs.
+`render-identity.mjs` writes the redesigned lowercase Quadra wordmark + Q-badge lockups and the six sloped-back cobalt-halftone Q-001 views. `render-desktop-icons.mjs` writes all 12 prod-aligned one-ink 24×24 desktop glyphs. `render-ascii.mjs` generates the 5 zero-CORS 1-bit Bayer ASCII SVGs for the interactive split-wipe.
 
 ## Regenerate the GIF
 

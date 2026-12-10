@@ -1,9 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 240">
 <title>Q-001 · right profile</title>
 <defs>
-  <pattern id="dots" width="3.5" height="3.5" patternUnits="userSpaceOnUse"><rect width="3.5" height="3.5" fill="#f4f0e6"/><circle cx="1.75" cy="1.75" r=".95" fill="#0a3dff"/></pattern>
-  <pattern id="shadow-dots" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.05" fill="#0a3dff" opacity=".55"/></pattern>
+  <pattern id="dots-fine" width="3.2" height="3.2" patternUnits="userSpaceOnUse">
+    <rect width="3.2" height="3.2" fill="#ede8dd"/>
+    <circle cx="1.6" cy="1.6" r=".72" fill="#0a3dff" opacity=".82"/>
+  </pattern>
+  <pattern id="dots-dense" width="3.2" height="3.2" patternUnits="userSpaceOnUse">
+    <circle cx="1.6" cy="1.6" r="1.05" fill="#0a3dff" opacity=".55"/>
+  </pattern>
+  <pattern id="shadow-dots" width="3.6" height="3.6" patternUnits="userSpaceOnUse">
+    <circle cx="1.8" cy="1.8" r=".88" fill="#0a3dff" opacity=".52"/>
+  </pattern>
+  <radialGradient id="crt-blue" cx="46%" cy="48%" r="62%">
+    <stop offset="0%" stop-color="#194bff"/>
+    <stop offset="68%" stop-color="#0a3dff"/>
+    <stop offset="100%" stop-color="#1621a8"/>
+  </radialGradient>
 </defs>
-<ellipse cx="156" cy="201" rx="74" ry="12" fill="url(#shadow-dots)"/>
-<g stroke="#24221e" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"><polygon points="188.0,198.0 112.0,198.0 112.0,188.0 188.0,188.0" fill="#cfc8ba"/><polygon points="193.0,188.0 107.0,188.0 107.0,70.0 193.0,70.0" fill="url(#dots)"/><g transform="matrix(-1.000 0.000 0.000 -1.000 193.000 198.000)"><path d="M12 20H44M12 25H44M12 30H44" fill="none"/></g></g>
+<ellipse cx="158" cy="204" rx="74" ry="11" fill="url(#shadow-dots)"/>
+<g stroke="#24221e" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><polygon points="110.0,202.0 190.0,202.0 190.0,189.0 110.0,189.0" fill="#cbc4b6"/><polygon points="106.0,189.0 194.0,189.0 194.0,104.0 176.0,81.0 106.0,70.0" fill="url(#dots-fine)"/><polygon points="170.0,189.0 194.0,189.0 194.0,104.0 176.0,81.0 170.0,79.5" fill="url(#dots-dense)" stroke="none"/><polygon points="106.0,189.0 194.0,189.0 194.0,104.0 176.0,81.0 106.0,70.0" fill="none"/><g transform="matrix(-1.000 0.000 0.000 -1.000 194.000 202.000)"><path d="M10 22H44M10 27H44M10 32H44" fill="none" stroke-width="1.6"/></g></g>
 </svg>
