@@ -353,7 +353,7 @@ saveSocial('el-halftone-band', 'Element · Cobalt Halftone Ribbon', `
 </g>`);
 
 // 8. Pixel Cursor & Selection Marquee
-saveSocial('el-pointer-marquee', 'Element · Selection Marquee & Cursor', `
+saveSocial('el-pointer-marquee', 'Element · Selection Marquee &amp; Cursor', `
 <g stroke="#24221e" stroke-width="1.6" stroke-linejoin="round">
   <rect x="52" y="54" width="176" height="110" fill="#e9e6ff" stroke="#0a3dff" stroke-width="1.8" stroke-dasharray="6 4"/>
   <rect x="48" y="50" width="8" height="8" fill="#0a3dff"/>

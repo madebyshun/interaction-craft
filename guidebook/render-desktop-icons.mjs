@@ -13,6 +13,7 @@ const save = (name, body) => writeFileSync(new URL(name + '.svg', dir), wrap(bod
 
 const B = 'stroke="#1c1b18" stroke-width="1.35" stroke-linecap="square" stroke-linejoin="miter"';
 const L = 'fill="none" stroke="#1c1b18" stroke-width="1.45" stroke-linecap="square" stroke-linejoin="miter"';
+const L2 = (w) => `fill="none" stroke="#1c1b18" stroke-width="${w}" stroke-linecap="square" stroke-linejoin="miter"`;
 const I = 'fill="#1c1b18" stroke="none"';
 
 // 18 exact prod Mac OS 8 colour desktop icons from src/ui/icons.tsx (crisp 1.35px stroke + flat pastel fills)
@@ -23,7 +24,7 @@ save('markets', `  <rect x="3" y="4" width="18" height="16" rx="1" fill="#ccffcc
 
 save('traders', `  <path d="M5 20v-2.5a3 3 0 0 1 6 0V20ZM13 20v-2.5a3 3 0 0 1 6 0V20Z" fill="#fffdf6" ${B}/>
   <path d="M8 12.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM16 12.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z" ${I}/>
-  <path d="M3.5 7 8 4.5l4 2 7.5-3" ${L} stroke-width="1.25"/>`);
+  <path d="M3.5 7 8 4.5l4 2 7.5-3" ${L2(1.25)}/>`);
 
 save('swap', `  <path d="M3.5 6.5h10v-3l7 4.5-7 4.5v-3h-10Z" fill="#99ee99" ${B}/>
   <path d="M20.5 17.5h-10v3l-7-4.5 7-4.5v3h10Z" fill="#99ee99" ${B}/>`);
@@ -42,7 +43,7 @@ save('safety', `  <path d="M12 2.6 19 5.4v6.3c0 4.3-2.9 7.4-7 9.1-4.1-1.7-7-4.8-
 
 save('weekend', `  <path d="M4 5.5h16v14.5H4Z" fill="#fffdf6" ${B}/>
   <path d="M4 5.5h16v3.2H4Z" ${I}/>
-  <path d="M6.5 17 10 13.5l2.6 2 4.9-5" ${L} stroke-width="1.25"/>`);
+  <path d="M6.5 17 10 13.5l2.6 2 4.9-5" ${L2(1.25)}/>`);
 
 save('chat', `  <path d="M3.5 5.2h17a1.5 1.5 0 0 1 1.5 1.5v9.2a1.5 1.5 0 0 1-1.5 1.5H10l-4.2 3.3v-3.3H3.5A1.5 1.5 0 0 1 2 15.9V6.7a1.5 1.5 0 0 1 1.5-1.5Z" fill="#99ccff" ${B}/>
   <path d="M7 9.8h10M7 13.1h6.5" ${L}/>`);
@@ -54,7 +55,7 @@ save('profile', `  <rect x="2.5" y="4.5" width="19" height="15" rx="2" fill="#ff
 
 save('wrapped', `  <path d="M4.5 10.5h15v9.5h-15Z" fill="#ff6b5a" ${B}/>
   <path d="M3.5 7.5h17v3h-17Z" fill="#ffcc33" ${B}/>
-  <path d="M12 7.5V20M12 7.5c-1.5-3-5-3.5-5-1.5S10 7.5 12 7.5c1.5-3 5-3.5 5-1.5S14 7.5 12 7.5" ${L} stroke-width="1.25"/>`);
+  <path d="M12 7.5V20M12 7.5c-1.5-3-5-3.5-5-1.5S10 7.5 12 7.5c1.5-3 5-3.5 5-1.5S14 7.5 12 7.5" ${L2(1.25)}/>`);
 
 save('wallet', `  <rect x="2.5" y="5.5" width="19" height="13" rx="1.4" fill="#cc9966" ${B}/>
   <path d="M14 9.5h7.5v5H14a2.5 2.5 0 0 1 0-5Z" fill="#cc9966" ${B}/>
@@ -95,7 +96,7 @@ save('computer', `  <g fill="#dddddd" ${B}>
 save('media', `  <rect x="2.5" y="4.5" width="19" height="15" fill="#dedbf3" ${B}/>
   <rect x="5" y="7" width="14" height="9" fill="#2422cf"/>
   <path d="M10 8.5v6l5-3z" fill="#fffdf6"/>
-  <path d="M6 17.8h12" ${L} stroke-width="1.2"/>`);
+  <path d="M6 17.8h12" ${L2(1.2)}/>`);
 
 save('basket', `  <g fill="#ffcc33" ${B}>
     <circle cx="8.5" cy="9.5" r="2.6"/>
@@ -103,7 +104,7 @@ save('basket', `  <g fill="#ffcc33" ${B}>
     <circle cx="15.5" cy="9.5" r="2.6"/>
   </g>
   <path d="M3.5 11h17l-2 8.5H5.5Z" fill="#c98a4a" ${B}/>
-  <path d="M7.5 11v8.5M12 11v8.5M16.5 11v8.5M4.4 15h15.2" ${L} stroke-width="1.1"/>`);
+  <path d="M7.5 11v8.5M12 11v8.5M16.5 11v8.5M4.4 15h15.2" ${L2(1.1)}/>`);
 
 save('terminal', `  <rect x="2.5" y="4" width="19" height="15" rx="1.4" fill="#ccffcc" ${B}/>
   <path d="m6.5 9 3 2.8-3 2.8M11.5 15h5" ${L}/>`);
