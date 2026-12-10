@@ -15,10 +15,10 @@ The showcase starts with the playable table example, then explains the element r
 | Set | Contents |
 | --- | --- |
 | [Elements](assets/elements/) | 12 original Quadra SVG illustrations, including the Treasury Basket allocation graphic, Markets, Wallet Signature, and Fee Flow. |
-| [Desktop icons](assets/desktop/) | 16 prod & analytics one-ink glyphs on a 24-unit grid (`computer`, `stocks`, `traders`, `swap`, `wallet`, `safety`, `launch`, `coins`, `folder-agents`, `x402`, `mcp`, `verify`, `chart`, `social`, `portfolio`, `terminal`). |
-| [Q-001](assets/q001/) | Canonical prod SVG (`q001-canonical-prod.svg`, synced from `src/assets/quadra-q001.svg`) plus 6 Macintosh Plus proportioned views (`W:D:H = 94:108:122`) with tilted front bezel, sloped roof, rear chamfer, and cobalt halftone dots. |
-| [Charts](assets/charts/) | 4 one-ink data visualizations (`chart-human-vs-bot-flow`, `chart-lp-fees-vs-il`, `chart-volume-share`, `chart-fee-split`). |
-| [Social](assets/social/) | 4 social-ready 16:9 & 1:1 templates (`social-q001-specimen`, `social-human-flow-report`, `social-zero-custody`, `social-split-wipe-poster`). |
+| [Desktop icons](assets/desktop/) | 18 prod-faithful Mac OS 8 colour glyphs from `src/ui/icons.tsx` (crisp `1.35px` ink outlines + flat pastel fills). |
+| [Q-001](assets/q001/) | Canonical prod SVG (`q001-canonical-prod.svg`, synced from `src/assets/quadra-q001.svg`) plus 6 rounded-corner Macintosh Plus proportioned views (`W:D:H = 94:108:122`). |
+| [Chart elements](assets/charts/) | 8 reusable `320×240` modular chart & data-viz SVG elements (`el-proportion-bar`, `el-candlesticks`, `el-depth-ladder`, `el-allocation-ring`, `el-burn-meter`, `el-delta-bars`, `el-routing-flow`, `el-bayer-heatmap`). |
+| [Social elements](assets/social/) | 8 reusable `320×240` modular graphic primitives for social composition (`el-platinum-frame`, `el-crop-marks`, `el-agent-bus`, `el-receipt-tape`, `el-floppy-35`, `el-key-shield`, `el-halftone-band`, `el-pointer-marquee`). |
 | [Brand](assets/brand/) | Canonical pixel CRT logomark (`icon.svg`, `icon-white.svg`), custom vector lowercase `quadra.` logotype (`logotype.svg`), and full lockups (`wordmark.svg`, `logo-on-blue.svg`). |
 
 ## Visual system

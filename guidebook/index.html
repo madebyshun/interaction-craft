@@ -119,9 +119,9 @@ main section{border-bottom:1px solid var(--rule);padding-bottom:28px;margin-bott
 /* Galleries — unified one-ink warm paper + blueprint grid */
 .gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}
 .gallery--machine{grid-template-columns:repeat(3,minmax(0,1fr))}
-.gallery--desktop{grid-template-columns:repeat(4,minmax(0,1fr))}
-.gallery--charts,.gallery--social{grid-template-columns:repeat(2,minmax(0,1fr))}
-.gallery--charts .card img,.gallery--social .card img{aspect-ratio:16/9;padding:6px}
+.gallery--desktop{grid-template-columns:repeat(6,minmax(0,1fr))}
+.gallery--charts,.gallery--social{grid-template-columns:repeat(4,minmax(0,1fr))}
+.gallery--charts .card img,.gallery--social .card img{aspect-ratio:4/3;padding:4px}
 .card{
   display:grid;place-items:center;gap:8px;padding:14px 10px 16px;
   color:var(--ink);font:500 12px var(--mono);text-align:center;text-decoration:none;
@@ -326,24 +326,26 @@ footer{padding:0 0 36px;font:12px var(--mono);color:var(--muted)}
 
   <section aria-labelledby="desktop-icons">
     <p class="kicker">06 / desktop icons</p>
-    <h2 id="desktop-icons">Desktop tool icons (16 prod &amp; analytics glyphs · 24-unit grid)</h2>
-    <p>One-ink <code>#24221e</code> outlines with <code>#0a3dff</code> cobalt accents on <code>#fffdf6</code> warm paper. Select any glyph to download its SVG.</p>
+    <h2 id="desktop-icons">Desktop icons (18 prod Mac OS 8 colour glyphs · 1.35px stroke)</h2>
+    <p>Synced directly from <code>src/ui/icons.tsx</code> with crisp <code>1.35px</code> ink outlines and Quadra's flat Mac OS 8 pastel palette. Select any icon to download its SVG.</p>
     <div class="gallery gallery--desktop">
-      <a class="card" href="assets/desktop/computer.svg" download><img src="assets/desktop/computer.svg" alt="">my computer</a>
-      <a class="card" href="assets/desktop/stocks.svg" download><img src="assets/desktop/stocks.svg" alt="">stocks</a>
+      <a class="card" href="assets/desktop/markets.svg" download><img src="assets/desktop/markets.svg" alt="">markets</a>
       <a class="card" href="assets/desktop/traders.svg" download><img src="assets/desktop/traders.svg" alt="">traders</a>
       <a class="card" href="assets/desktop/swap.svg" download><img src="assets/desktop/swap.svg" alt="">swap</a>
-      <a class="card" href="assets/desktop/wallet.svg" download><img src="assets/desktop/wallet.svg" alt="">wallet</a>
+      <a class="card" href="assets/desktop/send.svg" download><img src="assets/desktop/send.svg" alt="">send</a>
+      <a class="card" href="assets/desktop/stocks.svg" download><img src="assets/desktop/stocks.svg" alt="">stocks</a>
       <a class="card" href="assets/desktop/safety.svg" download><img src="assets/desktop/safety.svg" alt="">check</a>
-      <a class="card" href="assets/desktop/launch.svg" download><img src="assets/desktop/launch.svg" alt="">launch</a>
+      <a class="card" href="assets/desktop/weekend.svg" download><img src="assets/desktop/weekend.svg" alt="">weekend</a>
+      <a class="card" href="assets/desktop/chat.svg" download><img src="assets/desktop/chat.svg" alt="">chat</a>
+      <a class="card" href="assets/desktop/profile.svg" download><img src="assets/desktop/profile.svg" alt="">profile</a>
+      <a class="card" href="assets/desktop/wrapped.svg" download><img src="assets/desktop/wrapped.svg" alt="">wrapped</a>
+      <a class="card" href="assets/desktop/wallet.svg" download><img src="assets/desktop/wallet.svg" alt="">wallet</a>
       <a class="card" href="assets/desktop/coins.svg" download><img src="assets/desktop/coins.svg" alt="">coins</a>
+      <a class="card" href="assets/desktop/launch.svg" download><img src="assets/desktop/launch.svg" alt="">launch</a>
       <a class="card" href="assets/desktop/folder-agents.svg" download><img src="assets/desktop/folder-agents.svg" alt="">agents</a>
-      <a class="card" href="assets/desktop/x402.svg" download><img src="assets/desktop/x402.svg" alt="">x402</a>
-      <a class="card" href="assets/desktop/mcp.svg" download><img src="assets/desktop/mcp.svg" alt="">mcp</a>
-      <a class="card" href="assets/desktop/verify.svg" download><img src="assets/desktop/verify.svg" alt="">verify</a>
-      <a class="card" href="assets/desktop/chart.svg" download><img src="assets/desktop/chart.svg" alt="">chart</a>
-      <a class="card" href="assets/desktop/social.svg" download><img src="assets/desktop/social.svg" alt="">social</a>
-      <a class="card" href="assets/desktop/portfolio.svg" download><img src="assets/desktop/portfolio.svg" alt="">portfolio</a>
+      <a class="card" href="assets/desktop/computer.svg" download><img src="assets/desktop/computer.svg" alt="">my computer</a>
+      <a class="card" href="assets/desktop/media.svg" download><img src="assets/desktop/media.svg" alt="">media player</a>
+      <a class="card" href="assets/desktop/basket.svg" download><img src="assets/desktop/basket.svg" alt="">treasury basket</a>
       <a class="card" href="assets/desktop/terminal.svg" download><img src="assets/desktop/terminal.svg" alt="">terminal</a>
     </div>
   </section>
@@ -351,7 +353,7 @@ footer{padding:0 0 36px;font:12px var(--mono);color:var(--muted)}
   <section aria-labelledby="machine">
     <p class="kicker">07 / q-001 views</p>
     <h2 id="machine">Q-001 canonical prod &amp; orthographic views</h2>
-    <p>Synced directly from <code>src/assets/quadra-q001.svg</code> with six upright cobalt-halftone projections from the same chassis. Select any view to download its SVG.</p>
+    <p>Synced directly from <code>src/assets/quadra-q001.svg</code> with six rounded-corner Macintosh Plus proportioned projections. Select any view to download its SVG.</p>
     <div class="gallery gallery--machine">
       <a class="card card--canonical" href="assets/q001/q001-canonical-prod.svg" download><img src="assets/q001/q001-canonical-prod.svg" alt="Quadra Q-001 canonical production SVG"><span>canonical prod · src/assets/quadra-q001.svg</span><small>620×680 · cobalt halftone side panel + floor shadow</small></a>
       <a class="card" href="assets/q001/q001-front.svg" download><img src="assets/q001/q001-front.svg" alt="">front</a>
@@ -364,26 +366,34 @@ footer{padding:0 0 36px;font:12px var(--mono);color:var(--muted)}
   </section>
 
   <section aria-labelledby="charts">
-    <p class="kicker">08 / charts &amp; data viz</p>
-    <h2 id="charts">Launch-Kit Platinum Window charts &amp; data viz</h2>
-    <p>Built on the Quadra Launch-Kit visual system (dot-grid paper, hard-shadow Platinum Windows, Newsreader italic headlines, butter-yellow callouts). Click any chart to download.</p>
+    <p class="kicker">08 / chart &amp; data elements</p>
+    <h2 id="charts">Modular chart &amp; data-viz elements</h2>
+    <p>Reusable atomic <code>320×240</code> SVG building blocks for composing charts, audits, and metrics across product UI and articles.</p>
     <div class="gallery gallery--charts">
-      <a class="card" href="assets/charts/chart-trade-depth.svg" download><img src="assets/charts/chart-trade-depth.svg" alt="Pre-trade depth & 1-tx baskets">01 / trade · depth &amp; baskets</a>
-      <a class="card" href="assets/charts/chart-fee-split.svg" download><img src="assets/charts/chart-fee-split.svg" alt="80/20 on-chain fee routing & furnace">03 / earn · 80/20 &amp; furnace</a>
-      <a class="card" href="assets/charts/chart-human-vs-bot-flow.svg" download><img src="assets/charts/chart-human-vs-bot-flow.svg" alt="Human vs arb order flow">04 / audit · 8%-17% human flow</a>
-      <a class="card" href="assets/charts/chart-lp-fees-vs-il.svg" download><img src="assets/charts/chart-lp-fees-vs-il.svg" alt="LP fees vs impermanent loss">05 / lp · $7.3M fees vs -$9.7M il</a>
+      <a class="card" href="assets/charts/el-proportion-bar.svg" download><img src="assets/charts/el-proportion-bar.svg" alt="">proportion bar</a>
+      <a class="card" href="assets/charts/el-candlesticks.svg" download><img src="assets/charts/el-candlesticks.svg" alt="">candlesticks</a>
+      <a class="card" href="assets/charts/el-depth-ladder.svg" download><img src="assets/charts/el-depth-ladder.svg" alt="">depth ladder</a>
+      <a class="card" href="assets/charts/el-allocation-ring.svg" download><img src="assets/charts/el-allocation-ring.svg" alt="">allocation ring</a>
+      <a class="card" href="assets/charts/el-burn-meter.svg" download><img src="assets/charts/el-burn-meter.svg" alt="">segmented meter</a>
+      <a class="card" href="assets/charts/el-delta-bars.svg" download><img src="assets/charts/el-delta-bars.svg" alt="">delta bars</a>
+      <a class="card" href="assets/charts/el-routing-flow.svg" download><img src="assets/charts/el-routing-flow.svg" alt="">routing flow</a>
+      <a class="card" href="assets/charts/el-bayer-heatmap.svg" download><img src="assets/charts/el-bayer-heatmap.svg" alt="">dot heatmap</a>
     </div>
   </section>
 
   <section aria-labelledby="social">
-    <p class="kicker">09 / social visuals</p>
-    <h2 id="social">Launch-Kit social cards (1:1, 5:2 &amp; 16:9)</h2>
-    <p>Production-aligned editorial cards matching Quadra's <code>launch-kit/</code> (<code>quadra-burn-21m-1x1</code> &amp; <code>quadra-pinned-banner-5x2</code>). Click to download SVG.</p>
+    <p class="kicker">09 / social &amp; editorial elements</p>
+    <h2 id="social">Modular graphic elements for social composition</h2>
+    <p>Reusable atomic <code>320×240</code> visual primitives (window frames, crop marks, bus connectors, receipts, floppy, shield, halftone ribbon, cursor) for building social posts.</p>
     <div class="gallery gallery--social">
-      <a class="card" href="assets/social/social-burn-receipt-1x1.svg" download><img src="assets/social/social-burn-receipt-1x1.svg" alt="Bought back and burnt 1:1">1:1 · bought back &amp; burnt</a>
-      <a class="card" href="assets/social/social-economy-banner-5x2.svg" download><img src="assets/social/social-economy-banner-5x2.svg" alt="Connected Base Stock & Agent Economy 5:2">5:2 · stock &amp; agent economy</a>
-      <a class="card" href="assets/social/social-zero-custody-1x1.svg" download><img src="assets/social/social-zero-custody-1x1.svg" alt="Never holds your key 1:1">1:1 · never holds your key</a>
-      <a class="card" href="assets/social/social-human-flow-16x9.svg" download><img src="assets/social/social-human-flow-16x9.svg" alt="Base 24/7 stocks audit 16:9">16:9 · base 24/7 stocks audit</a>
+      <a class="card" href="assets/social/el-platinum-frame.svg" download><img src="assets/social/el-platinum-frame.svg" alt="">platinum frame</a>
+      <a class="card" href="assets/social/el-crop-marks.svg" download><img src="assets/social/el-crop-marks.svg" alt="">crop marks</a>
+      <a class="card" href="assets/social/el-agent-bus.svg" download><img src="assets/social/el-agent-bus.svg" alt="">agent bus</a>
+      <a class="card" href="assets/social/el-receipt-tape.svg" download><img src="assets/social/el-receipt-tape.svg" alt="">receipt slip</a>
+      <a class="card" href="assets/social/el-floppy-35.svg" download><img src="assets/social/el-floppy-35.svg" alt="">floppy 3.5&quot;</a>
+      <a class="card" href="assets/social/el-key-shield.svg" download><img src="assets/social/el-key-shield.svg" alt="">key shield</a>
+      <a class="card" href="assets/social/el-halftone-band.svg" download><img src="assets/social/el-halftone-band.svg" alt="">halftone band</a>
+      <a class="card" href="assets/social/el-pointer-marquee.svg" download><img src="assets/social/el-pointer-marquee.svg" alt="">cursor marquee</a>
     </div>
   </section>
 </main>

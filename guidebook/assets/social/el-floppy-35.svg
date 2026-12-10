@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" role="img">
+<title>Element · 3.5-inch Floppy Disk</title>
+
+<g stroke="#24221e" stroke-width="1.7" stroke-linejoin="round">
+  <path d="M94 42H212L232 62V198H94Z" fill="#24221e"/>
+  <path d="M90 38H208L228 58V194H90Z" fill="#0a3dff"/>
+  <!-- Metal shutter -->
+  <rect x="118" y="38" width="76" height="52" fill="#e4e0d5"/>
+  <rect x="166" y="48" width="16" height="32" fill="#24221e"/>
+  <!-- Paper label -->
+  <rect x="110" y="110" width="98" height="84" fill="#fffdf6"/>
+  <rect x="110" y="110" width="98" height="18" fill="#fdf3c6"/>
+  <path d="M122 146H196M122 162H196M122 178H172" fill="none" stroke="#24221e" stroke-width="1.4"/>
+</g>
+</svg>

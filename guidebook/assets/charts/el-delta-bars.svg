@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" role="img">
+<title>Element · Delta Comparison Bars</title>
+
+<g stroke="#24221e" stroke-width="1.6" stroke-linejoin="round">
+  <line x1="40" y1="126" x2="280" y2="126" stroke="#24221e" stroke-width="1.8"/>
+  <rect x="64" y="66" width="46" height="60" fill="#0a3dff"/>
+  <rect x="136" y="126" width="46" height="72" fill="#d6342b"/>
+  <rect x="208" y="88" width="46" height="38" fill="#fdf3c6"/>
+</g>
+</svg>

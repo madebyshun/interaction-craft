@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" role="img">
+<title>Element · Routing Flow Nodes</title>
+
+<g stroke="#24221e" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M96 120H130M190 120H224" fill="none" stroke="#0a3dff" stroke-width="2"/>
+  <path d="M124 114l6 6-6 6M218 114l6 6-6 6" fill="none" stroke="#0a3dff" stroke-width="2"/>
+  <!-- Node 1 -->
+  <rect x="34" y="92" width="64" height="60" fill="#24221e"/>
+  <rect x="30" y="88" width="64" height="60" fill="#fffdf6"/>
+  <circle cx="62" cy="118" r="12" fill="#fdf3c6"/>
+  <!-- Node 2 -->
+  <rect x="132" y="92" width="64" height="60" fill="#24221e"/>
+  <rect x="128" y="88" width="64" height="60" fill="#0a3dff"/>
+  <rect x="148" y="108" width="24" height="20" rx="2" fill="#fffdf6" stroke="none"/>
+  <!-- Node 3 -->
+  <rect x="230" y="92" width="64" height="60" fill="#24221e"/>
+  <rect x="226" y="88" width="64" height="60" fill="#f4f0e6"/>
+  <path d="M248 118l7 7 14-14" fill="none" stroke="#0a3dff" stroke-width="2.4"/>
+</g>
+</svg>

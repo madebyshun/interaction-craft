@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" role="img">
+<title>Element · Candlestick Series</title>
+
+<g stroke="#24221e" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M40 184H280M40 52V184" fill="none"/>
+  <path d="M40 150H280M40 116H280M40 82H280" fill="none" stroke="#d4cfc3" stroke-width="1"/>
+  <!-- Candles -->
+  <path d="M74 118v50M116 96v58M158 108v46M200 72v66M242 60v56" fill="none"/>
+  <rect x="65" y="130" width="18" height="26" fill="#f4f0e6"/>
+  <rect x="107" y="110" width="18" height="32" fill="#0a3dff"/>
+  <rect x="149" y="120" width="18" height="20" fill="#d6342b"/>
+  <rect x="191" y="86" width="18" height="38" fill="#0a3dff"/>
+  <rect x="233" y="72" width="18" height="30" fill="#0a3dff"/>
+  <path d="M74 142 116 122 158 128 200 98 242 82" fill="none" stroke="#0a3dff" stroke-width="2" stroke-dasharray="4 4"/>
+</g>
+</svg>

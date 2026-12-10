@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" role="img">
+<title>Element · On-Chain Receipt Slip</title>
+
+<g stroke="#24221e" stroke-width="1.6" stroke-linejoin="round">
+  <path d="M98 38H228V198l-10-8-11 8-11-8-11 8-11-8-11 8-11-8-11 8-11-8-11 8-11-8-10 8Z" fill="#24221e"/>
+  <path d="M94 34H224V194l-10-8-11 8-11-8-11 8-11-8-11 8-11-8-11 8-11-8-11 8-11-8-10 8Z" fill="#fffdf6"/>
+  <rect x="112" y="54" width="94" height="26" fill="#0a3dff"/>
+  <path d="M112 100H206M112 116H188M112 132H206M112 148H166" fill="none" stroke="#24221e" stroke-width="1.5"/>
+  <circle cx="192" cy="156" r="14" fill="#fdf3c6"/>
+  <path d="M186 156l4 4 8-8" fill="none" stroke="#0a3dff" stroke-width="2"/>
+</g>
+</svg>

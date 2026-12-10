@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" role="img">
+<title>Element · Segmented Meter</title>
+
+<g stroke="#24221e" stroke-width="1.6" stroke-linejoin="round">
+  <rect x="34" y="84" width="256" height="76" fill="#24221e"/>
+  <rect x="30" y="80" width="256" height="76" fill="#fbf9f3"/>
+  <rect x="44" y="94" width="12" height="12" fill="#0a3dff"/>
+  <path d="M64 100H148M226 100H272" fill="none" stroke="#24221e" stroke-width="2"/>
+  <!-- 12 Segmented Blocks -->
+  <rect x="44" y="120" width="14" height="22" fill="#0a3dff"/>
+  <rect x="63" y="120" width="14" height="22" fill="#0a3dff"/>
+  <rect x="82" y="120" width="14" height="22" fill="#0a3dff"/>
+  <rect x="101" y="120" width="14" height="22" fill="#0a3dff"/>
+  <rect x="120" y="120" width="14" height="22" fill="#0a3dff"/>
+  <rect x="139" y="120" width="14" height="22" fill="#0a3dff"/>
+  <rect x="158" y="120" width="14" height="22" fill="#0a3dff"/>
+  <rect x="177" y="120" width="14" height="22" fill="#0a3dff"/>
+  <rect x="196" y="120" width="14" height="22" fill="#0a3dff"/>
+  <rect x="215" y="120" width="14" height="22" fill="#fdf3c6"/>
+  <rect x="234" y="120" width="14" height="22" fill="#f4f0e6"/>
+  <rect x="253" y="120" width="14" height="22" fill="#f4f0e6"/>
+</g>
+</svg>

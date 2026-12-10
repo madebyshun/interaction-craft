@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" role="img">
+<title>Element · Agent Execution Bus</title>
+
+<g stroke="#24221e" stroke-width="1.6" stroke-linejoin="round">
+  <rect x="50" y="38" width="220" height="58" fill="#171b29"/>
+  <circle cx="66" cy="54" r="3.5" fill="#0a3dff" stroke="none"/>
+  <path d="M78 54H162M66 70H234M66 82H196" fill="none" stroke="#fffdf6" stroke-width="1.6"/>
+  <path d="M160 96V122M72 122H248M72 122V144M130 122V144M190 122V144M248 122V144" fill="none" stroke="#0a3dff" stroke-width="2"/>
+  <rect x="48" y="144" width="48" height="50" fill="#fbf9f3"/>
+  <rect x="106" y="144" width="48" height="50" fill="#fbf9f3"/>
+  <rect x="166" y="144" width="48" height="50" fill="#fdf3c6"/>
+  <rect x="224" y="144" width="48" height="50" fill="#fbf9f3"/>
+</g>
+</svg>
