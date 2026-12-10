@@ -24,14 +24,16 @@ The showcase starts with the playable table example, then explains the element r
 | Element | Recipe |
 | --- | --- |
 | Desktop | Cobalt wallpaper behind a warm-paper interface. Add texture to the wallpaper and keep interactive surfaces quiet. |
-| Window | Thin dark border, hard 4 px offset shadow, gray title bar, warm paper body. Use a lighter title bar for inactive windows. |
-| Icon | Draw a silhouette with visible front, side and top faces. Fill faces with different dot densities on one aligned grid, then add a sparse shadow. Keep the outline readable without the texture. |
-| Data and labels | Use Inter for actions and descriptions, JetBrains Mono for tickers, amounts and coordinates, and Newsreader for editorial headlines. Keep button labels short. |
+| Window | Thin dark border (`#24221e`), hard `4px 4px 0` offset shadow, gray title bar (`#d6d6d6`), warm paper body (`#fffdf6`). Use a lighter title bar for inactive windows. |
+| Icon | Isometric 3/4 silhouette with consistent `2px` warm-ink outlines, coarse round cobalt (`#0a3dff`) halftone dots on side planes and cast floor shadows. Zero purple, pink, cyan, neon, or green. |
+| Dark / ASCII mode | Deep navy-black (`#171b29`) ground + cobalt (`#0a3dff`) + warm paper (`#fffdf6`) 1-bit ordered Bayer dither. Use the vertical `< >` split-wipe to transition between ASCII dither and printed ink. |
+| Data and labels | Use Inter (700–800 lowercase) for headlines and actions, JetBrains Mono for tickers, amounts and coordinates, and Newsreader italic for editorial figures. Keep button labels short. |
 | Interaction colors | Warm gray `#ddd4c3` for hover, lavender `#e9e6ff` with a cobalt leading rule for selected, and a distinct cobalt outline for keyboard focus. |
+| Honest data states | Always distinguish `loading`, `failed read` (with retry and preserved input), `no matches`, and `confirmed zero`. |
 
 ### Before creating an element
 
-Read [Quadra’s visual system](https://github.com/madebyshun/quadra/blob/main/docs/VISUAL_SYSTEM.md). Reuse an existing shape when it already represents the action. Check new work at its intended output size for consistent line weight, clipping, readable silhouette, and recognizable interaction states.
+Read [Quadra’s visual system](https://github.com/madebyshun/quadra/blob/main/docs/VISUAL_SYSTEM.md) (including Section 10: Icon & Motion System and Section 11: Interaction & Interface Craft). Reuse an existing shape when it already represents the action. Check new work at its intended output size for consistent line weight, clipping, readable silhouette, and recognizable interaction states.
 
 ## Rebuild the behavior
 

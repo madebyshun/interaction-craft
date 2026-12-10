@@ -6,190 +6,469 @@
 <title>Quadra Interface Guidebook</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=JetBrains+Mono:wght@400;500&display=swap" />
 <style>
-:root{color-scheme:light;--ink:#24221e;--paper:#fffdf6;--face:#f4f0e6;--rule:#d4cfc3;--blue:#2422cf;--selected:#e9e6ff;--hover:#ddd4c3;--mono:"JetBrains Mono",ui-monospace,monospace;--ui:"Inter",system-ui,sans-serif}
+:root{
+  color-scheme:light;
+  --ink:#24221e;
+  --paper:#fffdf6;
+  --face:#f4f0e6;
+  --rule:#d4cfc3;
+  --cobalt:#0a3dff;
+  --blue:#2422cf;
+  --deep:#171b29;
+  --selected:#e9e6ff;
+  --hover:#ddd4c3;
+  --warn:#d6342b;
+  --muted:#565049;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+  --ui:"Inter",system-ui,sans-serif;
+  --serif:"Newsreader",Georgia,serif;
+}
 *{box-sizing:border-box}
-body{margin:0;color:var(--ink);background:var(--face);font:15px/1.5 var(--ui)}
+body{margin:0;color:var(--ink);background:var(--face);font:15px/1.55 var(--ui)}
 header,main,footer{width:min(1120px,calc(100% - 40px));margin-inline:auto}
-header{padding:56px 0 34px}
-header p{max-width:580px;color:#565049}
-h1{font-size:clamp(34px,7vw,72px);letter-spacing:-.065em;line-height:1;margin:0}
-nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:20px}
-.brand-board{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ink);box-shadow:4px 4px var(--ink)}
-.brand-board img{display:block;width:100%;height:145px;object-fit:contain;padding:24px;background:var(--paper)}
-.brand-board img:last-child{background:#0a3dff}
-.type-samples{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:18px}
-.type-samples div{padding:10px 12px;border:1px solid var(--rule);background:var(--paper)}
-.type-samples small{display:block;color:#565049}
-.type-samples strong{font:600 20px var(--ui)}
-.type-samples .type-mono{font:400 16px var(--mono)}
-.type-samples .type-serif{font:italic 23px "Newsreader",Georgia,serif}
-.swatches{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
-.swatches span{padding:7px 10px;border:1px solid var(--rule);background:var(--sample);color:var(--sample-ink,#24221e);font:12px var(--mono)}
-.gallery--desktop .card img{width:52px;margin:14px 0}
-.gallery--machine .card img{height:140px;object-fit:contain;padding:6px}
-.gallery--elements .card img{aspect-ratio:4/3;object-fit:contain;padding:4px}
-.card img{object-fit:contain}
-h2{font-size:22px;letter-spacing:-.02em;margin:0 0 12px}
-section{margin-bottom:38px}
+body > header{padding:44px 0 28px;border-bottom:1px solid var(--ink)}
+header p{max-width:600px;color:var(--muted);margin:10px 0 0}
+h1{font-size:clamp(34px,6.5vw,68px);letter-spacing:-.055em;line-height:1;margin:0;text-transform:lowercase}
+h2{font-size:21px;letter-spacing:-.025em;margin:0 0 12px;scroll-margin-top:20px}
 a{color:var(--blue)}
-.gallery{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid var(--ink);box-shadow:4px 4px var(--ink)}
-.card{display:grid;place-items:center;gap:6px;padding:10px 8px 18px;color:var(--ink);font:500 13px var(--ui);text-align:center;text-decoration:none;background:var(--card)}
-.card img{width:100%;height:auto;transition:transform 160ms ease}
-.card:hover img,.card:focus-visible img{transform:translateY(-6px)}
-.card:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:-3px}
-.tools{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:18px}
-.window{max-width:680px;border:1px solid var(--ink);background:var(--paper);box-shadow:4px 4px var(--ink)}
-.window header{width:auto;margin:0;padding:7px 12px;border-bottom:1px solid var(--ink);background:#d6d6d6;font:600 13px var(--ui)}
+.masthead-logo{display:block;width:145px;margin-bottom:20px}
+.kicker{font:500 11px var(--mono);color:var(--cobalt);letter-spacing:.04em;text-transform:uppercase;margin:0 0 6px}
+
+.guide-layout{width:min(1120px,calc(100% - 40px));margin:24px auto 0;display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px}
+.guide-layout main{width:100%;margin:0}
+.guide-layout nav{display:grid;gap:2px;align-self:start;position:sticky;top:20px;margin:0;border:1px solid var(--ink);background:var(--paper);box-shadow:4px 4px 0 var(--ink);padding-bottom:6px}
+.guide-layout nav h2{font:500 12px var(--mono);background:#d6d6d6;border-bottom:1px solid var(--ink);padding:8px 10px;margin:0 0 4px}
+.guide-layout nav a{padding:5px 10px;text-decoration:none;font:500 13px var(--ui);color:var(--ink)}
+.guide-layout nav a:hover,.guide-layout nav a:focus-visible{background:var(--selected);color:var(--cobalt)}
+
+main section{border-bottom:1px solid var(--rule);padding-bottom:28px;margin-bottom:34px}
+.brand-board{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.brand-board a{display:block}
+.brand-board img{display:block;width:100%;height:145px;object-fit:contain;padding:24px;background:var(--paper)}
+.brand-board a:last-child img{background:var(--cobalt)}
+.swatches{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.swatches span{padding:7px 10px;border:1px solid var(--ink);background:var(--sample);color:var(--sample-ink,#24221e);font:12px var(--mono)}
+.type-samples{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin-top:16px}
+.type-samples div{padding:11px 13px;border:1px solid var(--rule);background:var(--paper)}
+.type-samples small{display:block;color:var(--muted);font:11px var(--mono);margin-bottom:4px}
+.type-samples strong{font:700 20px var(--ui);letter-spacing:-.03em}
+.type-samples .type-mono{font:500 15px var(--mono);letter-spacing:0}
+.type-samples .type-serif{font:italic 23px var(--serif);letter-spacing:0}
+
+/* Platinum Window */
+.window{max-width:740px;border:1px solid var(--ink);background:var(--paper);box-shadow:4px 4px 0 var(--ink)}
+.window header{width:auto;margin:0;padding:7px 12px;border-bottom:1px solid var(--ink);background:#d6d6d6;font:600 12px var(--mono);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.window-bar{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px;border-bottom:1px solid var(--rule);background:var(--face)}
+.pill-btn{border:1px solid var(--ink);background:var(--paper);color:var(--ink);font:500 11px var(--mono);padding:4px 9px;cursor:pointer}
+.pill-btn:hover{background:var(--hover)}
+.pill-btn[aria-pressed="true"]{background:var(--cobalt);color:var(--paper);border-color:var(--cobalt)}
 .window table{border-collapse:collapse;width:100%;text-align:left}
 .window th,.window td{border-bottom:1px solid var(--rule);padding:8px 12px}
-.window th{font:12px var(--mono);background:var(--face)}
+.window th{font:11px var(--mono);text-transform:uppercase;background:var(--face);color:var(--muted)}
 .window tr:hover td{background:var(--hover)}
 .window tr[data-selected] td{background:var(--selected)}
-.window tr[data-selected] td:first-child{box-shadow:inset 4px 0 var(--blue)}
-.window td:nth-child(2){font:12px var(--mono)}
-.window td button{border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
-.window [role=status]{min-height:43px;margin:0;padding:9px 12px;color:var(--blue);font:12px/2 var(--mono)}
-footer{padding-bottom:30px}
-@media(max-width:670px){header{padding-top:30px}.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(prefers-reduced-motion:reduce){.card img{transition:none}.card:hover img,.card:focus-visible img{transform:none}}
-body > header{padding:44px 0 28px;border-bottom:1px solid var(--ink)}
-.masthead-logo{display:block;width:145px;margin-bottom:20px}
-.guide-layout{width:min(1120px,calc(100% - 40px));margin:24px auto 0;display:grid;grid-template-columns:175px minmax(0,1fr);gap:28px}
-.guide-layout main{width:100%;margin:0}
-.guide-layout nav{display:grid;gap:2px;align-self:start;position:sticky;top:20px;margin:0;border:1px solid var(--ink);background:var(--paper);box-shadow:3px 3px var(--ink);padding-bottom:6px}
-.guide-layout nav h2{font:500 12px var(--mono);background:#d6d6d6;border-bottom:1px solid var(--ink);padding:8px 10px;margin:0 0 4px}
-.guide-layout nav a{padding:4px 10px}
-main section{border-bottom:1px solid var(--rule);padding-bottom:24px}
-main h2{scroll-margin-top:20px}
-.brand-board a{display:block}
-.brand-board a img{background:var(--paper)}
-.brand-board a:last-child img{background:#0a3dff}
-.gallery--machine,.gallery--desktop{grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--rule)}
-.gallery--machine .card img{height:auto;aspect-ratio:5/4;max-width:285px;padding:0}
-@media(max-width:760px){.guide-layout{grid-template-columns:minmax(0,1fr);gap:20px}.guide-layout nav{position:static;display:flex}.guide-layout nav h2{width:100%}}
-@media(max-width:420px){.gallery--machine,.gallery--desktop{grid-template-columns:repeat(2,minmax(0,1fr))}.brand-board img{height:88px;padding:12px}}
+.window tr[data-selected] td:first-child{box-shadow:inset 4px 0 var(--cobalt)}
+.window td:nth-child(2),.window td:nth-child(3){font:12px var(--mono)}
+.window td button{border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;padding:0}
+.window [role=status]{min-height:40px;margin:0;padding:9px 12px;color:var(--blue);font:12px/1.6 var(--mono);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.state-empty{padding:20px 12px;font:12px var(--mono);color:var(--muted);border-bottom:1px solid var(--rule)}
+.state-error{color:var(--warn)}
+
+/* Interactive ASCII / Printed Ink Split-Wipe */
+.wipe-stage{
+  position:relative;
+  height:360px;
+  overflow:hidden;
+  user-select:none;
+  touch-action:none;
+  border-bottom:1px solid var(--ink);
+  background:var(--paper);
+}
+.wipe-layer{position:absolute;inset:0;display:grid;place-items:center}
+.wipe-print{
+  background:
+    linear-gradient(to right, rgba(212,207,195,.55) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(to bottom, rgba(212,207,195,.55) 1px, transparent 1px) 0 0 / 24px 24px,
+    var(--paper);
+}
+.wipe-print img{width:250px;height:250px;object-fit:contain;filter:drop-shadow(6px 6px 0 rgba(10,61,255,.18))}
+.wipe-ascii{
+  background:var(--deep);
+  clip-path:inset(0 calc(100% - var(--pos, 50%)) 0 0);
+}
+.wipe-ascii canvas{width:250px;height:250px;image-rendering:pixelated}
+.wipe-tag{position:absolute;top:12px;font:500 11px var(--mono);padding:3px 7px;border:1px solid currentColor;pointer-events:none}
+.wipe-tag--left{left:12px;color:var(--paper);background:rgba(23,27,41,.85)}
+.wipe-tag--right{right:12px;color:var(--cobalt);background:rgba(255,253,246,.92)}
+.wipe-divider{
+  position:absolute;top:0;bottom:0;left:var(--pos, 50%);
+  width:2px;background:var(--ink);transform:translateX(-1px);pointer-events:none;
+}
+.wipe-handle{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:34px;height:34px;background:var(--deep);color:var(--paper);
+  border:2px solid var(--paper);box-shadow:0 0 0 1px var(--ink);
+  display:grid;place-items:center;font:600 12px var(--mono);
+}
+.wipe-range{
+  position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;
+}
+
+/* Galleries — unified one-ink warm paper + blueprint grid */
+.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.gallery--machine,.gallery--desktop{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{
+  display:grid;place-items:center;gap:8px;padding:14px 10px 16px;
+  color:var(--ink);font:500 12px var(--mono);text-align:center;text-decoration:none;
+  background:
+    linear-gradient(to right, rgba(212,207,195,.35) 1px, transparent 1px) 0 0 / 20px 20px,
+    linear-gradient(to bottom, rgba(212,207,195,.35) 1px, transparent 1px) 0 0 / 20px 20px,
+    var(--paper);
+}
+.card:hover{background:var(--selected)}
+.card img{width:100%;height:auto;object-fit:contain;transition:transform 160ms ease}
+.gallery--elements .card img{aspect-ratio:4/3;padding:4px}
+.gallery--desktop .card img{width:52px;margin:10px 0}
+.gallery--machine .card img{aspect-ratio:5/4;max-width:260px}
+.card:hover img,.card:focus-visible img{transform:translateY(-5px)}
+.card:focus-visible,button:focus-visible,.wipe-range:focus-visible + .wipe-divider .wipe-handle{outline:2px solid var(--cobalt);outline-offset:2px}
+
+.rules-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.rule-card{border:1px solid var(--ink);background:var(--paper);padding:14px;box-shadow:2px 2px 0 var(--ink)}
+.rule-card h3{font:600 13px var(--mono);color:var(--cobalt);margin:0 0 6px}
+.rule-card p{margin:0;font-size:13.5px;color:var(--ink)}
+
+.tools{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:16px;font:500 13px var(--mono)}
+footer{padding:0 0 36px;font:12px var(--mono);color:var(--muted)}
+
+@media(max-width:760px){
+  .guide-layout{grid-template-columns:minmax(0,1fr);gap:20px}
+  .guide-layout nav{position:static;display:flex;flex-wrap:wrap}
+  .guide-layout nav h2{width:100%}
+  .gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:460px){
+  .brand-board{grid-template-columns:1fr}
+  .brand-board img{height:96px;padding:14px}
+  .wipe-stage{height:280px}
+  .wipe-print img,.wipe-ascii canvas{width:190px;height:190px}
+}
+@media(prefers-reduced-motion:reduce){
+  .card img{transition:none}
+  .card:hover img,.card:focus-visible img{transform:none}
+}
 </style>
 </head>
 <body>
 <header>
   <img class="masthead-logo" src="assets/brand/wordmark.svg" alt="Quadra">
-  <h1>Interface guidebook</h1>
-  <p>Try a desktop interaction, see the rules behind it, and download the artwork from the Quadra case study.</p>
+  <h1>interface guidebook</h1>
+  <p>A printed personal-computer visual and interaction system for Base. Test the honest table states, drag the 1-bit ASCII split-wipe, and download canonical Quadra SVG assets.</p>
 </header>
+
 <div class="guide-layout">
 <nav aria-label="Guidebook sections">
-  <h2>Contents</h2>
-  <a href="#selection">Table interaction</a>
-  <a href="#rules">Element rules</a>
-  <a href="#brand">Brand and type</a>
-  <a href="#elements">Illustrations</a>
-  <a href="#desktop-icons">Desktop icons</a>
-  <a href="#machine">Q-001 views</a>
+  <h2>contents /</h2>
+  <a href="#selection">01 / table states</a>
+  <a href="#ascii-wipe">02 / ascii split-wipe</a>
+  <a href="#rules">03 / visual & craft rules</a>
+  <a href="#brand">04 / brand & palette</a>
+  <a href="#elements">05 / illustrations</a>
+  <a href="#desktop-icons">06 / desktop icons</a>
+  <a href="#machine">07 / q-001 views</a>
 </nav>
+
 <main>
   <section aria-labelledby="selection">
-    <h2 id="selection">Table interaction</h2>
-    <div class="window">
-      <header>Stocks</header>
-      <table>
-        <thead><tr><th scope="col">Company</th><th scope="col">Ticker</th></tr></thead>
-        <tbody>
-          <tr data-selected><td><button aria-pressed="true">NVIDIA</button></td><td>NVDAc</td></tr>
-          <tr><td><button aria-pressed="false">Alphabet</button></td><td>GOOGLc</td></tr>
-          <tr><td><button aria-pressed="false">Meta</button></td><td>METAc</td></tr>
-        </tbody>
-      </table>
-      <p role="status">NVDAc selected</p>
+    <p class="kicker">01 / interaction craft</p>
+    <h2 id="selection">Honest table states & keyboard selection</h2>
+    <div class="window" id="stocks-window">
+      <header>
+        <span>quadra / stocks</span>
+        <span>base 8453</span>
+      </header>
+      <div class="window-bar" role="group" aria-label="Simulate data state">
+        <button class="pill-btn" data-mode="ready" aria-pressed="true">ready</button>
+        <button class="pill-btn" data-mode="loading" aria-pressed="false">loading</button>
+        <button class="pill-btn" data-mode="error" aria-pressed="false">failed read</button>
+        <button class="pill-btn" data-mode="empty" aria-pressed="false">no matches</button>
+        <button class="pill-btn" data-mode="zero" aria-pressed="false">confirmed zero</button>
+      </div>
+      <div id="stocks-body">
+        <table>
+          <thead><tr><th scope="col">Issuer / Asset</th><th scope="col">Ticker</th><th scope="col">24h Human Flow</th></tr></thead>
+          <tbody>
+            <tr data-selected><td><button aria-pressed="true">NVIDIA (Coinbase B20)</button></td><td>NVDAc</td><td>8%-17% non-bot</td></tr>
+            <tr><td><button aria-pressed="false">Alphabet (Coinbase B20)</button></td><td>GOOGLc</td><td>direct aero pool</td></tr>
+            <tr><td><button aria-pressed="false">Meta (Coinbase B20)</button></td><td>METAc</td><td>24/7 slipstream</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p role="status" id="stocks-status"><span>NVDAc selected / ready for local wallet sign</span></p>
     </div>
   </section>
+
+  <section aria-labelledby="ascii-wipe">
+    <p class="kicker">02 / icon & motion system</p>
+    <h2 id="ascii-wipe">Interactive 1-bit Bayer ASCII split-wipe</h2>
+    <p>Drag the divider (or use left/right arrow keys) to compare Quadra's dark 1-bit Bayer matrix mode (<code>#171b29</code> + <code>#0a3dff</code> + <code>#fffdf6</code>) against printed ink on warm graph paper.</p>
+    <div class="window">
+      <header>
+        <span>quadra / split-wipe</span>
+        <span>1-bit bayer &lt; &gt; printed ink</span>
+      </header>
+      <div class="window-bar" role="group" aria-label="Choose subject">
+        <button class="pill-btn" data-wipe-src="assets/q001/q001-front-left.svg" aria-pressed="true">01 / q-001</button>
+        <button class="pill-btn" data-wipe-src="assets/elements/quadra-swap.svg" aria-pressed="false">02 / swap</button>
+        <button class="pill-btn" data-wipe-src="assets/elements/quadra-launchpad.svg" aria-pressed="false">03 / launchpad</button>
+        <button class="pill-btn" data-wipe-src="assets/elements/quadra-wallet-signature.svg" aria-pressed="false">04 / no custody</button>
+        <button class="pill-btn" data-wipe-src="assets/elements/quadra-token-verdict.svg" aria-pressed="false">05 / verdict</button>
+      </div>
+      <div class="wipe-stage" id="wipe-stage" style="--pos:50%">
+        <div class="wipe-layer wipe-print">
+          <img id="wipe-img" src="assets/q001/q001-front-left.svg" alt="Quadra printed ink illustration">
+        </div>
+        <div class="wipe-layer wipe-ascii" aria-hidden="true">
+          <canvas id="wipe-canvas" width="250" height="250"></canvas>
+        </div>
+        <span class="wipe-tag wipe-tag--left">mode / ascii dither (#171b29)</span>
+        <span class="wipe-tag wipe-tag--right">mode / printed ink (#fffdf6)</span>
+        <input class="wipe-range" id="wipe-range" type="range" min="0" max="100" value="50" aria-label="Split wipe position">
+        <div class="wipe-divider" aria-hidden="true"><div class="wipe-handle">&lt;&gt;</div></div>
+      </div>
+      <p role="status" id="wipe-status"><span>split: 50% / zero cyan, zero neon, one ink #0a3dff</span></p>
+    </div>
+  </section>
+
   <section aria-labelledby="rules">
-    <h2 id="rules">Element rules</h2>
-    <ul>
-      <li>Start with a readable silhouette. Use cobalt or indigo on warm paper and reserve warning colors for actual warnings.</li>
-      <li>Use one texture per illustration: aligned halftone dots, ordered dither, or a blueprint grid.</li>
-      <li>Use a 24-unit grid and 1.75-unit rounded strokes for the standalone desktop icon kit. Check each icon at 24 px and 48 px.</li>
-      <li>Use Inter for UI and labels, JetBrains Mono for tickers and figures, and Newsreader for editorial surfaces.</li>
-    </ul>
-    <a href="https://github.com/madebyshun/quadra/blob/main/docs/VISUAL_SYSTEM.md">Quadra visual system source</a>
+    <p class="kicker">03 / visual & craft rules</p>
+    <h2 id="rules">Core rules from Visual System & Interaction Craft</h2>
+    <div class="rules-grid">
+      <div class="rule-card">
+        <h3>one ink / warm paper</h3>
+        <p>70% warm paper (<code>#fffdf6</code>), 25% cobalt (<code>#0a3dff</code>), 5% warm ink (<code>#24221e</code>). Night/ASCII mode uses <code>#171b29</code> + <code>#0a3dff</code> + <code>#fffdf6</code>. Zero purple, pink, cyan, neon, or green.</p>
+      </div>
+      <div class="rule-card">
+        <h3>isometric 3/4 + halftone</h3>
+        <p>Consistent 2px <code>#24221e</code> outlines, coarse cobalt halftone dot shading on side planes and cast shadows. One texture per image: halftone dots, 1-bit Bayer dither, or blueprint grid.</p>
+      </div>
+      <div class="rule-card">
+        <h3>honest states & resilience</h3>
+        <p>Never blur loading, failed reads, empty search, and confirmed zero. Keep user input intact on RPC failure, pair tickers with issuer names, and never hold user keys.</p>
+      </div>
+      <div class="rule-card">
+        <h3>motion with a job</h3>
+        <p>Use motion solely to clarify selection, expansion, or return. Every control must work with keyboard navigation, narrow viewports, and <code>prefers-reduced-motion</code>.</p>
+      </div>
+    </div>
+    <div class="tools">
+      <a href="https://github.com/madebyshun/quadra/blob/main/docs/VISUAL_SYSTEM.md">Quadra VISUAL_SYSTEM.md</a>
+      <a href="../quadra/VISUAL_SYSTEM.md">Local synced visual system</a>
+      <a href="../quadra/SKILL.md">Quadra interface craft skill</a>
+    </div>
   </section>
 
   <section aria-labelledby="brand">
+    <p class="kicker">04 / brand & palette</p>
     <h2 id="brand">Quadra case study · brand and palette</h2>
     <div class="brand-board">
       <a href="assets/brand/wordmark.svg" download><img src="assets/brand/wordmark.svg" alt="Download cobalt Quadra logotype"></a>
       <a href="assets/brand/logo-on-blue.svg" download><img src="assets/brand/logo-on-blue.svg" alt="Download paper Quadra logotype"></a>
     </div>
     <div class="swatches" aria-label="Color tokens">
-      <span style="--sample:#0a3dff;--sample-ink:white">Cobalt #0a3dff</span>
-      <span style="--sample:#2422cf;--sample-ink:white">Indigo #2422cf</span>
+      <span style="--sample:#0a3dff;--sample-ink:#fffdf6">Cobalt #0a3dff</span>
+      <span style="--sample:#2422cf;--sample-ink:#fffdf6">Indigo #2422cf</span>
+      <span style="--sample:#171b29;--sample-ink:#fffdf6">Deep #171b29</span>
       <span style="--sample:#fffdf6">Paper #fffdf6</span>
+      <span style="--sample:#f4f0e6">Paper-2 #f4f0e6</span>
+      <span style="--sample:#d4cfc3">Line #d4cfc3</span>
       <span style="--sample:#ddd4c3">Hover #ddd4c3</span>
       <span style="--sample:#e9e6ff">Selected #e9e6ff</span>
-      <span style="--sample:#24221e;--sample-ink:white">Ink #24221e</span>
+      <span style="--sample:#24221e;--sample-ink:#fffdf6">Ink #24221e</span>
     </div>
     <div class="type-samples" aria-label="Typography">
-      <div><small>Inter · interface</small><strong>Open a window</strong></div>
-      <div><small>JetBrains Mono · data</small><strong class="type-mono">NVDAc · 7D</strong></div>
-      <div><small>Newsreader · editorial</small><strong class="type-serif">A personal computer</strong></div>
+      <div><small>Inter 700-800 · lowercase</small><strong>a personal computer for base.</strong></div>
+      <div><small>JetBrains Mono · data</small><strong class="type-mono">NVDAc · BASE 8453</strong></div>
+      <div><small>Newsreader · folio figures</small><strong class="type-serif">1% or 3%</strong></div>
     </div>
     <div class="tools"><a href="assets/brand/icon.svg" download>Download brand icon</a><a href="assets/brand/computer-sky-480.webp">View desktop wallpaper</a></div>
   </section>
+
   <section aria-labelledby="elements">
-    <h2 id="elements">Original Quadra elements</h2>
+    <p class="kicker">05 / illustrations</p>
+    <h2 id="elements">Original Quadra elements (one-ink grid)</h2>
     <div class="gallery gallery--elements">
-      <a class="card" style="--card:#f1e8f6" href="assets/elements/quadra-stock-watchlist.svg" download><img src="assets/elements/quadra-stock-watchlist.svg" alt="">Watchlist</a>
-      <a class="card" style="--card:#d8f3e8" href="assets/elements/quadra-stock-tokens.svg" download><img src="assets/elements/quadra-stock-tokens.svg" alt="">Stock Tokens</a>
-      <a class="card" style="--card:#fbe4ec" href="assets/elements/quadra-treasury-basket.svg" download><img src="assets/elements/quadra-treasury-basket.svg" alt="">Treasury Basket</a>
-      <a class="card" style="--card:#fdf0d8" href="assets/elements/quadra-markets.svg" download><img src="assets/elements/quadra-markets.svg" alt="">Markets</a>
-      <a class="card" style="--card:#e8e7ef" href="assets/elements/quadra-token-verdict.svg" download><img src="assets/elements/quadra-token-verdict.svg" alt="">Token Verdict</a>
-      <a class="card" style="--card:#f1e8f6" href="assets/elements/quadra-fee-flow.svg" download><img src="assets/elements/quadra-fee-flow.svg" alt="">Fee Flow</a>
-      <a class="card" style="--card:#d8f3e8" href="assets/elements/quadra-furnace.svg" download><img src="assets/elements/quadra-furnace.svg" alt="">Furnace</a>
-      <a class="card" style="--card:#fbe4ec" href="assets/elements/quadra-launchpad.svg" download><img src="assets/elements/quadra-launchpad.svg" alt="">Launchpad</a>
-      <a class="card" style="--card:#fdf0d8" href="assets/elements/quadra-stock-pair.svg" download><img src="assets/elements/quadra-stock-pair.svg" alt="">Stock Pair</a>
-      <a class="card" style="--card:#e8e7ef" href="assets/elements/quadra-swap.svg" download><img src="assets/elements/quadra-swap.svg" alt="">Swap</a>
-      <a class="card" style="--card:#f1e8f6" href="assets/elements/quadra-trade-depth.svg" download><img src="assets/elements/quadra-trade-depth.svg" alt="">Trade Depth</a>
-      <a class="card" style="--card:#d8f3e8" href="assets/elements/quadra-wallet-signature.svg" download><img src="assets/elements/quadra-wallet-signature.svg" alt="">Wallet Signature</a>
+      <a class="card" href="assets/elements/quadra-stock-watchlist.svg" download><img src="assets/elements/quadra-stock-watchlist.svg" alt="">watchlist</a>
+      <a class="card" href="assets/elements/quadra-stock-tokens.svg" download><img src="assets/elements/quadra-stock-tokens.svg" alt="">stock tokens</a>
+      <a class="card" href="assets/elements/quadra-treasury-basket.svg" download><img src="assets/elements/quadra-treasury-basket.svg" alt="">treasury basket</a>
+      <a class="card" href="assets/elements/quadra-markets.svg" download><img src="assets/elements/quadra-markets.svg" alt="">markets</a>
+      <a class="card" href="assets/elements/quadra-token-verdict.svg" download><img src="assets/elements/quadra-token-verdict.svg" alt="">token verdict</a>
+      <a class="card" href="assets/elements/quadra-fee-flow.svg" download><img src="assets/elements/quadra-fee-flow.svg" alt="">fee flow</a>
+      <a class="card" href="assets/elements/quadra-furnace.svg" download><img src="assets/elements/quadra-furnace.svg" alt="">furnace</a>
+      <a class="card" href="assets/elements/quadra-launchpad.svg" download><img src="assets/elements/quadra-launchpad.svg" alt="">launchpad</a>
+      <a class="card" href="assets/elements/quadra-stock-pair.svg" download><img src="assets/elements/quadra-stock-pair.svg" alt="">stock pair</a>
+      <a class="card" href="assets/elements/quadra-swap.svg" download><img src="assets/elements/quadra-swap.svg" alt="">swap</a>
+      <a class="card" href="assets/elements/quadra-trade-depth.svg" download><img src="assets/elements/quadra-trade-depth.svg" alt="">trade depth</a>
+      <a class="card" href="assets/elements/quadra-wallet-signature.svg" download><img src="assets/elements/quadra-wallet-signature.svg" alt="">wallet signature</a>
     </div>
     <div class="tools"><a href="assets/quadra-icons.gif" download>Download GIF</a><a href="README.md">Read the build guide</a></div>
   </section>
+
   <section aria-labelledby="desktop-icons">
-    <h2 id="desktop-icons">Desktop tool icons</h2>
+    <p class="kicker">06 / desktop icons</p>
+    <h2 id="desktop-icons">Desktop tool icons (24-unit grid)</h2>
     <div class="gallery gallery--desktop">
-      <a class="card" style="--card:#fffdf6" href="assets/desktop/computer.svg" download><img src="assets/desktop/computer.svg" alt="">My Computer</a>
-      <a class="card" style="--card:#fffdf6" href="assets/desktop/coins.svg" download><img src="assets/desktop/coins.svg" alt="">Coins</a>
-      <a class="card" style="--card:#fffdf6" href="assets/desktop/launch.svg" download><img src="assets/desktop/launch.svg" alt="">Launch</a>
-      <a class="card" style="--card:#fffdf6" href="assets/desktop/safety.svg" download><img src="assets/desktop/safety.svg" alt="">Check</a>
-      <a class="card" style="--card:#fffdf6" href="assets/desktop/wallet.svg" download><img src="assets/desktop/wallet.svg" alt="">Wallet</a>
-      <a class="card" style="--card:#fffdf6" href="assets/desktop/folder-agents.svg" download><img src="assets/desktop/folder-agents.svg" alt="">Agents</a>
+      <a class="card" href="assets/desktop/computer.svg" download><img src="assets/desktop/computer.svg" alt="">my computer</a>
+      <a class="card" href="assets/desktop/coins.svg" download><img src="assets/desktop/coins.svg" alt="">coins</a>
+      <a class="card" href="assets/desktop/launch.svg" download><img src="assets/desktop/launch.svg" alt="">launch</a>
+      <a class="card" href="assets/desktop/safety.svg" download><img src="assets/desktop/safety.svg" alt="">check</a>
+      <a class="card" href="assets/desktop/wallet.svg" download><img src="assets/desktop/wallet.svg" alt="">wallet</a>
+      <a class="card" href="assets/desktop/folder-agents.svg" download><img src="assets/desktop/folder-agents.svg" alt="">agents</a>
     </div>
   </section>
+
   <section aria-labelledby="machine">
-    <h2 id="machine">Q-001 views</h2>
-    <p>Six views of the same chassis. Select a view to download its SVG.</p>
+    <p class="kicker">07 / q-001 views</p>
+    <h2 id="machine">Q-001 orthographic views</h2>
+    <p>Six views projected from the same chassis. Select any view to download its SVG.</p>
     <div class="gallery gallery--machine">
-      <a class="card" style="--card:#fffdf6" href="assets/q001/q001-front.svg" download><img src="assets/q001/q001-front.svg" alt="">Front</a>
-      <a class="card" style="--card:#fffdf6" href="assets/q001/q001-front-left.svg" download><img src="assets/q001/q001-front-left.svg" alt="">Front left</a>
-      <a class="card" style="--card:#fffdf6" href="assets/q001/q001-front-right.svg" download><img src="assets/q001/q001-front-right.svg" alt="">Front right</a>
-      <a class="card" style="--card:#fffdf6" href="assets/q001/q001-right-profile.svg" download><img src="assets/q001/q001-right-profile.svg" alt="">Right profile</a>
-      <a class="card" style="--card:#fffdf6" href="assets/q001/q001-high-angle.svg" download><img src="assets/q001/q001-high-angle.svg" alt="">High angle</a>
-      <a class="card" style="--card:#fffdf6" href="assets/q001/q001-rear.svg" download><img src="assets/q001/q001-rear.svg" alt="">Rear</a>
+      <a class="card" href="assets/q001/q001-front.svg" download><img src="assets/q001/q001-front.svg" alt="">front</a>
+      <a class="card" href="assets/q001/q001-front-left.svg" download><img src="assets/q001/q001-front-left.svg" alt="">front left</a>
+      <a class="card" href="assets/q001/q001-front-right.svg" download><img src="assets/q001/q001-front-right.svg" alt="">front right</a>
+      <a class="card" href="assets/q001/q001-right-profile.svg" download><img src="assets/q001/q001-right-profile.svg" alt="">right profile</a>
+      <a class="card" href="assets/q001/q001-high-angle.svg" download><img src="assets/q001/q001-high-angle.svg" alt="">high angle</a>
+      <a class="card" href="assets/q001/q001-rear.svg" download><img src="assets/q001/q001-rear.svg" alt="">rear</a>
     </div>
   </section>
 </main>
 </div>
-<footer><a href="https://quadracomputer.xyz/">Open Quadra</a> · <a href="https://github.com/madebyshun/interaction-craft">View source</a></footer>
+
+<footer>quadra / one ink / warm paper / zero custody · <a href="https://quadracomputer.xyz/">quadracomputer.xyz</a> · <a href="https://github.com/madebyshun/interaction-craft">source</a></footer>
+
 <script>
-const body = document.querySelector(".window tbody");
-const status = document.querySelector(".window [role=status]");
-body.addEventListener("click", (event) => {
-  const row = event.target.closest("tr");
-  if (!row) return;
-  const previous = body.querySelector("[data-selected]");
-  previous.removeAttribute("data-selected");
-  previous.querySelector("button").setAttribute("aria-pressed", "false");
-  row.setAttribute("data-selected", "");
-  row.querySelector("button").setAttribute("aria-pressed", "true");
-  status.textContent = row.cells[1].textContent + " selected";
+// 1. Honest 4-state Stocks Table Playground
+const stocksBody = document.getElementById("stocks-body");
+const stocksStatus = document.getElementById("stocks-status");
+const readyHtml = stocksBody.innerHTML;
+const modeButtons = document.querySelectorAll("[data-mode]");
+
+function bindTableSelection() {
+  const tbody = stocksBody.querySelector("tbody");
+  if (!tbody) return;
+  tbody.addEventListener("click", (event) => {
+    const row = event.target.closest("tr");
+    if (!row) return;
+    const prev = tbody.querySelector("[data-selected]");
+    if (prev) {
+      prev.removeAttribute("data-selected");
+      prev.querySelector("button").setAttribute("aria-pressed", "false");
+    }
+    row.setAttribute("data-selected", "");
+    row.querySelector("button").setAttribute("aria-pressed", "true");
+    stocksStatus.innerHTML = `<span>${row.cells[1].textContent} selected / ready for local wallet sign</span>`;
+  });
+}
+bindTableSelection();
+
+function setTableMode(mode) {
+  modeButtons.forEach((btn) => btn.setAttribute("aria-pressed", String(btn.dataset.mode === mode)));
+  if (mode === "ready") {
+    stocksBody.innerHTML = readyHtml;
+    bindTableSelection();
+    stocksStatus.innerHTML = `<span>NVDAc selected / ready for local wallet sign</span>`;
+  } else if (mode === "loading") {
+    stocksBody.innerHTML = `<div class="state-empty">reading aerodrome slipstream pools on base 8453...</div>`;
+    stocksStatus.innerHTML = `<span>loading / keeping prior user input intact</span>`;
+  } else if (mode === "error") {
+    stocksBody.innerHTML = `<div class="state-empty state-error">upstream rpc timeout / cached quotes preserved.</div>`;
+    stocksStatus.innerHTML = `<span>failed read</span><button class="pill-btn" id="retry-btn">retry</button>`;
+    document.getElementById("retry-btn").addEventListener("click", () => setTableMode("ready"));
+  } else if (mode === "empty") {
+    stocksBody.innerHTML = `<div class="state-empty">no tokenized stock matches query "ZZZZc".</div>`;
+    stocksStatus.innerHTML = `<span>completed search / 0 matches</span>`;
+  } else if (mode === "zero") {
+    stocksBody.innerHTML = `<div class="state-empty">confirmed 0 human swaps in the last 6h window (100% arb loops).</div>`;
+    stocksStatus.innerHTML = `<span>confirmed zero / distinct from loading or error</span>`;
+  }
+}
+modeButtons.forEach((btn) => btn.addEventListener("click", () => setTableMode(btn.dataset.mode)));
+
+// 2. Live 1-Bit Bayer Ordered Dither / ASCII Matrix Split-Wipe
+const wipeStage = document.getElementById("wipe-stage");
+const wipeRange = document.getElementById("wipe-range");
+const wipeImg = document.getElementById("wipe-img");
+const wipeCanvas = document.getElementById("wipe-canvas");
+const wipeStatus = document.getElementById("wipe-status");
+const wipeButtons = document.querySelectorAll("[data-wipe-src]");
+
+const BAYER4 = [
+  [ 0,  8,  2, 10],
+  [12,  4, 14,  6],
+  [ 3, 11,  1,  9],
+  [15,  7, 13,  5]
+];
+
+function renderBayerMatrix(imgEl) {
+  const ctx = wipeCanvas.getContext("2d");
+  const w = wipeCanvas.width;
+  const h = wipeCanvas.height;
+  const cell = 3;
+
+  const off = document.createElement("canvas");
+  off.width = w;
+  off.height = h;
+  const octx = off.getContext("2d");
+  octx.clearRect(0, 0, w, h);
+
+  const scale = Math.min((w - 20) / (imgEl.naturalWidth || w), (h - 20) / (imgEl.naturalHeight || h));
+  const dw = (imgEl.naturalWidth || w) * scale;
+  const dh = (imgEl.naturalHeight || h) * scale;
+  octx.drawImage(imgEl, (w - dw) / 2, (h - dh) / 2, dw, dh);
+
+  const data = octx.getImageData(0, 0, w, h).data;
+  ctx.fillStyle = "#171b29";
+  ctx.fillRect(0, 0, w, h);
+
+  for (let y = 0; y < h; y += cell) {
+    for (let x = 0; x < w; x += cell) {
+      const i = (y * w + x) * 4;
+      const a = data[i + 3];
+      if (a < 32) continue;
+      const r = data[i], g = data[i + 1], b = data[i + 2];
+      const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+      const threshold = (BAYER4[(y / cell) & 3][(x / cell) & 3] + 0.5) / 16;
+      const isBlue = b > r + 40 && b > g + 20;
+      if (isBlue) {
+        ctx.fillStyle = lum > threshold * 0.7 ? "#0a3dff" : "#2422cf";
+        ctx.fillRect(x, y, cell - 1, cell - 1);
+      } else if (lum < 0.25) {
+        ctx.fillStyle = "#0a3dff";
+        ctx.fillRect(x, y, cell - 1, cell - 1);
+      } else if (lum > threshold) {
+        ctx.fillStyle = "#fffdf6";
+        ctx.fillRect(x, y, cell - 1, cell - 1);
+      } else {
+        ctx.fillStyle = "#0a3dff";
+        ctx.fillRect(x, y, 1, 1);
+      }
+    }
+  }
+}
+
+wipeImg.addEventListener("load", () => renderBayerMatrix(wipeImg));
+if (wipeImg.complete && wipeImg.naturalWidth > 0) renderBayerMatrix(wipeImg);
+
+wipeRange.addEventListener("input", () => {
+  const v = wipeRange.value;
+  wipeStage.style.setProperty("--pos", v + "%");
+  wipeStatus.innerHTML = `<span>split: ${v}% / zero cyan, zero neon, one ink #0a3dff</span>`;
+});
+
+wipeButtons.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    wipeButtons.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+    wipeImg.src = btn.dataset.wipeSrc;
+  });
 });
 </script>
 </body>
