@@ -18,7 +18,7 @@
   </radialGradient>
 </defs>
 <ellipse cx="154" cy="205" rx="76" ry="11" fill="url(#shadow-dots)"/>
-<g stroke="#24221e" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><polygon points="109.0,203.0 191.0,203.0 191.0,189.0 109.0,189.0" fill="#dad3c5"/><polygon points="103.0,189.0 197.0,189.0 197.0,67.0 103.0,67.0" fill="#faf7ef"/><g transform="matrix(1.000 0.000 0.000 1.000 103.000 67.000)">
+<g stroke="#24221e" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M109.0,198.4Q109.0,203.0 113.6,203.0L186.4,203.0Q191.0,203.0 191.0,198.4L191.0,193.6Q191.0,189.0 186.4,189.0L113.6,189.0Q109.0,189.0 109.0,193.6Z" fill="#dad3c5"/><path d="M103.0,184.4Q103.0,189.0 107.6,189.0L192.4,189.0Q197.0,189.0 197.0,184.4L197.0,71.6Q197.0,67.0 192.4,67.0L107.6,67.0Q103.0,67.0 103.0,71.6Z" fill="#faf7ef"/><g transform="matrix(1.000 0.000 0.000 1.000 103.000 67.000)">
       <rect x="9" y="10" width="76" height="68" rx="8" fill="#e5dfd2" stroke="none"/>
       <path d="M10 17C10 12.5 13 10 17 10H77C81 10 84 12.5 84 17V21H10Z" fill="#cfc8ba" stroke="none"/>
       <rect x="14" y="15" width="66" height="57" rx="6.5" fill="url(#crt-blue)" stroke="#24221e" stroke-width="1.5"/>

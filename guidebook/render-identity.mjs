@@ -119,8 +119,30 @@ for (const [name, degrees, tilt] of views) {
     return nx * vx + ny * vy + nz * vz > 0.015;
   };
 
-  const poly = (pts, fill, extra = '') =>
-    `<polygon points="${pts.map(p => project(...p).map(n => n.toFixed(1)).join(',')).join(' ')}" fill="${fill}"${extra}/>`;
+  // Rounded industrial fillet polygon helper (matches prod src/assets/quadra-q001.svg soft corners)
+  const roundedPoly = (pts, radius = 4.6, fill, extra = '') => {
+    const p2 = pts.map(p => project(...p));
+    const n = p2.length;
+    let d = '';
+    for (let i = 0; i < n; i++) {
+      const prev = p2[(i - 1 + n) % n];
+      const curr = p2[i];
+      const next = p2[(i + 1) % n];
+      const v1x = prev[0] - curr[0], v1y = prev[1] - curr[1];
+      const v2x = next[0] - curr[0], v2y = next[1] - curr[1];
+      const len1 = Math.hypot(v1x, v1y) || 1;
+      const len2 = Math.hypot(v2x, v2y) || 1;
+      const r = Math.min(radius, len1 * 0.36, len2 * 0.36);
+      const ax = curr[0] + (v1x / len1) * r;
+      const ay = curr[1] + (v1y / len1) * r;
+      const bx = curr[0] + (v2x / len2) * r;
+      const by = curr[1] + (v2y / len2) * r;
+      d += (i === 0 ? `M${ax.toFixed(1)},${ay.toFixed(1)}` : `L${ax.toFixed(1)},${ay.toFixed(1)}`)
+        + `Q${curr[0].toFixed(1)},${curr[1].toFixed(1)} ${bx.toFixed(1)},${by.toFixed(1)}`;
+    }
+    return `<path d="${d}Z" fill="${fill}"${extra}/>`;
+  };
+  const poly = (pts, fill, extra = '', r = 4.6) => roundedPoly(pts, r, fill, extra);
 
   const group = (plane, content) => {
     const o = project(...plane(0, 0));

@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 640">
+<defs>
+  <pattern id="lk-dots" width="18" height="18" patternUnits="userSpaceOnUse">
+    <circle cx="9" cy="9" r="0.85" fill="#d4cfc3"/>
+  </pattern></defs>
+<rect width="1120" height="640" fill="#f7f4ec"/>
+<rect width="1120" height="640" fill="url(#lk-dots)"/>
+<!-- Hard drop shadow -->
+<rect x="50" y="42" width="1040" height="576" fill="#141412"/>
+<!-- Main Platinum Window -->
+<rect x="40" y="32" width="1040" height="576" fill="#fbf9f3" stroke="#141412" stroke-width="2"/>
+<!-- Titlebar -->
+<rect x="40" y="32" width="1040" height="40" fill="#e4e0d5" stroke="#141412" stroke-width="2"/>
+<rect x="56" y="45" width="12" height="12" fill="none" stroke="#141412" stroke-width="1.5"/>
+<rect x="74" y="45" width="12" height="12" fill="none" stroke="#141412" stroke-width="1.5"/>
+<text x="98" y="57" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-weight="600" font-size="14" fill="#141412">quadra / trade — 435 Coinbase Stocks &amp; Base Tokens</text>
+<rect x="874" y="40" width="190" height="24" fill="#1b26d9" stroke="#141412" stroke-width="1.5"/>
+<text x="969" y="56" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-weight="600" font-size="11.5" fill="#fffdf6">BASE MAINNET · 8453</text>
+
+  <text x="64" y="106" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-weight="600" font-size="13" fill="#1b26d9">01 / TRADE</text>
+  <text x="64" y="142" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="36" fill="#141412">Single swaps &amp; 1-tx baskets, <tspan font-style="italic" fill="#1b26d9">with real depth.</tspan></text>
+  <text x="1056" y="114" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="12" fill="#4f4a43">435 Coinbase B20 stocks + ETH / USDC / Base</text>
+  <text x="1056" y="132" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="12" fill="#4f4a43">tokens. Live DEX price never blended with NAV.</text>
+
+  <!-- Left Panel: Depth Simulation Table -->
+  <rect x="68" y="168" width="568" height="366" fill="#141412"/>
+  <rect x="64" y="164" width="568" height="366" fill="#fbf9f3" stroke="#141412" stroke-width="1.8"/>
+  <text x="82" y="192" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-weight="600" font-size="13" fill="#1b26d9">DIRECT SINGLE-TOKEN SWAPS &amp; PRE-TRADE DEPTH</text>
+  <rect x="500" y="176" width="114" height="22" fill="#e9e6ff" stroke="#1b26d9" stroke-width="1.2"/>
+  <text x="557" y="191" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#1b26d9">EXACT APPROVALS</text>
+  <text x="82" y="212" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="11.5" fill="#565049">Every ticker simulates live Base pool depth at $1k, $10k, and $100k before you sign.</text>
+
+  <!-- Table Header -->
+  <text x="88" y="254" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="11" fill="#565049">ASSET</text>
+  <text x="206" y="254" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="11" fill="#565049">PRICING SOURCE</text>
+  <text x="348" y="254" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="11" fill="#565049">$1K</text>
+  <text x="424" y="254" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="11" fill="#565049">$10K</text>
+  <text x="506" y="254" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="11" fill="#565049">$100K CHECK</text>
+  <line x1="82" y1="264" x2="614" y2="264" stroke="#141412" stroke-width="1.5"/>
+
+  <!-- Row 1 -->
+  <rect x="82" y="274" width="532" height="40" fill="#fffdf6" stroke="#141412" stroke-width="1.2"/>
+  <text x="94" y="299" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-weight="600" font-size="13" fill="#1b26d9">NVDAc</text>
+  <text x="206" y="299" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="12" fill="#24221e">DEX + Chainlink</text>
+  <text x="348" y="299" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="12" fill="#0d6e41">sim $1k</text>
+  <text x="424" y="299" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="12" fill="#141412">sim $10k</text>
+  <rect x="506" y="284" width="84" height="20" fill="#e2f3ea"/>
+  <text x="548" y="298" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="11" fill="#0d6e41">PASS &lt;= 2%</text>
+
+  <!-- Row 2 -->
+  <rect x="82" y="322" width="532" height="40" fill="#fffdf6" stroke="#141412" stroke-width="1.2"/>
+  <text x="94" y="347" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-weight="600" font-size="13" fill="#1b26d9">AAPLc</text>
+  <text x="206" y="347" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="12" fill="#24221e">DEX + Chainlink</text>
+  <text x="348" y="347" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="12" fill="#0d6e41">sim $1k</text>
+  <text x="424" y="347" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="12" fill="#141412">sim $10k</text>
+  <rect x="506" y="332" width="84" height="20" fill="#e2f3ea"/>
+  <text x="548" y="346" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="11" fill="#0d6e41">PASS &lt;= 2%</text>
+
+  <!-- Row 3 -->
+  <rect x="82" y="370" width="532" height="40" fill="#fffdf6" stroke="#141412" stroke-width="1.2"/>
+  <text x="94" y="395" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-weight="600" font-size="13" fill="#1b26d9">TSLAc</text>
+  <text x="206" y="395" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="12" fill="#24221e">DEX + Chainlink</text>
+  <text x="348" y="395" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="12" fill="#0d6e41">sim $1k</text>
+  <text x="424" y="395" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="12" fill="#141412">sim $10k</text>
+  <rect x="506" y="380" width="84" height="20" fill="#fde8e8"/>
+  <text x="548" y="394" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-weight="600" font-size="11" fill="#d6342b">FLAG &gt; 2% !</text>
+
+  <!-- Row 4 -->
+  <rect x="82" y="418" width="532" height="40" fill="#fffdf6" stroke="#141412" stroke-width="1.2"/>
+  <text x="94" y="443" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-weight="600" font-size="13" fill="#1b26d9">COINc</text>
+  <text x="206" y="443" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="12" fill="#24221e">DEX + Chainlink</text>
+  <text x="348" y="443" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="12" fill="#0d6e41">sim $1k</text>
+  <text x="424" y="443" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="12" fill="#141412">sim $10k</text>
+  <rect x="506" y="428" width="84" height="20" fill="#e2f3ea"/>
+  <text x="548" y="442" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="11" fill="#0d6e41">PASS &lt;= 2%</text>
+
+  <text x="82" y="512" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="11" fill="#24221e">TRADE BY TICKER OR ANY BASE 0x ADDRESS</text>
+  <text x="614" y="512" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-weight="600" font-size="11" fill="#d6342b">RED FLAG &gt; 2.0% IMPACT</text>
+
+  <!-- Right Panel: Butter-Yellow 1-TX Baskets -->
+  <rect x="656" y="168" width="404" height="284" fill="#141412"/>
+  <rect x="652" y="164" width="404" height="284" fill="#fdf3c6" stroke="#141412" stroke-width="1.8"/>
+  <text x="670" y="192" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-weight="600" font-size="13" fill="#141412">1-TX STOCK BASKETS (BasketRouter)</text>
+  <rect x="946" y="176" width="94" height="20" fill="#141412"/>
+  <text x="993" y="190" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#fdf3c6">0% BASKET FEE</text>
+  <text x="670" y="214" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="11.5" fill="#4f4a43">Buy 2 to 10 U.S. stocks or Base tokens in one</text>
+  <text x="670" y="230" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="11.5" fill="#4f4a43">atomic tx — assets land directly in your wallet.</text>
+
+  <rect x="670" y="260" width="368" height="50" fill="#fbf9f3" stroke="#141412" stroke-width="1.4"/>
+  <text x="684" y="281" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-weight="600" font-size="13" fill="#1b26d9">MAG7</text>
+  <text x="684" y="299" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#4f4a43">NVDAc · AAPLc · MSFTc · GOOGLc · AMZNc · METAc</text>
+  <rect x="978" y="271" width="48" height="20" fill="none" stroke="#141412" stroke-width="1.2"/>
+  <text x="1002" y="285" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="10" fill="#141412">0% FEE</text>
+
+  <rect x="670" y="320" width="368" height="50" fill="#fbf9f3" stroke="#141412" stroke-width="1.4"/>
+  <text x="684" y="341" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-weight="600" font-size="13" fill="#1b26d9">AI-ON-BASE</text>
+  <text x="684" y="359" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#4f4a43">NVDAc · PLTRc · MSFTc · $QUADRA · ETH</text>
+  <rect x="984" y="331" width="42" height="20" fill="none" stroke="#141412" stroke-width="1.2"/>
+  <text x="1005" y="345" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="10" fill="#141412">1 TX</text>
+
+  <rect x="670" y="380" width="368" height="50" fill="#fbf9f3" stroke="#141412" stroke-width="1.4"/>
+  <text x="684" y="401" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-weight="600" font-size="13" fill="#1b26d9">CUSTOM (2-10)</text>
+  <text x="684" y="419" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#4f4a43">pick any U.S. stocks or Base tokens + weights</text>
+
+  <!-- Right Bottom Card -->
+  <rect x="656" y="466" width="404" height="68" fill="#141412"/>
+  <rect x="652" y="462" width="404" height="68" fill="#fbf9f3" stroke="#141412" stroke-width="1.8"/>
+  <text x="670" y="486" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-weight="600" font-size="12" fill="#1b26d9">COLLATERAL WATCH &amp; WEEKEND MONITOR</text>
+  <text x="670" y="508" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="11.5" fill="#24221e">Aave + Morpho liquidation · NYSE weekend gap</text>
+  
+<!-- Bottom Terminal Footer -->
+<rect x="64" y="562" width="992" height="30" fill="#141412"/>
+<text x="78" y="581" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="11.5" fill="#fffdf6">QUADRACOMPUTER.XYZ/?DO=TRADE · BASKETROUTER 0x6986...5430</text>
+<text x="1042" y="581" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="11.5" fill="#8fa8ff">NO WRAPPER TOKEN · STOCKS LAND IN YOUR WALLET</text>
+</svg>

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1250 500">
+<title>Quadra Social · Connected Base Stock &amp; Agent Economy (5:2)</title>
+<defs>
+  <pattern id="lk-dots" width="18" height="18" patternUnits="userSpaceOnUse">
+    <circle cx="9" cy="9" r="0.85" fill="#d4cfc3"/>
+  </pattern></defs>
+<rect width="1250" height="500" fill="#f7f4ec"/>
+<rect width="1250" height="500" fill="url(#lk-dots)"/>
+<!-- Corner L crop marks -->
+<path d="M46 46V34H58M1204 46V34H1192M46 454V466H58M1204 454V466H1192" fill="none" stroke="#141412" stroke-width="2"/>
+
+<!-- Left Editorial Column -->
+<text x="56" y="84" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="36" fill="#1b26d9">quadra</text>
+<rect x="150" y="62" width="138" height="24" fill="#1b26d9"/>
+<text x="219" y="78" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="11.5" fill="#fffdf6">Q-001 // BASE 8453</text>
+<rect x="298" y="62" width="114" height="24" fill="#fdf3c6" stroke="#141412" stroke-width="1.2"/>
+<text x="355" y="78" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="11.5" fill="#141412">MCP · X402 · B20</text>
+
+<text x="56" y="160" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="12" fill="#565049">THE NATIVE MONEY OF COMPUTERS — LIVE ON BASE</text>
+<text x="56" y="218" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="56" letter-spacing="-1.5" fill="#141412">A Connected Base</text>
+<text x="56" y="278" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-style="italic" font-size="56" letter-spacing="-1.5" fill="#1b26d9">Stock &amp; Agent</text>
+<text x="56" y="338" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-style="italic" font-size="56" letter-spacing="-1.5" fill="#1b26d9">Economy.</text>
+<rect x="56" y="364" width="70" height="3.5" fill="#1b26d9"/>
+<text x="136" y="370" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-weight="600" font-size="11.5" fill="#141412">FOR HUMANS AT ONE DESKTOP &amp; AI AGENTS IN CODE</text>
+
+<text x="56" y="442" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="11.5" fill="#565049">NEVER HOLDS YOUR KEY · VERIFIED ON SOURCIFY</text>
+<text x="560" y="442" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-weight="600" font-size="11.5" fill="#1b26d9">QUADRACOMPUTER.XYZ</text>
+
+<!-- Right Platinum Agent Bus Window -->
+<rect x="652" y="58" width="546" height="398" fill="#141412"/>
+<rect x="646" y="52" width="546" height="398" fill="#fbf9f3" stroke="#141412" stroke-width="1.8"/>
+<rect x="646" y="52" width="546" height="34" fill="#e4e0d5" stroke="#141412" stroke-width="1.8"/>
+<text x="668" y="74" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-weight="600" font-size="12" fill="#141412">□ Q-001 // AUTONOMOUS BASE COMPUTER</text>
+<text x="1176" y="74" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="11" fill="#565049">AGENT RAIL LIVE</text>
+
+<!-- Dark Bus Terminal -->
+<rect x="662" y="140" width="514" height="102" fill="#171b29" stroke="#141412" stroke-width="1.5"/>
+<text x="676" y="162" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#8fa8ff">● LIVE AGENT EXECUTION BUS — BASE MAINNET 8453</text>
+<text x="676" y="186" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="11.5" fill="#fffdf6">claude@mcp  launch $BQUA with AAPLc 1%</text>
+<text x="676" y="206" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="11.5" fill="#fffdf6">codex@cli   buy $20 NVDAc + TSLAc + AAPLc</text>
+<text x="676" y="226" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="11.5" fill="#fffdf6">bot@x402    GET /api/skills/verdict</text>
+
+<!-- Bus Connectors -->
+<path d="M919 242V258M724 258H1114M724 258V272M854 258V272M984 258V272M1114 258V272" fill="none" stroke="#1b26d9" stroke-width="1.8"/>
+
+<!-- 4 Architecture Cards -->
+<rect x="662" y="272" width="122" height="114" fill="#fbf9f3" stroke="#141412" stroke-width="1.5"/>
+<text x="672" y="294" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#141412">/trade</text>
+<text x="672" y="320" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="17" fill="#1b26d9">435 U.S. Stocks</text>
+<text x="672" y="344" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="10" fill="#565049">single swaps</text>
+<text x="672" y="358" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="10" fill="#565049">1-tx baskets</text>
+
+<rect x="792" y="272" width="122" height="114" fill="#fbf9f3" stroke="#141412" stroke-width="1.5"/>
+<text x="802" y="294" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#141412">/launch</text>
+<text x="802" y="320" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="17" fill="#141412">Stock-Paired</text>
+<text x="802" y="344" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="10" fill="#565049">65 stocks + ETH</text>
+<text x="802" y="358" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="10" fill="#565049">v4 locked</text>
+
+<rect x="922" y="272" width="122" height="114" fill="#fdf3c6" stroke="#141412" stroke-width="1.5"/>
+<text x="932" y="294" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#141412">/earn</text>
+<text x="932" y="320" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="17" fill="#141412">80% Stock Fees</text>
+<text x="932" y="344" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="10" fill="#565049">21M+ burnt</text>
+<text x="932" y="358" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="10" fill="#565049">5% partners</text>
+
+<rect x="1052" y="272" width="124" height="114" fill="#fbf9f3" stroke="#141412" stroke-width="1.5"/>
+<text x="1062" y="294" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#141412">/agents</text>
+<text x="1062" y="320" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="17" fill="#1b26d9">MCP · CLI · x402</text>
+<text x="1062" y="344" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="10" fill="#565049">gasless launch</text>
+<text x="1062" y="358" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="10" fill="#565049">WC sign</text>
+
+<!-- Blue Footer Strip -->
+<rect x="662" y="406" width="514" height="28" fill="#1b26d9"/>
+<text x="676" y="424" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="11" fill="#fffdf6">CLAUDE · CODEX · CLI · HTTP · X402 V2</text>
+<text x="1164" y="424" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="11" fill="#fffdf6">435 U.S. STOCKS + UNISWAP V4</text>
+</svg>

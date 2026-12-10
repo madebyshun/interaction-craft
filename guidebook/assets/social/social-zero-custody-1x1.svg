@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">
+<title>Quadra Social · Never Holds Your Key (1:1)</title>
+<defs>
+  <pattern id="lk-dots" width="18" height="18" patternUnits="userSpaceOnUse">
+    <circle cx="9" cy="9" r="0.85" fill="#d4cfc3"/>
+  </pattern></defs>
+<rect width="1000" height="1000" fill="#f7f4ec"/>
+<rect width="1000" height="1000" fill="url(#lk-dots)"/>
+<text x="24" y="36" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="16" fill="#b4aea2">+</text>
+<text x="964" y="36" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="16" fill="#b4aea2">+</text>
+<text x="24" y="978" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="16" fill="#b4aea2">+</text>
+<text x="964" y="978" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="16" fill="#b4aea2">+</text>
+
+<text x="60" y="84" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="36" fill="#1b26d9">quadra</text>
+<text x="940" y="82" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-weight="600" font-size="22" fill="#141412">/quadra/check</text>
+
+<text x="60" y="176" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="80" letter-spacing="-2" fill="#141412">every tx checked,</text>
+<text x="60" y="254" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-style="italic" font-size="80" letter-spacing="-2" fill="#1b26d9">never holds your key.</text>
+<rect x="60" y="274" width="108" height="4" fill="#1b26d9"/>
+
+<rect x="68" y="310" width="880" height="528" fill="#141412"/>
+<rect x="60" y="302" width="880" height="528" fill="#fbf9f3" stroke="#141412" stroke-width="2"/>
+<rect x="60" y="302" width="880" height="44" fill="#e4e0d5" stroke="#141412" stroke-width="2"/>
+<text x="86" y="330" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-weight="600" font-size="16" fill="#141412">□ QuadraGuard / Pre-Sign Security Invariant</text>
+<text x="916" y="330" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="14" fill="#1b26d9">SELF-CUSTODY</text>
+
+<rect x="88" y="378" width="824" height="102" fill="#fbf9f3" stroke="#141412" stroke-width="1.8"/>
+<text x="114" y="416" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-weight="600" font-size="15" fill="#1b26d9">01 / PRE-SIGN TRAP SCAN</text>
+<text x="114" y="452" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="17" fill="#141412">Simulates tax, honeypot, LP lock &amp; depth before wallet prompt.</text>
+
+<rect x="88" y="502" width="824" height="102" fill="#fdf3c6" stroke="#141412" stroke-width="1.8"/>
+<text x="114" y="540" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-weight="600" font-size="15" fill="#141412">02 / EXACT APPROVALS ONLY</text>
+<text x="114" y="576" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="17" fill="#141412">Zero unlimited token approvals · zero server-side private keys.</text>
+
+<rect x="88" y="626" width="824" height="102" fill="#1b26d9" stroke="#141412" stroke-width="1.8"/>
+<text x="114" y="664" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-weight="600" font-size="15" fill="#d9e0ff">03 / SIGNED IN YOUR OWN WALLET</text>
+<text x="114" y="700" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="17" fill="#fffdf6">Every send, swap, basket &amp; launch signs locally on Base 8453.</text>
+
+<rect x="88" y="754" width="824" height="44" fill="#141412"/>
+<text x="500" y="782" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="15" fill="#fffdf6">SOURCIFY VERIFIED · ZERO CUSTODY · OPEN RECEIPTS</text>
+
+<line x1="60" y1="922" x2="940" y2="922" stroke="#d4cfc3" stroke-width="1.5"/>
+<text x="60" y="958" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-weight="600" font-size="20" fill="#1b26d9">quadracomputer.xyz</text>
+<text x="940" y="958" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-weight="600" font-size="20" fill="#141412">base / 8453</text>
+</svg>

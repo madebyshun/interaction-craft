@@ -1,31 +1,71 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 320">
-<title>Quadra Zero-Custody Execution &amp; Fee Routing</title>
-<rect width="560" height="320" fill="#fffdf6"/>
-<path d="M0 40H560M0 80H560M0 120H560M0 160H560M0 200H560M0 240H560M0 280H560" stroke="#e9e4d9" stroke-width="1"/>
-<text x="24" y="34" font-family="JetBrains Mono,ui-monospace,Menlo,monospace" font-size="11" fill="#0a3dff">CHART 04 / QUADRA ARCHITECTURE · BASE 8453</text>
-<text x="24" y="56" font-family="Inter,system-ui,Helvetica,Arial,sans-serif" font-weight="700" font-size="20" letter-spacing="-0.6" fill="#24221e">pre-sign scan -&gt; local wallet -&gt; aero pool</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 640">
+<defs>
+  <pattern id="lk-dots" width="18" height="18" patternUnits="userSpaceOnUse">
+    <circle cx="9" cy="9" r="0.85" fill="#d4cfc3"/>
+  </pattern></defs>
+<rect width="1120" height="640" fill="#f7f4ec"/>
+<rect width="1120" height="640" fill="url(#lk-dots)"/>
+<!-- Hard drop shadow -->
+<rect x="50" y="42" width="1040" height="576" fill="#141412"/>
+<!-- Main Platinum Window -->
+<rect x="40" y="32" width="1040" height="576" fill="#fbf9f3" stroke="#141412" stroke-width="2"/>
+<!-- Titlebar -->
+<rect x="40" y="32" width="1040" height="40" fill="#e4e0d5" stroke="#141412" stroke-width="2"/>
+<rect x="56" y="45" width="12" height="12" fill="none" stroke="#141412" stroke-width="1.5"/>
+<rect x="74" y="45" width="12" height="12" fill="none" stroke="#141412" stroke-width="1.5"/>
+<text x="98" y="57" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-weight="600" font-size="14" fill="#141412">quadra / earn — On-Chain Fee Routing &amp; $QUADRA Furnace</text>
+<rect x="874" y="40" width="190" height="24" fill="#1b26d9" stroke="#141412" stroke-width="1.5"/>
+<text x="969" y="56" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-weight="600" font-size="11.5" fill="#fffdf6">IMMUTABLE SOLIDITY</text>
 
-<!-- Step 1 -->
-<rect x="24" y="106" width="144" height="92" fill="#fffdf6" stroke="#24221e" stroke-width="1.5"/>
-<text x="38" y="132" font-family="JetBrains Mono,ui-monospace,Menlo,monospace" font-size="11" fill="#0a3dff">01 / SCAN</text>
-<text x="38" y="154" font-family="Inter,system-ui,Helvetica,Arial,sans-serif" font-weight="700" font-size="14" fill="#24221e">trap verdict</text>
-<text x="38" y="176" font-family="JetBrains Mono,ui-monospace,Menlo,monospace" font-size="10.5" fill="#565049">tax, lock, lp check</text>
+  <text x="64" y="106" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-weight="600" font-size="13" fill="#1b26d9">03 / EARN</text>
+  <text x="64" y="142" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="36" fill="#141412">Trading volume in, <tspan font-style="italic" fill="#1b26d9">U.S. equities &amp; burns out.</tspan></text>
+  <text x="1056" y="114" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="12" fill="#4f4a43">Every swap on a Quadra Uniswap v4 pool settles</text>
+  <text x="1056" y="132" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="12" fill="#4f4a43">deterministically on-chain — zero off-chain points.</text>
 
-<path d="M168 152H204" stroke="#0a3dff" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="64" y="176" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-weight="600" font-size="12" fill="#24221e">UNISWAP V4 LP TRADING FEE DISTRIBUTION (100% ON-CHAIN)</text>
 
-<!-- Step 2 -->
-<rect x="208" y="106" width="144" height="92" fill="#0a3dff" stroke="#24221e" stroke-width="1.5"/>
-<text x="222" y="132" font-family="JetBrains Mono,ui-monospace,Menlo,monospace" font-size="11" fill="#fffdf6">02 / SIGN</text>
-<text x="222" y="154" font-family="Inter,system-ui,Helvetica,Arial,sans-serif" font-weight="700" font-size="14" fill="#fffdf6">your wallet</text>
-<text x="222" y="176" font-family="JetBrains Mono,ui-monospace,Menlo,monospace" font-size="10.5" fill="#e9e6ff">never holds your key</text>
+  <!-- 80/20 Split Bar -->
+  <rect x="68" y="190" width="992" height="84" fill="#141412"/>
+  <rect x="64" y="186" width="794" height="84" fill="#1b26d9" stroke="#141412" stroke-width="1.8"/>
+  <text x="86" y="226" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="30" fill="#fffdf6">80% Creator — Paid in U.S. Stocks or ETH</text>
+  <text x="86" y="252" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="12" fill="#d9e0ff">Pair with NVDAc or AAPLc · fees accrue forever in real tokenized equities</text>
 
-<path d="M352 152H388" stroke="#0a3dff" stroke-width="2"/>
+  <rect x="858" y="186" width="198" height="84" fill="#fdf3c6" stroke="#141412" stroke-width="1.8"/>
+  <text x="876" y="220" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-weight="600" font-size="18" fill="#141412">20% Protocol</text>
+  <text x="876" y="242" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="11" fill="#4f4a43">5% Partner Referrer</text>
+  <text x="876" y="256" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="11" fill="#4f4a43">+ Backstop ETH</text>
 
-<!-- Step 3 -->
-<rect x="392" y="106" width="144" height="92" fill="#f4f0e6" stroke="#24221e" stroke-width="1.5"/>
-<text x="406" y="132" font-family="JetBrains Mono,ui-monospace,Menlo,monospace" font-size="11" fill="#0a3dff">03 / SETTLE</text>
-<text x="406" y="154" font-family="Inter,system-ui,Helvetica,Arial,sans-serif" font-weight="700" font-size="14" fill="#24221e">base 8453</text>
-<text x="406" y="176" font-family="JetBrains Mono,ui-monospace,Menlo,monospace" font-size="10.5" fill="#565049">1% or 3% fee split</text>
+  <!-- Bottom Left Card -->
+  <rect x="68" y="294" width="424" height="240" fill="#141412"/>
+  <rect x="64" y="290" width="424" height="240" fill="#fbf9f3" stroke="#141412" stroke-width="1.8"/>
+  <text x="86" y="322" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-weight="600" font-size="12.5" fill="#1b26d9">PARTNER APPS &amp; AI AGENTS</text>
+  <text x="86" y="362" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="32" fill="#141412">5% Lifetime LP Fee Split.</text>
+  <text x="86" y="396" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="12" fill="#4f4a43">Any wallet, trading bot, or AI agent passing</text>
+  <text x="86" y="416" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="12" fill="#4f4a43">its referrer address into LaunchFactoryV3 earns</text>
+  <text x="86" y="436" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="12" fill="#4f4a43">5% of every swap forever — from Quadra's 20%.</text>
+  <rect x="86" y="476" width="380" height="34" fill="#f4f0e6" stroke="#141412" stroke-width="1.4"/>
+  <text x="102" y="498" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-weight="600" font-size="12" fill="#141412">ZERO BOND · ZERO PERMISSIONED PAYOUTS</text>
 
-<text x="24" y="294" font-family="JetBrains Mono,ui-monospace,Menlo,monospace" font-size="10.5" fill="#565049">every action checked before it reaches your wallet</text>
+  <!-- Bottom Right Card -->
+  <rect x="512" y="294" width="548" height="240" fill="#141412"/>
+  <rect x="508" y="290" width="548" height="240" fill="#fbf9f3" stroke="#141412" stroke-width="1.8"/>
+  <text x="530" y="322" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-weight="600" font-size="12.5" fill="#1b26d9">$QUADRA FURNACE &amp; BACKSTOP — LIVE RECEIPT</text>
+  <rect x="920" y="306" width="118" height="22" fill="#e2f3ea" stroke="#0d6e41" stroke-width="1.2"/>
+  <text x="979" y="321" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#0d6e41">BURNT TO 0x...dEaD</text>
+
+  <text x="530" y="416" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="52" fill="#141412">21,015,068</text>
+  <text x="774" y="414" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-weight="600" font-size="16" fill="#1b26d9">$QUADRA (2.1015% SUPPLY)</text>
+
+  <rect x="530" y="458" width="244" height="52" fill="#fbf9f3" stroke="#141412" stroke-width="1.4"/>
+  <text x="544" y="478" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#565049">DIRECT FROM FEES</text>
+  <text x="544" y="499" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-weight="600" font-size="15" fill="#141412">7,014,310 $QUADRA</text>
+
+  <rect x="788" y="458" width="248" height="52" fill="#fdf3c6" stroke="#141412" stroke-width="1.4"/>
+  <text x="802" y="478" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#565049">ETH BUYBACK &amp; BURN</text>
+  <text x="802" y="499" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-weight="600" font-size="15" fill="#141412">14,000,758 (0.1229 ETH)</text>
+  
+<!-- Bottom Terminal Footer -->
+<rect x="64" y="562" width="992" height="30" fill="#141412"/>
+<text x="78" y="581" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="11.5" fill="#fffdf6">QUADRAFURNACE 0x5194...5102 · BACKSTOP 0xc5b6...0409</text>
+<text x="1042" y="581" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="11.5" fill="#8fa8ff">LIVE RECEIPTS: QUADRACOMPUTER.XYZ/ABOUT</text>
 </svg>
